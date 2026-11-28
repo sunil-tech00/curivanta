@@ -2,7 +2,6 @@
 title: "4 Ways Salons and Stylists Can Use AI This Week"
 description: No tech skills needed. Four practical ways salon owners, stylists and beauticians can use AI to save time, keep the book full and win more reviews.
 date: 2026-11-28
-draft: true
 ---
 AI sounds like something for tech companies. It is not. The most useful AI for a salon is boring in the best way: it does the small, repetitive jobs that eat your evenings, so you can spend your time on clients.
 
@@ -38,12 +37,12 @@ Reviews decide whether a new client calls you or the salon down the street. Most
 
 AI helps on both ends:
 
-- **Asking:** a short text after the visit, with your Google review link, sent automatically after checkout. Same day, while the new cut still feels great. We explain the timing in [how to get more Google reviews](/blog/salon-google-reviews).
+- **Asking:** a short text after the visit, with your Google review link, sent for you once the client checks out. We explain the timing in [how to get more Google reviews](/blog/salon-google-reviews).
 - **Answering:** Google notices salons that reply to reviews, and so do the people reading them. AI can draft a warm reply in seconds that you approve or tweak.
 
 **Copy this** for a review reply:
 
-> Write a short, warm reply from a salon owner to this Google review. Thank them by first name, mention the stylist, and invite them back. Keep it under 50 words. Review: "Jess did an amazing job on my daughter's first haircut. So patient!"
+> Write a short, warm reply from a salon owner to this Google review. Thank them by first name, mention the stylist, and invite them back. Keep it under 50 words. Review: "Maya did an amazing job on my daughter's first haircut. So patient!"
 
 For a bad review, ask AI for a calm, short reply that apologizes, does not argue, and invites them to call you. Then read it twice before posting.
 
@@ -54,7 +53,7 @@ Getting a new client costs far more than keeping one. The clients you already ha
 AI makes that easy:
 
 - **Aftercare tips:** ask AI to write a friendly aftercare text for each service (color, keratin, lash lift, gel nails) and save them. Send the right one after each visit.
-- **"Time for your next visit":** a text five or six weeks after a cut ("Hi Sam, it's been about six weeks. Want your usual with Jess?") brings regulars back before they drift.
+- **"Time for your next visit":** a text five or six weeks after a cut ("Hi Sam, it's been about six weeks. Want your usual with Maya?") brings regulars back before they drift.
 - **Win-backs:** clients you have not seen in three months get a friendly check-in, not a hard sell.
 
 **Copy this:**
@@ -85,4 +84,4 @@ Share this with a stylist friend who is always on the phone between clients.
 
 ---
 
-*Curivanta does #1 and #3 for you, built for salons: it answers calls and texts you miss, books into your real openings, and asks every client for a Google review after checkout. Call our demo salon at [(949) 523-1889](tel:+19495231889) to hear it, or [see plans and pricing](/#pricing).*
+*Curivanta does #1 and #3 for you, built for salons: it answers calls and texts you miss, books into your real openings, asks clients for a Google review after checkout, and drafts your review replies for you to approve. Call our demo salon at [(949) 523-1889](tel:+19495231889) to hear it, or [see plans and pricing](/#pricing).*
