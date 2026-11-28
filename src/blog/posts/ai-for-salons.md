@@ -1,11 +1,11 @@
 ---
-title: "4 Ways Salons and Stylists Can Use AI This Week"
-description: No tech skills needed. Four practical ways salon owners, stylists and beauticians can use AI to save time, keep the book full and win more reviews.
+title: "5 Ways Salons and Stylists Can Use AI This Week"
+description: No tech skills needed. Five practical ways salon owners, stylists and beauticians can use AI to save time, keep the book full, cover a stylist who calls out and win more reviews.
 date: 2026-11-28
 ---
 AI sounds like something for tech companies. It is not. The most useful AI for a salon is boring in the best way: it does the small, repetitive jobs that eat your evenings, so you can spend your time on clients.
 
-You do not need to be good with computers. If you can send a text, you can do everything below. Here are four places where AI helps salon owners, stylists, nail techs and beauticians right now, with examples you can copy.
+You do not need to be good with computers. If you can send a text, you can do everything below. Here are five places where AI helps salon owners, stylists, nail techs and beauticians right now, with examples you can copy.
 
 ## 1. Answer the phone when your hands are busy
 
@@ -46,7 +46,25 @@ AI helps on both ends:
 
 For a bad review, ask AI for a calm, short reply that apologizes, does not argue, and invites them to call you. Then read it twice before posting.
 
-## 4. Keep clients coming back
+## 4. Cover the chair when a stylist calls out
+
+It is 7:30 AM and a stylist texts that they are sick. Their whole day is booked. Someone now has to call every client before they show up, find who else has an opening, and juggle the answers, all while the salon opens.
+
+AI turns that hour of phone calls into a few minutes:
+
+- **One text to every affected client**, written for each one: "So sorry, Maya can't come in today. We can keep your 2 PM cut at that time with Sam, or move it to another day with Maya. Reply 1 for Sam, 2 for another day."
+- **The replies get handled for you.** "1" moves the appointment to the other stylist, "2" offers new times with the same stylist, and anyone unsure gets passed to the front desk.
+- **Nobody is forgotten.** You can see who has answered and who still needs a call before their appointment time.
+
+It works for half days too: a stylist coming in late only needs the morning covered.
+
+**Copy this** if you are writing the texts yourself:
+
+> Write a short, kind text from a salon to a client. Their stylist, Maya, is sick today. Their appointment is a 2 PM haircut. Offer to keep the time with another stylist, Sam, or move it to another day with Maya. Ask them to reply 1 or 2. Under 300 characters, no emojis.
+
+**One rule:** offer only times that are really open, and check them in your booking software before you promise.
+
+## 5. Keep clients coming back
 
 Getting a new client costs far more than keeping one. The clients you already have are your best source of bookings, if you remember to reach out.
 
@@ -71,11 +89,12 @@ AI is a helper, not a replacement for your judgment.
 
 ## Start small
 
-You do not need to do all four. Pick one:
+You do not need to do all five. Pick one:
 
 - Losing calls on busy days? Start with answering.
 - Instagram always last on the list? Start with captions.
 - Few reviews? Start with asking after every visit.
+- Stylists calling out? Start with the callout text.
 - Regulars drifting? Start with the six-week text.
 
 Give it two weeks and see what changes. The best AI in a salon is the kind clients never notice. They just get answered faster, booked sooner, and remembered better.
@@ -84,4 +103,4 @@ Share this with a stylist friend who is always on the phone between clients.
 
 ---
 
-*Curivanta does #1 and #3 for you, built for salons: it answers calls and texts you miss, books into your real openings, asks clients for a Google review after checkout, and drafts your review replies for you to approve. Call our demo salon at [(949) 523-1889](tel:+19495231889) to hear it, or [see plans and pricing](/#pricing).*
+*Curivanta does #1, #3 and #4 for you, built for salons: it answers calls and texts you miss, books into your real openings, asks clients for a Google review after checkout, drafts your review replies for you to approve, and when a stylist calls out, texts their clients in one tap and moves each appointment by text. Call our demo salon at [(949) 523-1889](tel:+19495231889) to hear it, or [see plans and pricing](/#pricing).*

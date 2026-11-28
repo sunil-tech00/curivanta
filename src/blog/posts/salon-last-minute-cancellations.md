@@ -57,7 +57,7 @@ A last-minute cancellation is not a policy problem. It is a speed problem. Keep 
 
 Do that, and the empty chair stops being a lost morning. It becomes the slot your waitlist was waiting for.
 
-The calls you miss are gaps too. Read [how many clients your salon loses to missed calls](/blog/missed-calls-salon), and [how to get more Google reviews](/blog/salon-google-reviews) from the clients who do come in. New to AI? Here are [4 ways salons can use AI this week](/blog/ai-for-salons).
+The calls you miss are gaps too. Read [how many clients your salon loses to missed calls](/blog/missed-calls-salon), and [how to get more Google reviews](/blog/salon-google-reviews) from the clients who do come in. New to AI? Here are [5 ways salons can use AI this week](/blog/ai-for-salons).
 
 ---
 
