@@ -90,7 +90,7 @@ export const NxFoot = () => (
   <footer className="nx-foot">
     <div className="nx-wrap nx-foot-grid">
       <div className="nx-foot-brand"><img src="/brand/logo-light.png" alt="Curivanta" className="nx-logo-light" /><img src="/brand/logo-dark.png" alt="" className="nx-logo-dark" /><p>The front desk for salons.</p><a href="mailto:hello@curivanta.com">hello@curivanta.com</a><PlayBadge /></div>
-      <div><h4>Product</h4><Link to="/missed-calls">Missed calls and texts</Link><Link to="/reviews">Reviews</Link><Link to="/phone">Phone</Link><Link to="/owner-app">Owner app</Link><Link to="/pricing">Pricing</Link></div>
+      <div><h4>Product</h4><Link to="/missed-calls">Missed calls and texts</Link><Link to="/reviews">Reviews</Link><Link to="/phone">Phone</Link><Link to="/owner-app">Owner app</Link><Link to="/cover-the-chair">Cover the Chair</Link><Link to="/pricing">Pricing</Link></div>
       <div><h4>Who it's for</h4><Link to="/salons">Salons with a team</Link><Link to="/solo">Solo stylists</Link><Link to="/locations">Several locations</Link></div>
       <div><h4>Resources</h4><Link to="/roi">ROI calculator</Link><Link to="/blog">Blog</Link><Link to="/salonultimate">SalonUltimate</Link><Link to="/square">Square</Link><a href={YT_CHANNEL} target="_blank" rel="noopener" data-umami-event="youtube_footer">YouTube</a><a href={FB_PAGE} target="_blank" rel="noopener" data-umami-event="facebook_footer">Facebook</a></div>
       <div><h4>Company</h4><Link to="/story">Our story</Link><a href={SIGNIN_URL}>Sign in</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>

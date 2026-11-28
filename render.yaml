@@ -97,6 +97,9 @@ services:
         source: /owner-app
         destination: /owner-app/index.html
       - type: rewrite
+        source: /cover-the-chair
+        destination: /cover-the-chair/index.html
+      - type: rewrite
         source: /salons
         destination: /salons/index.html
       - type: rewrite

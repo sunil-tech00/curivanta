@@ -78,6 +78,10 @@ const PRODUCTS = [
   { icon: I.headset, t: 'Calls answered', to: '/phone', d: 'On Pro, calls nobody picks up get answered and booked.', pro: true },
   { icon: I.user, t: 'Every client remembered', to: '/owner-app#client-page', d: 'Every call, text, visit and review, per client.' },
   { icon: I.chart, t: 'Home and morning email', to: '/owner-app', d: 'How the salon did, and what needs you.' },
+  { icon: I.scissors, t: 'Cover the Chair', to: '/cover-the-chair', d: 'A stylist calls out? Their clients are texted in one tap and moved.' },
+  { icon: I.bolt, t: 'Curi, your assistant', to: '/owner-app#curi', d: 'Ask, or tell it what to change. You confirm with a tap.' },
+  { icon: I.reply, t: 'Suggested replies', to: '/owner-app#needs-you', d: 'When something needs you, the reply is already written.' },
+  { icon: I.user, t: 'Add a walk-in', to: '/owner-app#curi', d: 'Add a client and text them, with their OK.' },
 ];
 
 const JOURNEY: { step: string; title: string; text: string; card: Line[]; link?: [string, string] }[] = [

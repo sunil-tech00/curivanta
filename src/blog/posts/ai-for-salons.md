@@ -56,7 +56,7 @@ AI turns that hour of phone calls into a few minutes:
 - **The replies get handled for you.** "1" moves the appointment to the other stylist, "2" offers new times with the same stylist, and anyone unsure gets passed to the front desk.
 - **Nobody is forgotten.** You can see who has answered and who still needs a call before their appointment time.
 
-It works for half days too: a stylist coming in late only needs the morning covered.
+It works for half days too: a stylist coming in late only needs the morning covered. Here is [how Cover the Chair works](/cover-the-chair).
 
 **Copy this** if you are writing the texts yourself:
 
