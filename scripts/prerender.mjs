@@ -75,7 +75,9 @@ function jsonLd(body) {
     url: `https://app.curivanta.com/start?plan=${name.toLowerCase()}` });
   const graph = [
     { "@type": "Organization", "@id": `${SITE}/#org`, name: "Curivanta", legalName: "AUM SL LLC", url: `${SITE}/`,
-      logo: `${SITE}/brand/logo-light.png`, email: "hello@curivanta.com" },
+      logo: `${SITE}/brand/logo-light.png`, email: "hello@curivanta.com",
+      sameAs: ["https://www.youtube.com/@Curivantaapp", "https://www.facebook.com/curivantaapp",
+               "https://www.instagram.com/curivantaapp"] },
     { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "Curivanta", publisher: { "@id": `${SITE}/#org` } },
     { "@type": "SoftwareApplication", name: "Curivanta", applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android", url: `${SITE}/`, publisher: { "@id": `${SITE}/#org` },
