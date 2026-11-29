@@ -59,7 +59,7 @@ function faqLd(body, route) {
 function articleLd(p) {
   const url = `${SITE}/blog/${p.slug}`;
   const json = JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
-    description: p.description, datePublished: p.date, url, mainEntityOfPage: url, image: `${SITE}/brand/og-salon.jpg`,
+    description: p.description, datePublished: p.date, url, mainEntityOfPage: url, image: `${SITE}/brand/og-front-desk.jpg`,
     author: { "@type": "Organization", name: p.author, url: `${SITE}/` },
     publisher: { "@type": "Organization", name: "Curivanta", logo: { "@type": "ImageObject", url: `${SITE}/brand/logo-light.png` } } })
     .replace(/</g, "\\u003c");
