@@ -24,6 +24,7 @@ const ROWS: [string, string, string, string][] = [
   ['Extra texts or call minutes', '$10 per 250', '$10 per 250', '$10 per 250'],
   ['Extra minutes of calls answered', '–', '$10 per 40, up to a limit you pick ($10 to $50 a month)', '$10 per 50'],
   ['Phone number', 'New business number', 'Keep yours', 'Keep yours'],
+  ['Own texting number, registered in your business name, never shared', '✓', '✓', '✓'],
   ['Missed-call text-back', '✓', '✓', '✓'],
   ['Texting and booking', '✓', '✓', '✓'],
   ['Review requests a day (you can change it)', '3', '10', '20'],

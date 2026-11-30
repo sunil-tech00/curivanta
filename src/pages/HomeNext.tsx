@@ -97,6 +97,7 @@ const JOURNEY: { step: string; title: string; text: string; card: Line[]; link?:
 
 const FAQ = [
   ['Do I have to change my phone number?', 'No. Salons keep their number and forward the calls they miss to Curivanta, which you can undo any time. Solo stylists on Starter get a separate business number, so their cell stays private.'],
+  ['Is the texting number shared with other businesses?', 'No. Each location gets its own local number, registered with the phone carriers in your business\'s name. Put it on Google, your website or Instagram, and calls and texts to it come to the app.'],
   ['Which booking software does it work with?', 'It books straight into SalonUltimate and Square. With anything else, it sends clients your own online booking link.'],
   ['How long does setup take?', 'About 15 minutes of your time. Calls work the same day. Texting goes live once the phone carriers approve your number, usually within a few days.'],
   ['Is there a contract?', 'No. Plans are month to month. Your monthly plan starts only when texting goes live, and if you cancel it ends at the end of the month you paid for.'],
@@ -248,7 +249,7 @@ const HomeNext = () => {
                 <li>{I.check}Your services, prices, hours and stylists come from your website or booking software</li>
                 <li>{I.check}SalonUltimate: add one email as a receptionist. Square: sign in and tap Allow</li>
                 <li>{I.check}The only things you type are your legal business name and EIN</li>
-                <li>{I.check}We register your number with the phone carriers for you</li>
+                <li>{I.check}Your own number, registered with the phone carriers in your business name. We do the paperwork</li>
                 <li>{I.check}Stop any time and pick up where you left off, then change anything later in the app</li>
               </ul>
             </div>
