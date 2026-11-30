@@ -56,7 +56,7 @@ const ReviewsPage = () => {
   useEffect(() => { document.title = 'Google review requests for salons on SalonUltimate and Square | Curivanta Reviews'; }, []);
   return (
     <div className="nx">
-      <NxNav />
+      <NxNav start={START_URL} />
       <div className="cvh nx-type">
         <main id="top">
           <section className="h-hero">

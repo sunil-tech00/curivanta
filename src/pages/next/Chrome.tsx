@@ -49,7 +49,8 @@ const useTopOnNewPage = () => {
   }, [pathname, hash]);
 };
 
-export const NxNav = () => { useTopOnNewPage(); return (
+// start: where the header's Get started goes (a plan's own page passes its sign-up link, e.g. ?plan=reviews).
+export const NxNav = ({ start = START_URL }: { start?: string } = {}) => { useTopOnNewPage(); return (
   <header className="nx-nav">
     <div className="nx-wrap nx-nav-in">
       <Link className="nx-brand" to="/" aria-label="Curivanta">
@@ -66,7 +67,7 @@ export const NxNav = () => { useTopOnNewPage(); return (
       <div className="nx-nav-cta">
         <ThemeToggle />
         <a className="nx-signin" href={SIGNIN_URL}>Sign in</a>
-        <a className="nx-btn nx-btn-sm" href={START_URL}>Get started</a>
+        <a className="nx-btn nx-btn-sm" href={start}>Get started</a>
       </div>
     </div>
   </header>

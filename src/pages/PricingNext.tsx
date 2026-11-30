@@ -75,6 +75,7 @@ const PricingNext = () => {
               </div>
             ))}
           </div>
+          <p className="nx-price-try">Only want Google review requests? <Link to="/reviews-plan">Curivanta Reviews is $49 a month</Link>: 10 a day for salons on SalonUltimate or Square that keep their own phone line.</p>
           <p className="nx-price-try">Not sure yet? <a href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="pricing">Hear it answer as your salon first</a>: paste your website and call.</p>
           <p className="nx-center"><Link to="/roi">Or see what missed calls cost your salon →</Link></p>
         </section>
