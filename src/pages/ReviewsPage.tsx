@@ -64,7 +64,7 @@ const ReviewsPage = () => {
             <div className="h-wrap rv-hero">
               <div>
                 <div className="h-kicker">Curivanta Reviews</div>
-                <h1>More 5-star Google reviews, <em>asked for you</em> after every checkout.</h1>
+                <h1>Get more Google reviews from the clients you already have.</h1>
                 <p className="h-sub">For salons on SalonUltimate or Square. After each checkout, your client gets one short text with your Google review link. Every client gets it, nobody gets pestered, and anyone who rates you 1 to 3 by text shows up in your app so you can make it right.</p>
                 <ul className="h-does">
                   <li>Works with SalonUltimate and Square</li><li>Up to 10 a day</li><li>Every client gets your link</li><li>Replies to your Google reviews</li>
@@ -81,7 +81,7 @@ const ReviewsPage = () => {
 
           <section className="h-block flush" id="how">
             <div className="h-wrap">
-              <div className="h-head"><div className="h-kicker">How it works</div><h2>Your checkout does the asking</h2>
+              <div className="h-head"><div className="h-kicker">How it works</div><h2>It starts from your checkout</h2>
                 <p>Set up once in about 5 minutes: find your salon on Google, connect SalonUltimate or Square, and you're done. Nothing to remember at the front desk.</p></div>
               <div className="h-steps">
                 {STEPS.map((s, i) => <div className="h-step" key={s.h}><div className="n">{i + 1}</div><h3>{s.h}</h3><p>{s.p}</p><span className="t">{s.t}</span></div>)}
@@ -91,7 +91,7 @@ const ReviewsPage = () => {
 
           <section className="h-block flush">
             <div className="h-wrap">
-              <div className="h-head"><div className="h-kicker">Done right</div><h2>Asks every client. Never pesters.</h2>
+              <div className="h-head"><div className="h-kicker">The rules</div><h2>Every client is asked, and nobody is asked twice in 90 days</h2>
                 <p>Review tools that pick only happy clients or text people again and again get reviews removed and clients annoyed. These rules are built in, not settings.</p></div>
               <div className="h-points h-points4">
                 {RULES.map(r => <div className="h-pt" key={r.h}><h3>{r.h}</h3><p>{r.p}</p></div>)}
@@ -101,8 +101,8 @@ const ReviewsPage = () => {
 
           <section className="h-block flush">
             <div className="h-wrap">
-              <div className="h-head"><div className="h-kicker">Google review replies</div><h2>Replies that sound like you, not a robot</h2>
-                <p>Connect Google and every new review gets a reply already written: short, specific to what they said, in your salon's own voice. It learns from the replies you've posted, avoids the stock phrases clients spot a mile away, and nothing posts until you approve it.</p></div>
+              <div className="h-head"><div className="h-kicker">Google review replies</div><h2>Replies to your Google reviews, written the way you'd write them</h2>
+                <p>Connect Google and every new review gets a reply already written: short, specific to what they said, in your salon's own voice. It learns from the replies you've already posted, stays away from the stock phrases that make a reply sound canned, and nothing goes up until you approve it.</p></div>
               <div className="h-points h-points4">
                 <div className="h-pt"><h3>"Thanks Jen, Maria will love hearing that. See you next month."</h3><p>Not "We're thrilled you had a wonderful experience!"</p></div>
                 <div className="h-pt"><h3>Unhappy review?</h3><p>A real apology and your salon's number, never excuses and never an argument.</p></div>
@@ -122,7 +122,7 @@ const ReviewsPage = () => {
       </div>
       <section className="nx-final">
         <div className="nx-wrap nx-final-in">
-          <h2>More 5-star reviews, starting this week.</h2>
+          <h2>Start asking every client for a review.</h2>
           <p>$49 a month, set up in about 5 minutes. Want missed calls and texts answered too? <Link to="/pricing" style={{ color: 'inherit' }}>See the front desk plans</Link>.</p>
           <div className="nx-ctas"><a className="nx-btn" href={START_URL} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started</a></div>
         </div>
