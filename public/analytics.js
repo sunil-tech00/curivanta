@@ -1,4 +1,4 @@
-/* Umami Cloud analytics (cookieless — no consent banner needed), shared by every page on
+/* Umami Cloud analytics (cookieless) and the Meta ads pixel, shared by every page on
    curivanta.com. Does nothing until WEBSITE_ID is set. Pages log events with
    window.cvTrack("event_name", { optional: "data" }); calls before the tracker loads are queued.
    Visit any page with ?notrack to stop counting your own visits in this browser (?track undoes it). */
@@ -43,6 +43,19 @@
     }
     return payload;
   };
+
+  // Meta (Facebook) ads pixel: counts visits from ads and builds ad audiences. Uses Meta's cookies (privacy policy
+  // says so). Does nothing until PIXEL_ID is set (Meta Events Manager > Data sources). Same ?notrack opt-out.
+  var PIXEL_ID = "2653446875092383";
+  var tracking = true;
+  try { tracking = localStorage.getItem("umami.disabled") !== "1"; } catch (e) {}
+  if (PIXEL_ID && tracking) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
 
   if (!WEBSITE_ID) return;
   var s = document.createElement("script");
