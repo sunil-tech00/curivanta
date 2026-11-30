@@ -7,7 +7,7 @@ import { createServer } from "vite";
 const DIST = "dist";
 const SITE = "https://curivanta.com";
 // Booking-system pages (/square, /salonultimate) get FAQ structured data too.
-const FAQ_PAGES = { "/square": "Square", "/salonultimate": "SalonUltimate" };
+const FAQ_PAGES = { "/square": "Square", "/salonultimate": "SalonUltimate", "/reviews-plan": "Curivanta Reviews" };
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", logLevel: "error" });
 try {

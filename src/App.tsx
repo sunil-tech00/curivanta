@@ -42,7 +42,7 @@ const App = () => (
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path="/square" element={<SquarePage />} />
-          <Route path="/reviews" element={<ReviewsPage />} />
+          <Route path="/reviews-plan" element={<ReviewsPage />} />
           <Route path="/salonultimate" element={<SalonUltimatePage />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />

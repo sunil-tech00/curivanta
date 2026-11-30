@@ -4,7 +4,7 @@ import { NxFoot, NxNav } from './next/Chrome';
 import './next/next.css';
 import './home/home.css';
 
-// curivanta.com/reviews: Curivanta Reviews, the $49 reviews-only plan (2026-11-30, curivanta-app docs/reviews-plan.md).
+// curivanta.com/reviews-plan: Curivanta Reviews (the feature page for the front-desk plans is /reviews), the $49 reviews-only plan (2026-11-30, curivanta-app docs/reviews-plan.md).
 // Its own page and its own sign-up (app.curivanta.com/start?plan=reviews), kept apart from the front-desk story.
 // Every claim matches curivanta-app: app/reviews.py (default message, 9 AM to 8 PM, 90-day cooldown, random picks,
 // 1-5 replies), app/human.py (replies that sound like the salon), app/plans.py REVIEWS (700 texts, up to 10 a day, no add-on).
