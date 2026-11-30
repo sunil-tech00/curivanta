@@ -7,7 +7,7 @@ import './home/home.css';
 // curivanta.com/reviews-plan: Curivanta Reviews (the feature page for the front-desk plans is /reviews), the $49 reviews-only plan (2026-11-30, curivanta-app docs/reviews-plan.md).
 // Its own page and its own sign-up (app.curivanta.com/start?plan=reviews), kept apart from the front-desk story.
 // Every claim matches curivanta-app: app/reviews.py (default message, 9 AM to 8 PM, 90-day cooldown, random picks,
-// 1-5 replies), app/human.py (replies that sound like the salon), app/plans.py REVIEWS (700 texts, up to 10 a day, no add-on).
+// 1-5 replies), app/human.py (replies that sound like the salon), app/plans.py REVIEWS (700 texts, 10 a day, no add-on).
 
 const START_URL = 'https://app.curivanta.com/start?plan=reviews';
 
@@ -32,7 +32,7 @@ const FAQ = [
   { q: 'Does it text from my salon\'s number?', a: 'From its own local number, registered with the phone carriers in your salon\'s name. Clients don\'t need to call it: if someone texts it, they get an automatic answer with your salon\'s phone number and booking link.' },
   { q: 'What if a client is unhappy?', a: 'They still get your Google link like everyone else. If they reply with a 1, 2 or 3, it shows up in your app and your Monday email so you can call them and make it right.' },
   { q: 'Can it reply to my Google reviews?', a: 'Connect Google and every new review gets a reply already written, in your salon\'s voice, for you to approve. Nothing is posted until you say so.' },
-  { q: 'How many requests go out?', a: 'Up to 10 a day, picked at random from the day\'s checkouts. You can choose fewer or pause any time.' },
+  { q: 'How many requests go out?', a: '10 a day, picked at random from the day\'s checkouts. You can choose fewer or pause any time.' },
   { q: 'How much does it cost?', a: '$49 a month per location, plus $49 setup that\'s taken off your first month. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.' },
   { q: 'Can I add the full front desk later?', a: 'Yes, in one tap from Billing: missed-call text-back, the AI that answers texts and books, and on Pro the AI answering your calls. Same number, nothing to set up again.' },
 ];
@@ -67,7 +67,7 @@ const ReviewsPage = () => {
                 <h1>Get more Google reviews from the clients you already have.</h1>
                 <p className="h-sub">For salons with a team that keep their own phone line, on SalonUltimate or Square. After a checkout, the client gets one short text with your Google review link. Nobody is filtered out, nobody gets pestered, and anyone who rates you 1 to 3 by text shows up in your app so you can make it right.</p>
                 <ul className="h-does">
-                  <li>Works with SalonUltimate and Square</li><li>Up to 10 a day</li><li>Replies to your Google reviews</li>
+                  <li>Works with SalonUltimate and Square</li><li>10 review requests a day</li><li>Replies to your Google reviews</li>
                 </ul>
                 <div className="h-ctas">
                   <a className="h-btn h-btn-primary" href={START_URL} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a>
@@ -121,7 +121,7 @@ const ReviewsPage = () => {
                 <div>
                   <div className="big">$49<small>/month</small></div>
                   <ul>
-                    <li>Up to 10 review requests a day (700 texts a month)</li>
+                    <li>10 review requests a day (700 texts a month)</li>
                     <li>Everyone we ask gets your Google link</li>
                     <li>Ratings by text, and who to call back</li>
                     <li>Replies to your Google reviews, drafted for you</li>
@@ -133,7 +133,7 @@ const ReviewsPage = () => {
                 <div>
                   <h3 style={{ margin: 0 }}>One price, nothing to work out</h3>
                   <p style={{ margin: '6px 0 0' }}>700 texts a month is enough for 10 review requests a day and the replies that come back. Choose fewer, or pause, any time.</p>
-                  <p style={{ margin: '12px 0 0' }}>A solo stylist? Starter, also $49, gives you your own business number, text-back and texting, with up to 5 review requests a day. Want missed calls and texts answered for a salon? <Link to="/pricing" style={{ color: 'inherit' }}>See all plans</Link>.</p>
+                  <p style={{ margin: '12px 0 0' }}>A solo stylist? Starter, also $49, gives you your own business number, text-back and texting, with 5 review requests a day. Want missed calls and texts answered for a salon? <Link to="/pricing" style={{ color: 'inherit' }}>See all plans</Link>.</p>
                 </div>
               </div>
             </div>
