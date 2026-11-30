@@ -74,7 +74,7 @@ You already paid for those calls. The client found your number, dialed it, and c
 
 Count your missed calls for one week. Multiply by your average cut. That number is what a text-back is worth to your salon, every single month.
 
-Once those callers are booked, the next step is getting them to tell others. Read [how to get more Google reviews for your salon](/blog/salon-google-reviews), and [how to fill last-minute cancellations](/blog/salon-last-minute-cancellations) when a booked client drops out. For more small time-savers, see [5 ways salons can use AI this week](/blog/ai-for-salons).
+Once those callers are booked, the next step is getting them to tell others. Read [how to get more Google reviews for your salon](/blog/salon-google-reviews), and [how to fill last-minute cancellations](/blog/salon-last-minute-cancellations) when a booked client drops out. For more small time-savers, see [5 ways salons can use AI this week](/blog/ai-for-salons), and if you are thinking about having the phone answered for you, [what an AI receptionist for salons should do](/blog/ai-receptionist-salon).
 
 ---
 

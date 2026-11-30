@@ -2,9 +2,8 @@
 title: "AI Receptionist for Salons: What It Should Do Before You Buy One"
 description: AI receptionists are everywhere now, but most are built for dentists and plumbers. What a salon's AI receptionist should actually do, and what to ask first.
 date: 2026-11-30
-draft: true
 ---
-The phone rings at 11 AM on a Saturday. Every stylist has a client in the chair, the front desk is checking someone out, and the caller hears it ring and ring. Half of those callers never call back. They book somewhere else.
+The phone rings at 11 AM on a Saturday. Every stylist has a client in the chair, the front desk is checking someone out, and the caller hears it ring and ring. Many of those callers never call back. They book somewhere else.
 
 That is the problem an AI receptionist promises to solve: a voice that answers when nobody can, talks like a person, and books the appointment. A year ago that sounded like science fiction. Now it is everywhere. Phone companies offer one, marketing platforms offer one, and new startups launch one every week.
 
@@ -22,7 +21,7 @@ Booking a dentist is simple: a time slot and a name. Booking a salon is not.
 
 - **Every booking is a stylist, a service and a length.** A men's cut is 30 minutes, a color is two hours, and Saturday at 10 AM with one stylist is not the same as Saturday at 10 AM with another.
 - **Regulars want their person.** "Can I get in with Jess again?" is the most common question a salon gets. An AI that does not know who Jess is, or that this caller always sees her, cannot answer it.
-- **Families share one phone.** A parent books for two kids, back to back, from the same number. Each child needs their own appointment under their own name, or your front desk greets the wrong kid.
+- **Families share one phone.** A parent books for three kids from the same number. Each child needs their own appointment under their own name, or your front desk greets the wrong kid. And a parent would rather have all three done at once, side by side with different stylists, than sit through three cuts back to back.
 - **Plans change.** Clients call to move or cancel as often as they call to book.
 - **Some calls need a person.** A color correction, an allergy question, an unhappy client. Those should come to you, not get a cheerful automated answer.
 
@@ -35,7 +34,7 @@ If you are looking at an AI receptionist for your salon, here is the short list.
 1. **Book into your real calendar.** Not "I'll pass on your message" and not "here is a link." It should see your actual openings in your booking software and put the appointment there while the caller is on the phone.
 2. **Know your stylists and services by name.** "A trim with Jess on Friday" should just work.
 3. **Recognize returning clients.** "Hi Sarah, another cut with Jess?" turns a phone call into a 30-second booking.
-4. **Book families correctly.** Two kids, one phone, two appointments, each under the right name.
+4. **Book families correctly.** Three kids, one phone, three appointments, each under the right name, side by side when enough stylists are free at the same time.
 5. **Move and cancel, within your rules.** Clients should be able to change an appointment without calling back during your hours. You decide how close to the appointment that is still allowed.
 6. **Say it is automated, up front.** Clients do not like finding out halfway through. A good one says so in its first sentence, and also tells callers the call is recorded if it is.
 7. **Hand off to you when it should.** Complaints, color corrections, anything it is not sure about: it takes the details, tells the caller someone will get back to them, and tells you right away.
@@ -66,4 +65,4 @@ Still losing callers to voicemail? Read [how many clients your salon loses to mi
 
 ---
 
-*Curivanta is an AI receptionist built for salons. When nobody picks up, it answers, books into your real openings in SalonUltimate or Square, knows your regulars and their families, and hands anything tricky to you. Every call is recorded and transcribed in your app. AI calls are included on the Light and Pro plans. Call our demo salon at [(949) 523-1889](tel:+19495231889) and try it yourself, or [see plans and pricing](/#pricing).*
+*Curivanta is an AI receptionist built for salons. When nobody picks up, it answers, books into your real openings in SalonUltimate or Square, knows your regulars and their families, and hands anything tricky to you. Every call it answers is recorded and transcribed in your app. Pro includes 200 minutes of AI calls a month, and Light includes 30 to try it. Call our demo salon at [(949) 523-1889](tel:+19495231889) and try it yourself, or [see plans and pricing](/pricing).*
