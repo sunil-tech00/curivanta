@@ -55,6 +55,9 @@ services:
         source: /square
         destination: /square/index.html
       - type: rewrite
+        source: /reviews
+        destination: /reviews/index.html
+      - type: rewrite
         source: /salonultimate
         destination: /salonultimate/index.html
       - type: rewrite
