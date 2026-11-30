@@ -20,7 +20,7 @@ const STEPS = [
 ];
 
 const RULES = [
-  { h: 'Every client gets your link', p: 'No filtering out unhappy clients first. Google\'s rules require it, and it keeps your reviews real.' },
+  { h: 'Everyone we ask gets your link', p: 'Nobody is filtered out first, happy or not. Google\'s rules require it, and it keeps your reviews real.' },
   { h: 'Never pesters', p: 'Nobody is asked twice within 90 days, no texts at night, and STOP always works.' },
   { h: 'Picked at random', p: 'Spread across the day, up to your daily number. Never chosen by stylist or by mood.' },
   { h: 'Your link, your number', p: 'Texts come from a number registered with the carriers in your salon\'s name, with your own Google link. Never a third-party review page.' },
@@ -65,9 +65,9 @@ const ReviewsPage = () => {
               <div>
                 <div className="h-kicker">Curivanta Reviews</div>
                 <h1>Get more Google reviews from the clients you already have.</h1>
-                <p className="h-sub">For salons on SalonUltimate or Square. After each checkout, your client gets one short text with your Google review link. Every client gets it, nobody gets pestered, and anyone who rates you 1 to 3 by text shows up in your app so you can make it right.</p>
+                <p className="h-sub">For salons with a team that keep their own phone line, on SalonUltimate or Square. After a checkout, the client gets one short text with your Google review link. Nobody is filtered out, nobody gets pestered, and anyone who rates you 1 to 3 by text shows up in your app so you can make it right.</p>
                 <ul className="h-does">
-                  <li>Works with SalonUltimate and Square</li><li>Up to 10 a day</li><li>Every client gets your link</li><li>Replies to your Google reviews</li>
+                  <li>Works with SalonUltimate and Square</li><li>Up to 10 a day</li><li>No filtering out unhappy clients</li><li>Replies to your Google reviews</li>
                 </ul>
                 <div className="h-ctas">
                   <a className="h-btn h-btn-primary" href={START_URL} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a>
@@ -91,7 +91,7 @@ const ReviewsPage = () => {
 
           <section className="h-block flush">
             <div className="h-wrap">
-              <div className="h-head"><div className="h-kicker">The rules</div><h2>Every client is asked, and nobody is asked twice in 90 days</h2>
+              <div className="h-head"><div className="h-kicker">The rules</div><h2>Nobody is filtered out, and nobody is asked twice in 90 days</h2>
                 <p>Review tools that pick only happy clients or text people again and again get reviews removed and clients annoyed. These rules are built in, not settings.</p></div>
               <div className="h-points h-points4">
                 {RULES.map(r => <div className="h-pt" key={r.h}><h3>{r.h}</h3><p>{r.p}</p></div>)}
@@ -122,7 +122,7 @@ const ReviewsPage = () => {
                   <div className="big">$49<small>/month</small></div>
                   <ul>
                     <li>Up to 10 review requests a day (700 texts a month)</li>
-                    <li>Every client gets your Google link</li>
+                    <li>Everyone we ask gets your Google link</li>
                     <li>Ratings by text, and who to call back</li>
                     <li>Replies to your Google reviews, drafted for you</li>
                     <li>The Curivanta app and a Monday email</li>
@@ -133,7 +133,7 @@ const ReviewsPage = () => {
                 <div>
                   <h3 style={{ margin: 0 }}>One price, nothing to work out</h3>
                   <p style={{ margin: '6px 0 0' }}>700 texts a month is enough for 10 review requests a day and the replies that come back. Choose fewer, or pause, any time.</p>
-                  <p style={{ margin: '12px 0 0' }}>Want missed calls and texts answered too? <Link to="/pricing" style={{ color: 'inherit' }}>See the front desk plans</Link>. They ask up to 10 or 20 clients a day as well.</p>
+                  <p style={{ margin: '12px 0 0' }}>A solo stylist? Starter, also $49, gives you your own business number, text-back and texting, with up to 5 review requests a day. Want missed calls and texts answered for a salon? <Link to="/pricing" style={{ color: 'inherit' }}>See all plans</Link>.</p>
                 </div>
               </div>
             </div>
@@ -149,7 +149,7 @@ const ReviewsPage = () => {
       </div>
       <section className="nx-final">
         <div className="nx-wrap nx-final-in">
-          <h2>Start asking every client for a review.</h2>
+          <h2>Start asking your clients for reviews.</h2>
           <p>$49 a month, set up in about 5 minutes. Want missed calls and texts answered too? <Link to="/pricing" style={{ color: 'inherit' }}>See the front desk plans</Link>.</p>
           <div className="nx-ctas"><a className="nx-btn" href={START_URL} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started</a></div>
         </div>
