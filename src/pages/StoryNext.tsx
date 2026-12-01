@@ -44,6 +44,19 @@ const StoryNext = () => {
           </div>
         </section>
 
+        <section className="nx-sec nx-aims-sec">
+          <div className="nx-wrap nx-aims">
+            <div>
+              <h2>Our mission</h2>
+              <p>Help every salon win more clients and keep them, with AI built for salons.</p>
+            </div>
+            <div>
+              <h2>Our vision</h2>
+              <p>A world where the smallest salon is as easy to reach, book and come back to as the biggest chain, without the chain's budget.</p>
+            </div>
+          </div>
+        </section>
+
         <section className="nx-sec nx-soft">
           <div className="nx-wrap">
             <div className="nx-head"><h2>What we promise</h2></div>

@@ -440,6 +440,12 @@
 .nx .nx-prose p + p { margin-top:20px; }
 .nx .nx-who.nx-who-plain { color:var(--ink3); font-size:16px; }
 .nx .nx-who.nx-who-plain b { color:var(--ink); }
+/* Story: mission and vision, plain text under the founder's note (2026-11-30) */
+.nx .nx-aims-sec { padding-top:0; }
+.nx .nx-aims { display:grid; grid-template-columns:1fr 1fr; gap:48px; max-width:960px; border-top:1px solid var(--line); padding-top:40px; }
+.nx .nx-aims h2 { font-size:15px; font-weight:600; color:var(--ink3); margin:0 0 10px; letter-spacing:0; }
+.nx .nx-aims p { font-size:22px; line-height:1.5; color:var(--ink); margin:0; }
+@media (max-width:760px) { .nx .nx-aims { grid-template-columns:1fr; gap:28px; padding-top:32px; } .nx .nx-aims p { font-size:20px; } }
 .nx .nx-promises { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
 .nx .nx-promises > div { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; }
 .nx .nx-promises h3 { font-size:18px; margin-bottom:8px; }
