@@ -279,7 +279,7 @@ const HomeNext = () => {
               <li><small>Today · 15 minutes</small><h3>Sign up and paste one link</h3><p>Your website or booking page. We fill in your services, hours and stylists, and connect your booking software.</p></li>
               <li><small>Same day</small><h3>Your number works for calls</h3><p>Answer in the app, voicemails arrive as text. Salons forward the calls they miss.</p></li>
               <li><small>A few days later</small><h3>Texting goes live</h3><p>Once carriers approve your number: text-back, booking by text and review requests switch on.</p></li>
-              <li><small>Go-live</small><h3>Your monthly plan starts</h3><p>Not before. The $49 setup is credited to your first month.</p></li>
+              <li><small>Go-live</small><h3>Your monthly plan starts</h3><p>Not before, and your first month is free. No setup fee.</p></li>
             </ol>
           </div>
         </section>
@@ -304,7 +304,7 @@ const HomeNext = () => {
 
         <section className="nx-sec" id="pricing">
           <div className="nx-wrap">
-            <div className="nx-head"><h2>Simple plans with clear prices</h2><p>Per location, month to month. $49 to get started, credited to your first month.</p></div>
+            <div className="nx-head"><h2>Simple plans with clear prices</h2><p>Per location, month to month. No setup fee, and your first month is free.</p></div>
             <div className="nx-prices">
               <div className="nx-price"><h3>Starter</h3><p className="nx-for">For solo stylists</p><div className="nx-amt">$49<small>/month</small></div><p>Your own business number, text-back, booking by text and review requests.</p><a className="nx-btn nx-btn-ghost" href={START_URL + '?plan=starter'}>Start with Starter</a></div>
               <div className="nx-price main"><span className="nx-tag">Most salons</span><h3>Light</h3><p className="nx-for">For salons with a team</p><div className="nx-amt">$99<small>/month</small></div><p>Keep your salon number. Team logins, ratings by stylist, and 30 minutes a month of calls answered for you.</p><a className="nx-btn" href={START_URL}>Start with Light</a></div>

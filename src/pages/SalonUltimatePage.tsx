@@ -31,7 +31,7 @@ const SALONULTIMATE: Integration = {
     { q: 'Does it send Google review requests after checkout?', a: 'Yes. Curivanta reads your checkouts through the day and can text each client about an hour later with your Google review link. Everyone gets the link, you choose how many go out a day, and nobody is asked more than once in 90 days.' },
     { q: 'Can it text back missed calls?', a: 'Yes. Forward the calls you miss to your Curivanta number and every caller gets a text within about a minute. On Pro, the AI answers those calls, answers questions and books by voice.' },
     { q: 'Is anyone actually using it on SalonUltimate?', a: "Yes. Curivanta runs every day in our founder's own SalonUltimate salons: texting clients, booking into SalonUltimate, sending review requests and, on Pro, answering calls." },
-    { q: 'How much does it cost?', a: 'Starter is $49 a month for solo stylists, Light is $99 for salons with a team, and Pro is $149 with AI phone answering. Setup is $49, counted toward your first month, and the monthly plan starts only when your texting goes live.' },
+    { q: 'How much does it cost?', a: 'Starter is $49 a month for solo stylists, Light is $99 for salons with a team, and Pro is $149 with AI phone answering. There\'s no setup fee, your first month is free, and the monthly plan starts only when your texting goes live.' },
   ],
   other: { to: '/square', label: 'Square' },
 };

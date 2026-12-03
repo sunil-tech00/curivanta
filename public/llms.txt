@@ -18,7 +18,7 @@
 - Square: sign in to Square and tap Allow; services, stylists and checkouts come from Square.
 - Google Business Profile: reviews, review replies and holiday hours.
 
-## Pricing (monthly, setup $49 counted toward the first month; the monthly plan starts when texting goes live)
+## Pricing (monthly; no setup fee and the first month free for now; the monthly plan starts when texting goes live)
 
 - Starter, $49/month: for solo stylists and booth renters; 700 texts and call minutes (shared, any mix).
 - Light, $99/month: for salons with a team; 1,300 texts and call minutes; team sign-ins; 30 minutes a month of AI phone answering, then $10 per 40 up to a monthly limit the owner chooses.

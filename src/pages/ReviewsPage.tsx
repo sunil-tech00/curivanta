@@ -33,7 +33,7 @@ const FAQ = [
   { q: 'What if a client is unhappy?', a: 'They still get your Google link like everyone else. If they reply with a 1, 2 or 3, it shows up in your app and your Monday email so you can call them and make it right.' },
   { q: 'Can it reply to my Google reviews?', a: 'Connect Google and every new review gets a reply already written, in your salon\'s voice, for you to approve. Nothing is posted until you say so.' },
   { q: 'How many requests go out?', a: '10 a day, picked at random from the day\'s checkouts. You can choose fewer or pause any time.' },
-  { q: 'How much does it cost?', a: '$49 a month per location, plus $49 setup that\'s taken off your first month. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.' },
+  { q: 'How much does it cost?', a: '$49 a month per location, with no setup fee and your first month free. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.' },
   { q: 'Can I add the full front desk later?', a: 'Yes, in one tap from Billing: missed-call text-back, the AI that answers texts and books, and on Pro the AI answering your calls. Same number, nothing to set up again.' },
 ];
 
@@ -73,7 +73,7 @@ const ReviewsPage = () => {
                   <a className="h-btn h-btn-primary" href={START_URL} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a>
                   <a className="h-btn h-btn-ghost" href="#how">How it works</a>
                 </div>
-                <div className="h-notes"><span>$49 setup, taken off your first month</span><span>No contract</span><span>Built by a salon owner</span></div>
+                <div className="h-notes"><span>No setup fee, first month free</span><span>No contract</span><span>Built by a salon owner</span></div>
               </div>
               <Phone />
             </div>
@@ -126,7 +126,7 @@ const ReviewsPage = () => {
                     <li>Ratings by text, and who to call back</li>
                     <li>Replies to your Google reviews, drafted for you</li>
                     <li>The Curivanta app and a Monday email</li>
-                    <li>$49 setup, taken off your first month</li>
+                    <li>No setup fee, and your first month free</li>
                   </ul>
                   <div className="h-ctas" style={{ marginTop: 18 }}><a className="h-btn h-btn-primary" href={START_URL} data-umami-event="cta_get_started" data-umami-event-where="reviews_price">Get started</a></div>
                 </div>

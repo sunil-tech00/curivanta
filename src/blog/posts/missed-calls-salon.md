@@ -78,4 +78,4 @@ Once those callers are booked, the next step is getting them to tell others. Rea
 
 ---
 
-*Curivanta texts your missed callers back within about a minute and books them into your real calendar. Plans start at $49 a month, and the $49 setup counts toward your first month. [See plans and pricing](/#pricing).*
+*Curivanta texts your missed callers back within about a minute and books them into your real calendar. Plans start at $49 a month, with no setup fee and your first month free. [See plans and pricing](/#pricing).*

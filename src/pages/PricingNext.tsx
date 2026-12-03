@@ -40,7 +40,7 @@ const ROWS: [string, string, string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ['When does my monthly plan start?', 'When texting goes live, usually a few days after you sign up, once the phone carriers approve your number. The $49 setup paid at sign-up is credited to your first month.'],
+  ['When does my monthly plan start?', 'When texting goes live, usually a few days after you sign up, once the phone carriers approve your number. There\'s no setup fee, and your first month is free.'],
   ['What counts as a text or a call minute?', 'Texts are the messages Curivanta sends for you: replies, text-backs, confirmations and review requests. Call minutes are the time calls spend on your Curivanta number. Calls you pick up on your own salon phone don\'t count. Texts and minutes share one allowance, and unused ones don\'t carry over.'],
   ['What if I go over?', 'Extra texts or call minutes are $10 per 250, added to your next bill. We email you at 80%, so it\'s never a surprise.'],
   ['Can I use just one feature, like review requests only?', 'Yes. Curivanta Reviews is $49 a month for review requests only, for salons with a team that keep their own phone line, on SalonUltimate or Square: 10 a day, with replies to your Google reviews drafted for you. See curivanta.com/reviews-plan. For other features on their own, pick a plan and switch off what you don\'t need in the app.'],
@@ -58,7 +58,7 @@ const PricingNext = () => {
         <section className="nx-hero nx-hero-sm">
           <div className="nx-wrap nx-hero-in">
             <h1>Simple plans with clear prices.</h1>
-            <p className="nx-lede nx-lede-wide">Per location, month to month. $49 to get started, credited to your first month.<br />Your monthly plan starts only when texting goes live.</p>
+            <p className="nx-lede nx-lede-wide">Per location, month to month. No setup fee, and your first month is free.<br />Your monthly plan starts only when texting goes live.</p>
           </div>
         </section>
 
