@@ -85,16 +85,6 @@ const SALONULTIMATE: PageDef = {
           <li><small>A few days</small><h3>Texting goes live</h3><p>We register your number with the phone carriers, and check a real text gets through before you go live.</p></li>
           <li><small>Any time</small><h3>Disconnect in one step</h3><p>Remove the receptionist in SalonUltimate and Curivanta can no longer see or change anything.</p></li>
         </ol>
-        {/* Real totals from the two pilot salons, both on SalonUltimate, Nov 14-22, 2026 (same as the homepage). */}
-        <div className="nx-statpanel" style={{ marginTop: 56 }}>
-          <p className="nx-statband-h">The first week live at two SalonUltimate salons</p>
-          <div className="nx-statcards">
-            <div><b>17</b><span>missed calls texted back</span></div>
-            <div><b>23</b><span>calls answered by the AI</span></div>
-            <div><b>11</b><span>new Google reviews, all 5 stars</span></div>
-            <div><b>4.4 → 4.5</b><span>Google rating in one week</span></div>
-          </div>
-        </div>
       </div>
     </section>
   ),
