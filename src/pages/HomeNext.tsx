@@ -27,7 +27,7 @@ const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call';
     { from: 'salon', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow Or reply 1-5 to rate Maya.' },
     { from: 'me', t: '5! She was amazing' },
   ] },
-  { key: 'calls', tab: 'Calls (Pro)', icon: I.headset, kind: 'call', when: '0:48', done: 'Booked Sat 10:00 · confirmation texted', msgs: [
+  { key: 'calls', tab: 'Calls', icon: I.headset, kind: 'call', when: '0:48', done: 'Booked Sat 10:00 · confirmation texted', msgs: [
     { from: 'salon', t: "Hi, thanks for calling Glow Studio. I'm the salon's automated assistant, and this call is recorded and transcribed. How can I help?" },
     { from: 'me', t: 'Can Maya do a trim Saturday morning?' },
     { from: 'salon', t: 'She has ten or eleven thirty. Which works?' },
@@ -72,13 +72,13 @@ const FEED = [
 
 const PRODUCTS = [
   { icon: I.user, t: 'Knows your clients', to: '/salonultimate', d: 'Who is on that phone, their usual stylist and what is booked, from your booking software.' },
+  { icon: I.user, t: 'Every client on one page', to: '/owner-app#client-page', d: 'Every call, text, visit and review, and what is coming up.' },
   { icon: I.chat, t: 'Books into your calendar', to: '/missed-calls', d: 'Answers questions and books real open times straight into SalonUltimate or Square.' },
   { icon: I.missed, t: 'Missed-call text-back', to: '/missed-calls', d: 'A text within a minute. Left a voicemail? The text answers it.' },
   { icon: I.star, t: 'Review requests', to: '/reviews', d: 'One short text after a visit, with your Google link.' },
   { icon: I.reply, t: 'Google review replies', to: '/reviews', d: 'A reply drafted for every new review, you approve.' },
   { icon: I.phone, t: 'Phone', to: '/phone', d: 'Call from the app with your number. Hold and transfer.' },
-  { icon: I.headset, t: 'Calls answered', to: '/phone', d: 'On Pro, calls nobody picks up get answered and booked.', pro: true },
-  { icon: I.user, t: 'Every client on one page', to: '/owner-app#client-page', d: 'Every call, text, visit and review, and what is coming up.' },
+  { icon: I.headset, t: 'Calls answered', to: '/phone', d: 'Calls nobody picks up, answered and booked. 30 minutes a month on Light, 200 on Pro.' },
   { icon: I.chart, t: 'Home and morning email', to: '/owner-app', d: 'How the salon did, and what needs you.' },
   { icon: I.scissors, t: 'Cover the Chair', to: '/cover-the-chair', d: 'A stylist calls out? Their clients are texted in one tap and moved.' },
   { icon: I.bolt, t: 'Curi, your assistant', to: '/owner-app#curi', d: 'Ask, or tell it what to change. You confirm with a tap.' },
@@ -86,7 +86,7 @@ const PRODUCTS = [
 ];
 
 const JOURNEY: { step: string; title: string; text: string; card: Line[]; link?: [string, string] }[] = [
-  { step: 'Missed call', title: "You're with a client and the phone rings", text: 'Callers hear your greeting, in your words or your own voice. On Pro, the call can be answered for you instead.', card: [{ who: 'note', t: 'Missed call from Dana · 2:14 PM' }] },
+  { step: 'Missed call', title: "You're with a client and the phone rings", text: 'Callers hear your greeting, in your words or your own voice. On Light and Pro, the call can be answered for you instead.', card: [{ who: 'note', t: 'Missed call from Dana · 2:14 PM' }] },
   { step: 'Text back', title: 'Dana gets a text within a minute', text: "Most people would rather text than leave a voicemail. If she did leave one, it's in your app as text.", card: [{ who: 'us', t: "Hi, it's Glow Studio. Sorry we missed your call! How can we help?" }] },
   { step: 'Booked', title: 'She books by text into your calendar', text: 'Only times that are really open. SalonUltimate and Square bookings go straight in; anything else gets your booking link.', card: [{ who: 'them', t: 'Saturday at 10?' }, { who: 'ok', t: 'Booked Sat 10:00 with Maya' }] },
   { step: 'Visit', title: 'She comes in and checks out as usual', text: 'Nothing changes at the desk. The checkout adds to her client page: visits, usual stylist, what she books.', card: [{ who: 'note', t: 'Checkout · cut and color with Maya · $140' }] },
@@ -128,7 +128,7 @@ const HomeNext = () => {
         <section className="nx-hero">
           <div className="nx-wrap nx-hero-in">
             <h1>Your front desk when everyone's with a client.</h1>
-            <p className="nx-beats">Missed calls texted back. Clients remembered. More 5-star reviews.</p>
+            <p className="nx-beats">Knows your clients. Books them in. Texts back the calls you miss.</p>
             <p className="nx-lede">
               Curivanta is the front desk for salons. It knows your clients from your booking software, so a returning
               client is offered their usual stylist and booked straight into SalonUltimate or Square. It answers the calls
@@ -138,6 +138,7 @@ const HomeNext = () => {
               <a className="nx-btn" href={START_URL}>Get started</a>
               <a className="nx-btn nx-btn-ghost" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="home_hero">Hear it answer as your salon</a>
             </div>
+            <p className="nx-hear">On SalonUltimate? <Link to="/salonultimate">See how it works with your appointment book →</Link></p>
             <p className="nx-hear">Or call our demo salon now: <a href="tel:+19495231889">(949) 523-1889</a></p>
             <p className="nx-fine">From $49/month · AI call answering on Light and Pro · Set up in about 15 minutes · No contract</p>
           </div>
@@ -204,7 +205,7 @@ const HomeNext = () => {
               {PRODUCTS.map(p => (
                 <Link className="nx-tile" to={p.to} key={p.t}>
                   <span className="nx-ic">{p.icon}</span>
-                  <h3>{p.t}{p.pro && <em className="nx-pro">Pro</em>}</h3>
+                  <h3>{p.t}</h3>
                   <p>{p.d}</p>
                   <span className="nx-more">Learn more {I.arrow}</span>
                 </Link>

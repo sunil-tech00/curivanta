@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ProductPage, type PageDef } from './NextPages';
-import { I, TRY_URL } from './next/Chrome';
+import { I, START_URL, TRY_URL } from './next/Chrome';
 
 // curivanta.com/salonultimate (rewritten 2026-12-05, Sunil: show a SalonUltimate owner what only Curivanta does, not
 // the missed-call/AI-receptionist pitch every front desk makes). Each claim follows curivanta-app:
@@ -37,11 +37,13 @@ const SALONULTIMATE: PageDef = {
   plan: 'Made for SalonUltimate salons',
   h1: 'The front desk that knows your SalonUltimate clients.',
   lede: "Curivanta connects to SalonUltimate. When a client calls or texts, it looks up their number and sees who they are, who they usually see and when they're booked next. Bookings go into the same appointment book your front desk uses.",
+  // Get started = Light (the sign-up default); Pro has its own link. Same plans and minutes as /pricing.
+  fine: <>Light $99/month includes 30 minutes a month of calls answered by the AI · <a href={START_URL + '?plan=pro'}>Pro $149/month</a> includes 200 · No setup fee, first month free</>,
   ctas: <a className="nx-btn nx-btn-ghost" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="salonultimate_hero">Hear it as your salon</a>,
   art: { el: <BookedVideo /> },
   rows: [
     { h: 'Recognizes clients by their phone number', p: "When a call or text comes in, Curivanta looks the number up in SalonUltimate. It sees the names on that phone, the last year of visits, who each person usually sees and anything already booked, so clients don't have to repeat themselves.",
-      points: ['A family on one phone: it books the person they ask about', 'Texts, and calls the AI answers', 'Numbers that had no name in your app get one'],
+      points: ['A family on one phone: it books the person they ask about', 'Texts, and calls the AI answers (Light and Pro)', 'Numbers that had no name in your app get one'],
       art: { su: {
         head: 'Incoming call · (571) 555-0142',
         rows: [['Dana Reyes', 'client since 2023'], ['Usual', 'cut and color with Maya, about every 8 weeks'], ['Last visit', 'Oct 14 with Maya']],
@@ -99,7 +101,7 @@ const SALONULTIMATE: PageDef = {
     ['We run several locations on one franchise site. Does that work?', 'Yes. Curivanta picks your location by store number, ZIP code and phone number, so each location has its own setup, openings, bookings and checkouts.'],
     ['Can I hear it before I sign up?', 'Yes. Find your salon on our preview page and call: the AI answers as your salon. If your salon books online through SalonUltimate, it offers your real open times. Nothing is booked during a preview.'],
     ['Is anyone actually using it on SalonUltimate?', "Yes. Curivanta runs every day in our founder's own SalonUltimate salons: texting clients, booking into SalonUltimate, sending review requests and answering calls."],
-    ['How much does it cost?', "Starter is $49 a month for solo stylists, Light is $99 for salons with a team, and Pro is $149 with AI phone answering. There's no setup fee, your first month is free, and the monthly plan starts only when your texting goes live."],
+    ['How much does it cost?', "Light is $99 a month for salons with a team and includes 30 minutes a month of calls answered by the AI. Pro is $149 a month with 200 minutes, for salons that want the AI answering most missed calls. Starter is $49 for solo stylists, without AI call answering. There's no setup fee, your first month is free, and the monthly plan starts only when your texting goes live."],
   ],
   next: [['/cover-the-chair', 'Cover the Chair'], ['/missed-calls', 'Missed calls and texts'], ['/square', 'Square']],
   final: ['Try it with your own SalonUltimate salon.', 'Setup is adding one receptionist. Your monthly plan starts only when texting goes live.'],

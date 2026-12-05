@@ -21,6 +21,7 @@ export type PageDef = {
   ctas?: JSX.Element;                // an extra button beside Get started (instead of See pricing)
   after?: JSX.Element;               // a section after the feature rows
   final?: [string, string];          // closing heading and line, instead of the generic ones
+  fine?: JSX.Element;                // a small line under the hero buttons (plans and prices)
 };
 
 // What Curivanta finds in SalonUltimate for the number calling, then what happens next.
@@ -120,7 +121,7 @@ export const PAGES: Record<string, PageDef> = {
   phone: {
     title: 'A phone system for salons: calls in the app, answered when you can\'t | Curivanta',
     h1: 'Answer your salon calls from anywhere.',
-    lede: 'Call clients from the app with your salon\'s number, put calls on hold or transfer them, and on Pro, have calls nobody picks up answered and booked for you.',
+    lede: 'Call clients from the app with your salon\'s number, put calls on hold or transfer them, and have calls nobody picks up answered and booked for you: 30 minutes a month on Light, 200 on Pro.',
     plan: 'Calls answered for you: Pro, or 30 minutes a month on Light',
     art: { head: 'Glow Studio', sub: 'On a call · 7:42 PM, after hours', done: 'Booked Sat 10:00 · confirmation texted', call: [
       { who: 'ai', t: "Hi, thanks for calling Glow Studio. I'm the salon's automated assistant, and this call is recorded and transcribed. How can I help?" },
@@ -132,7 +133,7 @@ export const PAGES: Record<string, PageDef> = {
       { h: 'Your salon line in the app', p: 'Call clients from your phone or computer and they see your salon\'s number. Incoming calls ring whoever has the Phone screen open. On Android, calls can ring the app even when it\'s closed.',
         points: ['Hold, and pick up from another phone', 'Transfer to a team member or a cell', 'Your salon name on caller ID'],
         art: { head: 'Phone', list: [['green', 'Dana · outgoing, 3 min', '4:10 PM'], ['amber', 'On hold for Jess', '3:58 PM'], ['blue', 'Transferred to the back desk', '3:20 PM'], ['red', 'Missed · texted back', '2:14 PM']] } },
-      { h: 'Calls answered when nobody can pick up', p: 'On Pro, the assistant answers when nobody can. It says up front that it\'s automated and the call is recorded, answers questions from your menu, and books real open times.',
+      { h: 'Calls answered when nobody can pick up', p: 'On Light and Pro, the assistant answers when nobody can. It says up front that it\'s automated and the call is recorded, answers questions from your menu, and books real open times.',
         points: ['Knows returning clients and their usual', 'Takes a message, or asks you to call back', 'Switches to Spanish when the caller does', 'On a bad line, offers to finish by text'],
         art: { head: 'Call with Dana', sub: 'Answered by the AI receptionist · 2 min', ended: '2:04', done: 'Booked a trim with Maya, Sat 10:00', call: [
           { who: 'caller', t: 'Is there parking near you?' },
@@ -141,9 +142,9 @@ export const PAGES: Record<string, PageDef> = {
       { h: 'You choose when it answers', p: 'Always, or only when you\'re closed. Every call it took is in your app: play the recording or read what was said. Callers can ask for a person or leave a voicemail any time.',
         art: { head: 'Calls and texts settings', tiles: [['Always', 'or only when closed'], ['200 min', 'a month on Pro'], ['30 min', 'a month on Light'], ['$10', 'per 50 more on Pro']] } },
     ],
-    facts: [[I.phone, 'Your number', 'Calls show your salon number'], [I.headset, 'Answered', 'On Pro, 200 minutes a month'], [I.chat, 'Recorded', 'With a transcript in the app'], [I.user, 'Hold and transfer', 'On every plan']],
+    facts: [[I.phone, 'Your number', 'Calls show your salon number'], [I.headset, 'Answered', '200 minutes on Pro, 30 on Light'], [I.chat, 'Recorded', 'With a transcript in the app'], [I.user, 'Hold and transfer', 'On every plan']],
     faq: [
-      ['Does an AI answer my phone?', 'On Pro, yes, when nobody picks up. It says it\'s the salon\'s automated assistant and that the call is recorded and transcribed. On Starter and Light, callers hear your greeting, can leave a voicemail, and get a text right away. Light includes 30 minutes a month to try the assistant.'],
+      ['Does an AI answer my phone?', 'On Light and Pro, yes, when nobody picks up. It says it\'s the salon\'s automated assistant and that the call is recorded and transcribed. Light includes 30 minutes a month and Pro 200. On Starter, callers hear your greeting, can leave a voicemail, and get a text right away.'],
       ['How many calls does Pro cover?', '200 minutes a month, around 100 typical booking calls. Extra minutes are $10 per 50, and we let you know at 80%.'],
       ['Can I move my existing number to Curivanta?', 'Not yet. For now, salons keep their number and forward the calls they miss to Curivanta.'],
     ],
@@ -287,6 +288,7 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
                 <a className="nx-btn" href={START_URL}>Get started</a>
                 {page.ctas ?? <Link className="nx-btn nx-btn-ghost" to="/pricing">See pricing</Link>}
               </div>
+              {page.fine && <p className="nx-fine">{page.fine}</p>}
             </div>
             <div className="nx-phero-art"><ArtCard art={page.art} /></div>
           </div>

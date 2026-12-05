@@ -34,7 +34,7 @@ const FAQ = [
   { q: 'Can it reply to my Google reviews?', a: 'Connect Google and every new review gets a reply already written, in your salon\'s voice, for you to approve. Nothing is posted until you say so.' },
   { q: 'How many requests go out?', a: '10 a day, picked at random from the day\'s checkouts. You can choose fewer or pause any time.' },
   { q: 'How much does it cost?', a: '$49 a month per location, with no setup fee and your first month free. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.' },
-  { q: 'Can I add the full front desk later?', a: 'Yes, in one tap from Billing: missed-call text-back, the AI that answers texts and books, and on Pro the AI answering your calls. Same number, nothing to set up again.' },
+  { q: 'Can I add the full front desk later?', a: 'Yes, in one tap from Billing: missed-call text-back, the AI that answers texts and books, and on Light and Pro the AI answering your calls. Same number, nothing to set up again.' },
 ];
 
 const Phone = () => (
