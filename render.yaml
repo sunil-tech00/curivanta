@@ -88,6 +88,9 @@ services:
         source: /blog/stylist-calls-out-sick
         destination: /blog/stylist-calls-out-sick/index.html
       - type: rewrite
+        source: /blog/salon-google-review-replies
+        destination: /blog/salon-google-review-replies/index.html
+      - type: rewrite
         source: /roi
         destination: /roi/index.html
       - type: rewrite
