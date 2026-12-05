@@ -332,7 +332,7 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
           <div className="nx-wrap nx-final-in">
             <h2>{page.final?.[0] ?? 'Stop losing bookings to missed calls.'}</h2>
             <p>{page.final?.[1] ?? 'Set up in about 15 minutes. Your monthly plan starts only when texting goes live.'}</p>
-            <div className="nx-ctas"><a className="nx-btn" href={START_URL}>Get started</a><Link className="nx-btn nx-btn-ghost" to="/roi">Try the ROI calculator</Link></div>
+            <div className="nx-ctas"><a className="nx-btn" href={START_URL}>Get started</a>{page.ctas ?? <Link className="nx-btn nx-btn-ghost" to="/roi">Try the ROI calculator</Link>}</div>
           </div>
         </section>
       </main>

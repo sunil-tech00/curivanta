@@ -32,24 +32,43 @@ const BookedVideo = () => {
   );
 };
 
+// The hero: the ad video, with what Curivanta found in SalonUltimate for that caller beside it (same caller, Dana Reyes,
+// women's cut with Maya, as in the video).
+const HeroArt = () => (
+  <div className="nx-su-hero">
+    <BookedVideo />
+    <div className="nx-card nx-su-float" aria-label="What Curivanta found in SalonUltimate for this caller">
+      <div className="nx-card-h">{I.phone}Incoming call · (949) 555-0142</div>
+      <div className="nx-su-found">
+        <p className="nx-su-k">Found in SalonUltimate</p>
+        <ul>
+          <li><b>Dana Reyes</b><span>client since 2023</span></li>
+          <li><b>Usual</b><span>women's cut with Maya</span></li>
+          <li><b>Last visit</b><span>Oct 14</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+);
+
 const SALONULTIMATE: PageDef = {
   title: 'AI front desk for SalonUltimate: knows your clients, books into your appointment book | Curivanta',
   plan: 'Made for SalonUltimate salons',
   h1: 'The front desk that knows your SalonUltimate clients.',
   lede: "Curivanta connects to SalonUltimate. When a client calls or texts, it looks up their number and sees who they are, who they usually see and when they're booked next. Bookings go into the same appointment book your front desk uses.",
   // Get started = Light (the sign-up default); Pro has its own link. Same plans and minutes as /pricing.
-  fine: <>Light $99/month includes 30 minutes a month of calls answered by the AI · <a href={START_URL + '?plan=pro'}>Pro $149/month</a> includes 200 · No setup fee, first month free</>,
+  fine: <>Or call our demo salon now: <a href="tel:+19495231889" data-umami-event="demo_call" data-umami-event-where="salonultimate_hero">(949) 523-1889</a><br />Light $99/month includes 30 minutes a month of calls answered by the AI · <a href={START_URL + '?plan=pro'}>Pro $149/month</a> includes 200 · No setup fee, first month free</>,
   ctas: <a className="nx-btn nx-btn-ghost" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="salonultimate_hero">Hear it as your salon</a>,
-  art: { el: <BookedVideo /> },
+  art: { el: <HeroArt /> },
   rows: [
     { h: 'Recognizes clients by their phone number', p: "When a call or text comes in, Curivanta looks the number up in SalonUltimate. It sees the names on that phone, the last year of visits, who each person usually sees and anything already booked, so clients don't have to repeat themselves.",
       points: ['A family on one phone: it books the person they ask about', 'Texts, and calls the AI answers (Light and Pro)', 'Numbers that had no name in your app get one'],
       art: { su: {
         head: 'Incoming call · (571) 555-0142',
-        rows: [['Dana Reyes', 'client since 2023'], ['Usual', 'cut and color with Maya, about every 8 weeks'], ['Last visit', 'Oct 14 with Maya']],
+        rows: [['Dana Reyes', 'client since 2023'], ['Usual', "women's cut with Maya, about every 8 weeks"], ['Last visit', 'Oct 14 with Maya']],
         call: [
-          { who: 'caller', t: 'Hi, I need to book my color.' },
-          { who: 'ai', t: 'Hi Dana! Cut and color with Maya again? She has Saturday at ten or one thirty.' },
+          { who: 'caller', t: 'Hi, I need a haircut this weekend.' },
+          { who: 'ai', t: "Hi Dana! Another women's cut with Maya? She has Saturday at ten or eleven." },
           { who: 'caller', t: 'Ten is perfect.' },
         ],
         done: 'Booked in SalonUltimate: Dana, Sat 10:00 with Maya',
@@ -66,7 +85,7 @@ const SALONULTIMATE: PageDef = {
     { h: 'The text back answers the voicemail', p: 'When someone leaves a voicemail, the text they get back answers what they said. If you let clients cancel, the text asks them to confirm and then cancels it in SalonUltimate. Otherwise it goes to Needs you with what to do.',
       art: { head: 'Voicemail · 8:12 AM', chat: [
         { who: 'note', t: '"Hi, it\'s Rosa. I have a color at 3:30 today but I\'m sick and can\'t make it."' },
-        { who: 'us', t: "Hi Rosa, this is Glow Studio. Sorry you're not feeling well! We got your message about your 3:30 today and will let the team know." },
+        { who: 'us', t: "Hi, this is Glow Studio. So sorry you're not feeling well, Rosa! We got your message about your 3:30 today and will let the team know." },
         { who: 'ok', t: "Needs you: cancel Rosa's 3:30 PM today, wants to rebook" },
       ] } },
     { h: 'When a stylist calls out sick', id: 'cover', p: 'Pick the stylist and the day. Curivanta pulls her appointments from SalonUltimate, finds who else is free for the same service, and texts each client. When a client replies, the AI moves or cancels the appointment once they say yes.',
@@ -78,15 +97,16 @@ const SALONULTIMATE: PageDef = {
       art: { head: 'Dana · after the visit', chat: [{ who: 'note', t: 'Checkout in SalonUltimate · cut and color with Maya' }, { who: 'us', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow Or reply 1-5 to rate Maya.' }, { who: 'them', t: '5!' }] } },
   ],
   after: (
-    <section className="nx-sec nx-soft">
+    <section className="nx-sec nx-soft" id="first-week">
       <div className="nx-wrap">
-        <div className="nx-head"><h2>Setup: add one receptionist</h2><p>You don't share your password or install anything. Your staff keeps using SalonUltimate the same way.</p></div>
+        <div className="nx-head"><h2>Your first week</h2><p>You don't share your password or install anything. Your staff keeps using SalonUltimate the same way.</p></div>
         <ol className="nx-timeline">
-          <li><small>About 5 minutes</small><h3>Add Curivanta as a Receptionist</h3><p>In SalonUltimate, add the email address shown in setup as a new employee. We accept the invite for you.</p></li>
-          <li><small>Automatic</small><h3>We import your menu</h3><p>Your services, prices and stylists, and live openings from your SalonUltimate online booking. On a franchise site, we find your store.</p></li>
-          <li><small>A few days</small><h3>Texting goes live</h3><p>We register your number with the phone carriers, and check a real text gets through before you go live.</p></li>
-          <li><small>Any time</small><h3>Disconnect in one step</h3><p>Remove the receptionist in SalonUltimate and Curivanta can no longer see or change anything.</p></li>
+          <li><small>Day 1 · about 15 minutes</small><h3>Sign up and add one receptionist</h3><p>In SalonUltimate, add a new employee named Curivanta Assistant with the email we give you. On the Employment tab, under Security, set Role to Receptionist and Remote Access to Full, then Save. We accept the invite for you.</p></li>
+          <li><small>Day 1</small><h3>We import your menu</h3><p>Your services, prices and stylists, and live openings from your SalonUltimate online booking. On a franchise site, we find your store.</p></li>
+          <li><small>Same day</small><h3>Your number works for calls</h3><p>Answer in the app, and voicemails arrive as text. You forward the calls you miss to your Curivanta number.</p></li>
+          <li><small>A few days later</small><h3>Texting goes live</h3><p>Once the phone carriers approve your number and a real test text gets through, text-back, booking, AI call answering and review requests switch on. Your plan starts then, and the first month is free.</p></li>
         </ol>
+        <p className="nx-center nx-su-help">Stuck on a step? Email <a href="mailto:hello@curivanta.com">hello@curivanta.com</a> and a real person helps you finish. To disconnect later, remove the receptionist in SalonUltimate.</p>
       </div>
     </section>
   ),
@@ -104,7 +124,7 @@ const SALONULTIMATE: PageDef = {
     ['How much does it cost?', "Light is $99 a month for salons with a team and includes 30 minutes a month of calls answered by the AI. Pro is $149 a month with 200 minutes, for salons that want the AI answering most missed calls. Starter is $49 for solo stylists, without AI call answering. There's no setup fee, your first month is free, and the monthly plan starts only when your texting goes live."],
   ],
   next: [['/cover-the-chair', 'Cover the Chair'], ['/missed-calls', 'Missed calls and texts'], ['/square', 'Square']],
-  final: ['Try it with your own SalonUltimate salon.', 'Setup is adding one receptionist. Your monthly plan starts only when texting goes live.'],
+  final: ['Try it with your own SalonUltimate salon.', 'Hear it first: call our demo salon at (949) 523-1889, or hear it answer as your own salon. Setup is adding one receptionist.'],
 };
 
 const SalonUltimatePage = () => <ProductPage page={SALONULTIMATE} />;

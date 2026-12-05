@@ -16,6 +16,12 @@ const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call';
     { from: 'salon', t: "Hi, it's Glow Studio. Sorry we missed your call! How can we help? You can book right here." },
     { from: 'me', t: 'Hi! Can I get in Saturday?' },
   ] },
+  // The text back answers the voicemail (2026-12-05, app/voicemail.py); cancelling needs the salon's "changes" switch.
+  { key: 'voicemail', tab: 'Voicemail', icon: I.chat, kind: 'sms', when: 'Today 8:14 AM', done: 'Voicemail answered · cancelled in SalonUltimate', msgs: [
+    { from: 'salon', t: "Hi, this is Glow Studio. So sorry you're sick, Rosa! Want me to cancel your color Thursday at 3:30 with Maya?" },
+    { from: 'me', t: 'Yes please' },
+    { from: 'salon', t: "Done, it's cancelled. Feel better! Text us when you'd like a new time." },
+  ] },
   // A returning client (2026-12-05, Sunil: show what only Curivanta does): known from the booking software by phone.
   { key: 'booking', tab: 'Booking', icon: I.cal, kind: 'sms', when: 'Today 2:15 PM', done: 'Knew Dana · booked in SalonUltimate', msgs: [
     { from: 'me', t: 'Hi! Can I get in Saturday?' },
