@@ -61,7 +61,7 @@ const SALONULTIMATE: PageDef = {
     { h: 'Clients can move or cancel, if you allow it', p: 'Turn this on and clients can move or cancel their own appointments by text or phone. You set the cutoff: 24 hours, or the same day up to 4, 2 or 1 hour before. Anything later goes to your front desk.',
       points: ["Only the client's own appointments", 'A move books the new time first, then cancels the old one', 'The client says yes before anything changes'],
       art: { head: 'Mark · text', chat: [{ who: 'them', t: 'Can I move my appointment to next week?' }, { who: 'us', t: "Sure! You're booked for a men's cut Thursday at 3:30 with Sam. Sam has next Tuesday at 4:00 or next Thursday at 3:30. Which works?" }, { who: 'them', t: 'Next Thursday' }, { who: 'ok', t: 'Moved in SalonUltimate: next Thursday, 3:30 PM' }] } },
-    { h: 'The text back answers the voicemail', p: 'When someone leaves a voicemail, the text they get back answers what they said. If the salon needs to do something, like cancel an appointment, it shows up in Needs you with the details.',
+    { h: 'The text back answers the voicemail', p: 'When someone leaves a voicemail, the text they get back answers what they said. If you let clients cancel, the text asks them to confirm and then cancels it in SalonUltimate. Otherwise it goes to Needs you with what to do.',
       art: { head: 'Voicemail · 8:12 AM', chat: [
         { who: 'note', t: '"Hi, it\'s Rosa. I have a color at 3:30 today but I\'m sick and can\'t make it."' },
         { who: 'us', t: "Hi Rosa, this is Glow Studio. Sorry you're not feeling well! We got your message about your 3:30 today and will let the team know." },
