@@ -35,7 +35,7 @@ const BookedVideo = () => {
 const SALONULTIMATE: PageDef = {
   title: 'AI front desk for SalonUltimate: knows your clients, books into your appointment book | Curivanta',
   plan: 'Made for SalonUltimate salons',
-  h1: 'It knows your clients the way your front desk does.',
+  h1: 'The front desk that knows your SalonUltimate clients.',
   lede: "Curivanta connects to SalonUltimate. When a client calls or texts, it looks up their number and sees who they are, their kids, their usual stylist and their next appointment. Bookings go into the same appointment book your front desk uses.",
   ctas: <a className="nx-btn nx-btn-ghost" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="salonultimate_hero">Hear it as your salon</a>,
   art: { el: <BookedVideo /> },
