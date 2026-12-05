@@ -85,6 +85,9 @@ services:
         source: /blog/salon-front-desk-spanish
         destination: /blog/salon-front-desk-spanish/index.html
       - type: rewrite
+        source: /blog/stylist-calls-out-sick
+        destination: /blog/stylist-calls-out-sick/index.html
+      - type: rewrite
         source: /roi
         destination: /roi/index.html
       - type: rewrite
