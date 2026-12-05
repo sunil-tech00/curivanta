@@ -770,3 +770,6 @@
 .nx .nx-sucard .nx-call-done { margin-top:4px; }
 .nx .nx-sucard:not(.dark) .nx-call-done { background:var(--accent-soft); color:var(--accent); }
 .nx .nx-phero-art .nx-sucard { max-width:440px; margin:0 auto; }
+.nx .nx-su-video { display:block; width:100%; max-width:420px; margin:0 auto; aspect-ratio:4/5; border-radius:22px; background:#0c2350; box-shadow:var(--shadow); }
+.nx .nx-su-fig { margin:0; }
+.nx .nx-su-fig figcaption { margin-top:10px; text-align:center; color:var(--ink3); font-size:13px; }

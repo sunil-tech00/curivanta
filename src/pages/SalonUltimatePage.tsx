@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ProductPage, type PageDef } from './NextPages';
 import { I, TRY_URL } from './next/Chrome';
 
@@ -8,29 +9,48 @@ import { I, TRY_URL } from './next/Chrome';
 // "change_hours" (24 h by default, same day 4/2/1 h), voicemail.py (the voicemail answered in the first text),
 // cover.py, visits.py, su_invites.py, online_booking.py, golive carrier_check, preview.py (real BookedBy openings).
 
+// The Meta ad "She called. It booked." (video/out/ad-she-called-4x5.mp4, 2026-12-03): the AI answers, checks openings,
+// and the booking lands in the appointment book. In the hero (Sunil, 2026-12-05): plays muted while in view, tap for sound.
+const BookedVideo = () => {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 });
+    o.observe(v);
+    return () => o.disconnect();
+  }, []);
+  return (
+    <figure className="nx-su-fig">
+      <video ref={ref} className="nx-su-video" muted playsInline loop controls preload="metadata"
+        poster="/video/she-called-booked-4x5-poster.jpg"
+        aria-label="A 19-second example at a sample salon: the AI answers a call, checks openings and books into the appointment book.">
+        <source src="/video/she-called-booked-4x5.mp4" type="video/mp4" />
+      </video>
+      <figcaption>A call answered and booked into the appointment book, in 19 seconds. Tap for sound.</figcaption>
+    </figure>
+  );
+};
+
 const SALONULTIMATE: PageDef = {
   title: 'AI front desk for SalonUltimate: knows your clients, books into your appointment book | Curivanta',
   plan: 'Made for SalonUltimate salons',
   h1: 'It knows your clients the way your front desk does.',
   lede: "Curivanta works inside SalonUltimate. When a client calls or texts, it already knows who's on that phone, who they usually see and what's booked. Then it books, moves or cancels right in your appointment book.",
   ctas: <a className="nx-btn nx-btn-ghost" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="salonultimate_hero">Hear it as your salon</a>,
-  art: { su: {
-    head: 'Incoming call · (571) 555-0142',
-    rows: [['Dana Lopez', 'mom of Elena and Max'], ['Elena', 'kids cut with Jess, about every 6 weeks'], ['Max', 'booked Thu 4:00 PM with Sam']],
-    call: [
-      { who: 'caller', t: 'Hi, I need to get Elena in for a haircut.' },
-      { who: 'ai', t: 'Hi Dana! Another kids cut with Jess for Elena? She has Saturday at ten or eleven thirty.' },
-      { who: 'caller', t: 'Ten is perfect.' },
-    ],
-    done: 'Booked in SalonUltimate: Elena, Sat 10:00 with Jess',
-  } },
+  art: { el: <BookedVideo /> },
   rows: [
     { h: 'It knows who is calling', p: "The moment a call or text comes in, Curivanta looks the number up in SalonUltimate: the names on that phone, a year of visits, each person's usual stylist and what's already booked. Your clients don't have to explain who they are.",
       points: ['A parent with three kids on one phone? It knows all three, and books the right one', 'Works for texts, and for calls the AI answers', 'Numbers you only knew as numbers get a name in your app, like "Elena & Max\'s family"'],
       art: { su: {
-        head: 'Text from (571) 555-0142',
-        rows: [["Elena & Max's family", '2 clients on this phone'], ['Coming up', 'Max · Thu 4:00 PM with Sam'], ['Last visit', 'Elena · Oct 20 with Jess']],
-        chat: [{ who: 'them', t: 'Is Max still on for Thursday?' }, { who: 'us', t: 'Yes! Max is booked Thursday at 4:00 PM with Sam. See you then!' }],
+        head: 'Incoming call · (571) 555-0142',
+        rows: [['Dana Lopez', 'mom of Elena and Max'], ['Elena', 'kids cut with Jess, about every 6 weeks'], ['Max', 'booked Thu 4:00 PM with Sam']],
+        call: [
+          { who: 'caller', t: 'Hi, I need to get Elena in for a haircut.' },
+          { who: 'ai', t: 'Hi Dana! Another kids cut with Jess for Elena? She has Saturday at ten or eleven thirty.' },
+          { who: 'caller', t: 'Ten is perfect.' },
+        ],
+        done: 'Booked in SalonUltimate: Elena, Sat 10:00 with Jess',
       } } },
     { h: 'It offers the usual', p: 'Because it reads the same history your front desk does, a returning client books in one reply. It only offers times that are really open, from the same live openings as your SalonUltimate online booking.',
       points: ['Their usual service with their usual stylist', 'Real open times, spread across the day', 'Booked by text, or by phone when the AI answers'],

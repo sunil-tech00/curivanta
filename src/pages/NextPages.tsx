@@ -11,7 +11,7 @@ import './next/next.css';
 
 // su: what Curivanta finds in SalonUltimate for a phone number, then the call or text that follows (salonultimate page).
 export type SuFound = { head: string; rows: [string, string][]; call?: Said[]; chat?: Line[]; done?: string };
-type Art = { client: true } | { su: SuFound } | { call: Said[]; head: string; sub: string; done?: string; ended?: string } | { img: string; frame: 'browser' | 'phone'; alt: string } | { chat: Line[]; head?: string } | { list: [string, string, string][]; head: string } | { tiles: [string, string][]; head: string };
+type Art = { client: true } | { su: SuFound } | { el: JSX.Element } | { call: Said[]; head: string; sub: string; done?: string; ended?: string } | { img: string; frame: 'browser' | 'phone'; alt: string } | { chat: Line[]; head?: string } | { list: [string, string, string][]; head: string } | { tiles: [string, string][]; head: string };
 type Row = { h: string; p: string; points?: string[]; note?: string; id?: string; art: Art };
 export type PageDef = {
   title: string; h1: string; lede: string; plan?: string; art: Art;
@@ -40,6 +40,7 @@ const SuCard = ({ su }: { su: SuFound }) => (
 const ArtCard = ({ art }: { art: Art }) => {
   if ('client' in art) return <ClientCard />;
   if ('su' in art) return <SuCard su={art.su} />;
+  if ('el' in art) return art.el;
   if ('call' in art) return <CallCard head={art.head} sub={art.sub} said={art.call} done={art.done} ended={art.ended} />;
   if ('img' in art) return art.frame === 'browser'
     ? <div className="nx-browser"><div className="nx-browser-bar"><i /><i /><i /><span>app.curivanta.com</span></div><img src={art.img} alt={art.alt} /></div>
