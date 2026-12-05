@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
+import { CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, SaidLine, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
 import NotFound from './NotFound';
 import { Anywhere } from './next/FrontDesk';
 import ClientCard from './next/ClientCard';
@@ -9,17 +9,37 @@ import './next/next.css';
 // rows that alternate sides, a strip of smaller facts, questions, and the closing ask. Served at
 // /new/<slug>, noindex. Facts follow curivanta-app (CLAUDE.md) and the current homepage FAQ.
 
-type Art = { client: true } | { call: Said[]; head: string; sub: string; done?: string; ended?: string } | { img: string; frame: 'browser' | 'phone'; alt: string } | { chat: Line[]; head?: string } | { list: [string, string, string][]; head: string } | { tiles: [string, string][]; head: string };
+// su: what Curivanta finds in SalonUltimate for a phone number, then the call or text that follows (salonultimate page).
+export type SuFound = { head: string; rows: [string, string][]; call?: Said[]; chat?: Line[]; done?: string };
+type Art = { client: true } | { su: SuFound } | { call: Said[]; head: string; sub: string; done?: string; ended?: string } | { img: string; frame: 'browser' | 'phone'; alt: string } | { chat: Line[]; head?: string } | { list: [string, string, string][]; head: string } | { tiles: [string, string][]; head: string };
 type Row = { h: string; p: string; points?: string[]; note?: string; id?: string; art: Art };
 export type PageDef = {
   title: string; h1: string; lede: string; plan?: string; art: Art;
   rows: Row[]; facts: [JSX.Element, string, string][]; faq: [string, React.ReactNode][];
   next: [string, string][];
   extra?: JSX.Element;
+  ctas?: JSX.Element;                // an extra button beside Get started (instead of See pricing)
+  after?: JSX.Element;               // a section after the feature rows
+  final?: [string, string];          // closing heading and line, instead of the generic ones
 };
+
+// What Curivanta finds in SalonUltimate for the number calling, then what happens next.
+const SuCard = ({ su }: { su: SuFound }) => (
+  <div className={su.call ? "nx-callcard nx-sucard dark" : "nx-card nx-sucard"}>
+    <div className="nx-card-h">{I.phone}{su.head}</div>
+    <div className="nx-su-found">
+      <p className="nx-su-k">Found in SalonUltimate</p>
+      <ul>{su.rows.map(([b, t]) => <li key={b + t}><b>{b}</b><span>{t}</span></li>)}</ul>
+    </div>
+    {su.call && <div className="nx-call-lines">{su.call.map((x, i) => <SaidLine key={i} s={x} delay={0.4 + i * 0.6} />)}</div>}
+    {su.chat && <div className="nx-su-chat"><Bubbles lines={su.chat} /></div>}
+    {su.done && <div className="nx-call-done">{I.check}{su.done}</div>}
+  </div>
+);
 
 const ArtCard = ({ art }: { art: Art }) => {
   if ('client' in art) return <ClientCard />;
+  if ('su' in art) return <SuCard su={art.su} />;
   if ('call' in art) return <CallCard head={art.head} sub={art.sub} said={art.call} done={art.done} ended={art.ended} />;
   if ('img' in art) return art.frame === 'browser'
     ? <div className="nx-browser"><div className="nx-browser-bar"><i /><i /><i /><span>app.curivanta.com</span></div><img src={art.img} alt={art.alt} /></div>
@@ -47,13 +67,13 @@ export const PAGES: Record<string, PageDef> = {
     ] },
     rows: [
       { h: 'A text within a minute of a missed call', p: 'Most people would rather text than leave a voicemail. Callers hear your greeting first, and get a text from your salon number right after.',
-        points: ['Your greeting in your own words, or your own recording', 'Voicemails arrive as text you can read, and audio you can play', 'Every call is logged on the client\'s page'],
+        points: ['Your greeting in your own words, or your own recording', 'Left a voicemail? The first text answers it, and you see what to do', 'Voicemails arrive as text you can read, and audio you can play', 'Every call is logged on the client\'s page'],
         art: { head: 'Calls today', list: [['red', 'Missed: (949) 555-0142 · texted back', '2:14 PM'], ['blue', 'Voicemail from Rosa, as text', '1:02 PM'], ['green', 'Answered in the app by Jess', '12:40 PM'], ['red', 'Missed: Dana · texted back', '11:15 AM']] } },
       { h: 'Answers questions from your own menu', p: 'Curivanta learns your services, prices and policies from your website, and your hours, holidays included, from your Google profile. Teach it once: save one of your replies with a tap and it answers that question next time.',
         points: ['Prices, parking, walk-ins, what to bring', 'Answers in Spanish when clients text in Spanish', 'Complaints and anything unclear come to you, with the whole conversation'],
         art: { head: 'Client · text', chat: [{ who: 'them', t: 'How much is a balayage? And do you have parking?' }, { who: 'us', t: 'Balayage starts at $180 with Maya or Jess. There\'s free parking behind the building. Want me to find you a time?' }] } },
       { h: 'Books real open times in your calendar', p: 'Only times that are really free. On SalonUltimate or Square, bookings go straight into your appointment book. On anything else, it sends your own online booking link.',
-        points: ['Knows returning clients and what they usually book', 'Clients can move or cancel by text, if you switch it on (never within 24 hours)', 'You get a notification for every booking'],
+        points: ['Knows returning clients and what they usually book', 'Clients can move or cancel by text, if you switch it on, never closer than the cutoff you choose', 'You get a notification for every booking'],
         art: { head: 'Sarah · text', chat: [{ who: 'them', t: 'Anything Saturday?' }, { who: 'us', t: 'Hi Sarah! Another root touch-up with Jess, like last time? She has 10:00 or 1:30.' }, { who: 'them', t: '10' }, { who: 'ok', t: 'Booked in SalonUltimate' }] } },
     ],
     facts: [[I.missed, 'Within a minute', 'Missed calls, day or night'], [I.cal, 'Straight in', 'SalonUltimate and Square bookings'], [I.chat, 'English and Spanish', 'Answers in the client\'s language'], [I.user, 'Hands off to you', 'Anything it can\'t handle']],
@@ -79,7 +99,7 @@ export const PAGES: Record<string, PageDef> = {
     ] },
     rows: [
       { h: 'One short text after checkout', p: 'Curivanta reads your SalonUltimate or Square checkouts and texts clients about an hour later. You choose how many go out a day, and clients are picked at random across the day.',
-        points: ['Texts go out only between 9 AM and 8 PM', 'Nobody is asked more than once in 90 days', 'Your wording, or ours'],
+        points: ['Texts go out only between 9 AM and 8 PM', 'Nobody is asked more than once in 90 days', 'Your wording, or ours', 'No booking software? Ask a client by hand from the app'],
         art: { head: 'Review requests today', list: [['green', 'Priya · replied 5', '3:40 PM'], ['amber', 'Mark · sent', '2:15 PM'], ['green', 'Dana · left a Google review', '1:05 PM'], ['red', 'Lena · rated 3, with a note', '11:30 AM']] } },
       { h: 'Every request includes your Google link', p: 'No review gating: happy client or not, the request has your Google link, as Google\'s rules require. Clients can also reply 1 to 5. A low rating or a note comes straight to you, so you can make it right.',
         points: ['Ratings by stylist, so you see who clients love', 'A notification when someone needs a call back'],
@@ -264,7 +284,7 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
               <p className="nx-lede">{page.lede}</p>
               <div className="nx-ctas left">
                 <a className="nx-btn" href={START_URL}>Get started</a>
-                <Link className="nx-btn nx-btn-ghost" to="/pricing">See pricing</Link>
+                {page.ctas ?? <Link className="nx-btn nx-btn-ghost" to="/pricing">See pricing</Link>}
               </div>
             </div>
             <div className="nx-phero-art"><ArtCard art={page.art} /></div>
@@ -289,6 +309,8 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
           </div>
         </section>
 
+        {page.after}
+
         <section className="nx-wrap">
           <div className="nx-facts">
             {page.facts.map(([icon, h, p]) => <div key={h}><span className="nx-ic">{icon}</span><b>{h}</b><span>{p}</span></div>)}
@@ -305,8 +327,8 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
 
         <section className="nx-final">
           <div className="nx-wrap nx-final-in">
-            <h2>Stop losing bookings to missed calls.</h2>
-            <p>Set up in about 15 minutes. Your monthly plan starts only when texting goes live.</p>
+            <h2>{page.final?.[0] ?? 'Stop losing bookings to missed calls.'}</h2>
+            <p>{page.final?.[1] ?? 'Set up in about 15 minutes. Your monthly plan starts only when texting goes live.'}</p>
             <div className="nx-ctas"><a className="nx-btn" href={START_URL}>Get started</a><Link className="nx-btn nx-btn-ghost" to="/roi">Try the ROI calculator</Link></div>
           </div>
         </section>

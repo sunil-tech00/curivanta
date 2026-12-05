@@ -747,3 +747,26 @@
 @media (max-width:860px) { .nx .nx-watch { border-radius:14px; } .nx .nx-watch-btn { width:64px; height:64px; }
   .nx .nx-watch-btn svg { width:26px; height:26px; } .nx .nx-watch-btn.small { right:10px; bottom:10px; width:38px; height:38px; } }
 @media (prefers-reduced-motion:reduce) { .nx .nx-watch-btn { transition:none; } }
+
+/* SalonUltimate page: what Curivanta finds for the number calling (2026-12-05) */
+.nx .nx-sucard { display:flex; flex-direction:column; gap:10px; padding:18px; }
+.nx .nx-sucard .nx-card-h { margin-bottom:0; }
+.nx .nx-sucard .nx-card-h svg { width:15px; height:15px; color:var(--accent); }
+.nx .nx-su-found { background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:10px 14px 6px; }
+.nx .nx-su-k { margin:0 0 4px; font-size:12px; font-weight:700; color:var(--ink3); letter-spacing:.02em; }
+.nx .nx-su-found ul { list-style:none; padding:0; margin:0; }
+.nx .nx-su-found li { display:flex; gap:10px; align-items:baseline; padding:6px 0; border-top:1px solid var(--line); font-size:14px; }
+.nx .nx-su-found li:first-child { border-top:0; }
+.nx .nx-su-found li b { white-space:nowrap; }
+.nx .nx-su-found li span { color:var(--ink2); }
+.nx .nx-su-chat { display:flex; flex-direction:column; gap:8px; }
+.nx .nx-sucard .nx-call-lines { margin:0; }
+.nx .nx-sucard.dark .nx-card-h { color:rgba(255,255,255,.7); }
+.nx .nx-sucard.dark .nx-card-h svg { color:#5fd3a2; }
+.nx .nx-sucard.dark .nx-su-found { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.12); }
+.nx .nx-sucard.dark .nx-su-k { color:#9cc2ff; }
+.nx .nx-sucard.dark .nx-su-found li { border-top-color:rgba(255,255,255,.1); }
+.nx .nx-sucard.dark .nx-su-found li span { color:rgba(255,255,255,.72); }
+.nx .nx-sucard .nx-call-done { margin-top:4px; }
+.nx .nx-sucard:not(.dark) .nx-call-done { background:var(--accent-soft); color:var(--accent); }
+.nx .nx-phero-art .nx-sucard { max-width:440px; margin:0 auto; }

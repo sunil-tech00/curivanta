@@ -14,11 +14,12 @@ type Msg = { from: 'salon' | 'me'; t: string };
 const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call'; when: string; msgs: Msg[]; done: string }[] = [
   { key: 'textback', tab: 'Text-back', icon: I.missed, kind: 'sms', when: 'Today 2:14 PM', done: 'Missed call texted back in 38 seconds', msgs: [
     { from: 'salon', t: "Hi, it's Glow Studio. Sorry we missed your call! How can we help? You can book right here." },
-    { from: 'me', t: 'Hi! Anything Saturday for a cut and color?' },
+    { from: 'me', t: 'Hi! Can I get in Saturday?' },
   ] },
-  { key: 'booking', tab: 'Booking', icon: I.cal, kind: 'sms', when: 'Today 2:15 PM', done: 'Booked in your calendar', msgs: [
-    { from: 'me', t: 'Hi! Anything Saturday for a cut and color?' },
-    { from: 'salon', t: 'Maya has 10:00 or 1:30 on Saturday. Which works?' },
+  // A returning client (2026-12-05, Sunil: show what only Curivanta does): known from the booking software by phone.
+  { key: 'booking', tab: 'Booking', icon: I.cal, kind: 'sms', when: 'Today 2:15 PM', done: 'Knew Dana · booked in SalonUltimate', msgs: [
+    { from: 'me', t: 'Hi! Can I get in Saturday?' },
+    { from: 'salon', t: 'Hi Dana! Another cut and color with Maya, like last time? She has 10:00 or 1:30.' },
     { from: 'me', t: '10 please!' },
     { from: 'salon', t: "You're booked: Sat 10:00 AM, cut and color with Maya. See you then!" },
   ] },
@@ -70,13 +71,14 @@ const FEED = [
 ];
 
 const PRODUCTS = [
-  { icon: I.missed, t: 'Missed-call text-back', to: '/missed-calls', d: 'Callers you miss get a text within a minute.' },
-  { icon: I.chat, t: 'Texting and booking', to: '/missed-calls', d: 'Answers questions and books open times by text.' },
+  { icon: I.user, t: 'Knows your clients', to: '/salonultimate', d: 'Who is on that phone, their usual stylist and what is booked, from your booking software.' },
+  { icon: I.chat, t: 'Books into your calendar', to: '/missed-calls', d: 'Answers questions and books real open times straight into SalonUltimate or Square.' },
+  { icon: I.missed, t: 'Missed-call text-back', to: '/missed-calls', d: 'A text within a minute. Left a voicemail? The text answers it.' },
   { icon: I.star, t: 'Review requests', to: '/reviews', d: 'One short text after a visit, with your Google link.' },
   { icon: I.reply, t: 'Google review replies', to: '/reviews', d: 'A reply drafted for every new review, you approve.' },
   { icon: I.phone, t: 'Phone', to: '/phone', d: 'Call from the app with your number. Hold and transfer.' },
   { icon: I.headset, t: 'Calls answered', to: '/phone', d: 'On Pro, calls nobody picks up get answered and booked.', pro: true },
-  { icon: I.user, t: 'Every client remembered', to: '/owner-app#client-page', d: 'Every call, text, visit and review, per client.' },
+  { icon: I.user, t: 'Every client on one page', to: '/owner-app#client-page', d: 'Every call, text, visit and review, and what is coming up.' },
   { icon: I.chart, t: 'Home and morning email', to: '/owner-app', d: 'How the salon did, and what needs you.' },
   { icon: I.scissors, t: 'Cover the Chair', to: '/cover-the-chair', d: 'A stylist calls out? Their clients are texted in one tap and moved.' },
   { icon: I.bolt, t: 'Curi, your assistant', to: '/owner-app#curi', d: 'Ask, or tell it what to change. You confirm with a tap.' },
@@ -98,7 +100,7 @@ const JOURNEY: { step: string; title: string; text: string; card: Line[]; link?:
 const FAQ = [
   ['Do I have to change my phone number?', 'No. Salons keep their number and forward the calls they miss to Curivanta, which you can undo any time. Solo stylists on Starter get a separate business number, so their cell stays private.'],
   ['Is the texting number shared with other businesses?', 'No. Each location gets its own local number, registered with the phone carriers in your business\'s name. Put it on Google, your website or Instagram, and calls and texts to it come to the app.'],
-  ['Which booking software does it work with?', 'It books straight into SalonUltimate and Square. With anything else, it sends clients your own online booking link.'],
+  ['Which booking software does it work with?', 'It books straight into SalonUltimate and Square, and knows your returning clients from them: who is on that phone, their usual stylist and what is booked. With anything else, it sends clients your own online booking link.'],
   ['How long does setup take?', 'About 15 minutes of your time. Calls work the same day. Texting goes live once the phone carriers approve your number, usually within a few days.'],
   ['Is there a contract?', 'No. Plans are month to month. Your monthly plan starts only when texting goes live, and if you cancel it ends at the end of the month you paid for.'],
   ['What if a client asks something it can\'t handle?', 'Complaints, unusual requests and anything unclear come to you with the whole conversation, as a notification on your phone.'],
@@ -129,9 +131,9 @@ const HomeNext = () => {
             <h1>Your front desk when everyone's with a client.</h1>
             <p className="nx-beats">Missed calls texted back. Clients remembered. More 5-star reviews.</p>
             <p className="nx-lede">
-              Curivanta is the front desk for salons. Its AI receptionist answers the calls you can't get to in a natural,
-              friendly voice and books them into your calendar. It texts back missed calls and asks clients for
-              Google reviews. Built by a salon owner.
+              Curivanta is the front desk for salons. It knows your clients from your booking software, so a returning
+              client is offered their usual stylist and booked straight into SalonUltimate or Square. It answers the calls
+              you can't get to, texts back missed calls and asks clients for Google reviews. Built by a salon owner.
             </p>
             <div className="nx-ctas">
               <a className="nx-btn" href={START_URL}>Get started</a>
@@ -175,7 +177,7 @@ const HomeNext = () => {
               <div><b>4.4 → 4.5</b><span>Google rating in one week</span></div>
             </div>
             </div>
-            <p className="nx-works">Works with <Link to="/salonultimate">SalonUltimate</Link> · <Link to="/square">Square</Link> · Google · any online booking link</p>
+            <p className="nx-works">Books straight into <Link to="/salonultimate">SalonUltimate</Link> and <Link to="/square">Square</Link> · Google · any online booking link</p>
           </div>
         </section>
 
@@ -296,7 +298,7 @@ const HomeNext = () => {
               <p className="nx-try-h">Call our demo salon</p>
               <p className="nx-try-n"><a href="tel:+19495231889">(949) 523-1889</a></p>
               <p className="nx-try-s">The AI answers in its natural voice. Ask about prices or hours, or book a pretend appointment. It's our demo salon, so nothing is really booked.</p>
-              <p className="nx-try-or"><b>Or hear it as your own salon.</b> Paste your website, call, and see the text your client would get and what you would see.</p>
+              <p className="nx-try-or"><b>Or hear it as your own salon.</b> Find your salon, call, and see the text your client would get and what you would see.</p>
               <a className="nx-btn nx-btn-light nx-btn-sm" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="home_demo_card">Hear it as your salon</a>
             </div>
           </div>
@@ -310,7 +312,7 @@ const HomeNext = () => {
               <div className="nx-price main"><span className="nx-tag">Most salons</span><h3>Light</h3><p className="nx-for">For salons with a team</p><div className="nx-amt">$99<small>/month</small></div><p>Keep your salon number. Team logins, ratings by stylist, and 30 minutes a month of calls answered for you.</p><a className="nx-btn" href={START_URL}>Start with Light</a></div>
               <div className="nx-price"><h3>Pro</h3><p className="nx-for">Calls answered for you</p><div className="nx-amt">$149<small>/month</small></div><p>Everything in Light, and calls nobody picks up answered for you: 200 minutes a month.</p><a className="nx-btn nx-btn-ghost" href={START_URL + '?plan=pro'}>Start with Pro</a></div>
             </div>
-            <p className="nx-price-try">Not sure yet? <a href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="home_pricing">Hear it answer as your salon first</a>: paste your website and call.</p>
+            <p className="nx-price-try">Not sure yet? <a href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="home_pricing">Hear it answer as your salon first</a>: find your salon and call.</p>
             <ul className="nx-nosurprise">
               <li>{I.check}Prices on the page, no sales call</li>
               <li>{I.check}No contract. Cancel from the app</li>

@@ -32,8 +32,8 @@ const PAGES = [
   },
   {
     route: "/salonultimate",
-    title: "AI front desk for SalonUltimate salons: books into your appointment book | Curivanta",
-    description: "Curivanta texts back missed calls, answers clients by text 24/7 and books them straight into SalonUltimate using your live online booking openings. Review requests after checkout. From $49/month.",
+    title: "AI front desk for SalonUltimate: knows your clients, books into your appointment book | Curivanta",
+    description: "Curivanta works inside SalonUltimate: it knows who is calling or texting, their kids, usual stylist and what is booked, then books, moves or cancels in your appointment book. From $49/month.",
     image: "/brand/og-front-desk.jpg",
     imageAlt: "Curivanta: the AI front desk for SalonUltimate salons"
   },
