@@ -65,6 +65,7 @@ const SALONULTIMATE: PageDef = {
       art: { head: 'Voicemail · 8:12 AM', chat: [
         { who: 'note', t: '"Hi, it\'s Rosa. I have a color at 3:30 today but I\'m sick and can\'t make it."' },
         { who: 'us', t: "Hi Rosa, this is Glow Studio. Sorry you're not feeling well! We got your message about your 3:30 today and will let the team know." },
+        { who: 'ok', t: "Needs you: cancel Rosa's 3:30 PM today, wants to rebook" },
       ] } },
     { h: 'When a stylist calls out sick', id: 'cover', p: 'Pick the stylist and the day. Curivanta pulls her appointments from SalonUltimate, finds who else is free for the same service, and texts each client. When a client replies, the AI moves or cancels the appointment once they say yes.',
       points: ['A family on one phone gets one text', "Her times aren't offered while she's out"],
