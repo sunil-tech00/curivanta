@@ -14,7 +14,7 @@ export type SuFound = { head: string; rows: [string, string][]; call?: Said[]; c
 type Art = { client: true } | { su: SuFound } | { el: JSX.Element } | { call: Said[]; head: string; sub: string; done?: string; ended?: string } | { img: string; frame: 'browser' | 'phone'; alt: string } | { chat: Line[]; head?: string } | { list: [string, string, string][]; head: string } | { tiles: [string, string][]; head: string };
 type Row = { h: string; p: string; points?: string[]; note?: string; id?: string; art: Art };
 export type PageDef = {
-  title: string; h1: string; lede: string; plan?: string; art: Art;
+  title: string; h1: string; lede: string; plan?: string | JSX.Element; art: Art;
   rows: Row[]; facts: [JSX.Element, string, string][]; faq: [string, React.ReactNode][];
   next: [string, string][];
   extra?: JSX.Element;
@@ -92,7 +92,8 @@ export const PAGES: Record<string, PageDef> = {
 
   reviews: {
     title: 'Google review requests and replies for salons | Curivanta',
-    plan: 'On every plan, or on their own for $49 a month',
+    plan: <>On every plan, or <Link to="/reviews-plan" style={{ color: 'inherit' }}>on their own for $49 a month</Link></>,
+    ctas: <Link className="nx-btn nx-btn-ghost" to="/reviews-plan" data-umami-event="reviews_plan" data-umami-event-where="reviews_hero">Reviews only: $49/month</Link>,
     extra: <section className="nx-sec" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="nx-wrap"><p style={{ margin: 0 }}>Only want review requests? <Link to="/reviews-plan">Curivanta Reviews is $49 a month</Link> for salons on SalonUltimate or Square.</p></div></section>,
     h1: 'Get more 5-star Google reviews.',
     lede: 'After a visit, clients get one short text asking for a review. Every review request includes your Google link. Anything less than great also comes to you privately, so you can make it right.',
