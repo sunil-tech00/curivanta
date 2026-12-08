@@ -1,6 +1,8 @@
 import { useParams, Link } from 'react-router-dom';
 import { CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, SaidLine, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
 import NotFound from './NotFound';
+
+const REVIEWS_START = 'https://app.curivanta.com/start?plan=reviews';
 import { Anywhere } from './next/FrontDesk';
 import ClientCard from './next/ClientCard';
 import './next/next.css';
@@ -20,6 +22,7 @@ export type PageDef = {
   extra?: JSX.Element;
   ctas?: JSX.Element;                // an extra button beside Get started (instead of See pricing)
   hero?: JSX.Element;                // the hero's buttons, in place of Get started + ctas (salonultimate: the sample call)
+  start?: string;                    // where every Get started on the page goes (top bar, hero, closing)
   finalCtas?: JSX.Element;           // the closing section's buttons, in place of Get started + ctas
   after?: JSX.Element;               // a section after the feature rows
   final?: [string, string];          // closing heading and line, instead of the generic ones
@@ -92,9 +95,11 @@ export const PAGES: Record<string, PageDef> = {
 
   reviews: {
     title: 'Google review requests and replies for salons | Curivanta',
-    plan: <>On every plan, or <Link to="/reviews-plan" style={{ color: 'inherit' }}>on their own for $49 a month</Link></>,
-    ctas: <Link className="nx-btn nx-btn-ghost" to="/reviews-plan" data-umami-event="reviews_plan" data-umami-event-where="reviews_hero">Reviews only: $49/month</Link>,
-    extra: <section className="nx-sec" style={{ paddingTop: 0, paddingBottom: 0 }}><div className="nx-wrap"><p style={{ margin: 0 }}>Only want review requests? <Link to="/reviews-plan">Curivanta Reviews is $49 a month</Link> for salons on SalonUltimate or Square.</p></div></section>,
+    plan: 'On their own for $49 a month, or on every plan',
+    // One way forward (Sunil, 2026-12-08): every button goes to the Reviews plan's own sign-up.
+    start: REVIEWS_START,
+    hero: <div className="nx-ctas left"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a></div>,
+    finalCtas: <div className="nx-ctas"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started: $49/month</a></div>,
     h1: 'Get more 5-star Google reviews.',
     lede: 'After a visit, clients get one short text asking for a review. Every review request includes your Google link. Anything less than great also comes to you privately, so you can make it right.',
     art: { head: 'Dana · after her visit', chat: [
@@ -279,7 +284,7 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
   useSamplePage(page.title);
   return (
     <div className="nx">
-      <NxNav />
+      <NxNav start={page.start} />
       <main>
         <section className="nx-hero nx-hero-sm">
           <div className="nx-wrap nx-phero">
