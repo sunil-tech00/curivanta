@@ -27,6 +27,14 @@ try {
 } finally {
   await vite.close();
 }
+// Old addresses merged into another page: a tiny page that sends visitors on (render.yaml also redirects them).
+for (const [from, to] of [["/reviews-plan", "/reviews"]]) {
+  fs.mkdirSync(path.join(DIST, from.slice(1)), { recursive: true });
+  fs.writeFileSync(path.join(DIST, from.slice(1), "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Curivanta</title>
+<meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${SITE}${to}"><meta name="robots" content="noindex">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head>
+<body><a href="${to}">Continue to ${SITE}${to}</a></body></html>`);
+}
 // Vite's module runner can leave handles open; the work is done, so end the build step here.
 process.exit(0);
 

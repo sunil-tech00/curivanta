@@ -20,6 +20,7 @@ export type PageDef = {
   rows: Row[]; facts: [JSX.Element, string, string][]; faq: [string, React.ReactNode][];
   next: [string, string][];
   extra?: JSX.Element;
+  price?: JSX.Element;               // a price block between the facts and the questions
   ctas?: JSX.Element;                // an extra button beside Get started (instead of See pricing)
   hero?: JSX.Element;                // the hero's buttons, in place of Get started + ctas (salonultimate: the sample call)
   start?: string;                    // where every Get started on the page goes (top bar, hero, closing)
@@ -101,6 +102,30 @@ export const PAGES: Record<string, PageDef> = {
     final: ['Start asking every client for a Google review.', 'Set up in about 5 minutes. No setup fee, and your first month is free. Your monthly plan starts only when texting goes live.'],
     hero: <div className="nx-ctas left"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a></div>,
     finalCtas: <div className="nx-ctas"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started: $49/month</a></div>,
+    price: <section className="nx-sec" id="price"><div className="nx-wrap">
+      <style>{'.rv-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.rv-price>div{border:1px solid var(--line,#e3e8f2);border-radius:18px;padding:22px 24px}.rv-price ul{margin:10px 0 0;padding-left:18px;line-height:1.7}.rv-price .big{font-size:40px;font-weight:800;line-height:1}.rv-price .big small{font-size:16px;font-weight:500;opacity:.7}@media (max-width:760px){.rv-price{grid-template-columns:1fr}}'}</style>
+      <h2 style={{ marginTop: 0 }}>$49 a month per location</h2>
+      <p>No contract. Your monthly plan starts only when your texts go live, usually a few days after you sign up.</p>
+      <div className="rv-price">
+        <div>
+          <div className="big">$49<small>/month</small></div>
+          <ul>
+            <li>10 review requests a day (700 texts a month)</li>
+            <li>Everyone we ask gets your Google link</li>
+            <li>Ratings by text, and who to call back</li>
+            <li>Replies to your Google reviews, drafted for you</li>
+            <li>The Curivanta app and a Monday email</li>
+            <li>No setup fee, and your first month free</li>
+          </ul>
+          <div className="nx-ctas left" style={{ marginTop: 18 }}><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_price">Get started</a></div>
+        </div>
+        <div>
+          <h3 style={{ margin: 0 }}>One price, nothing to work out</h3>
+          <p style={{ margin: '6px 0 0' }}>700 texts a month is enough for 10 review requests a day and the replies that come back. Choose fewer, or pause, any time.</p>
+          <p style={{ margin: '12px 0 0' }}>Already on Light or Pro? Review requests are included in your plan. A solo stylist? Starter, also $49, gives you your own business number, text-back and texting, with review requests too.</p>
+        </div>
+      </div>
+    </div></section>,
     h1: 'Get more 5-star Google reviews.',
     lede: 'After a visit, clients get one short text asking for a review. Every review request includes your Google link. Anything less than great also comes to you privately, so you can make it right.',
     art: { head: 'Dana · after her visit', chat: [
@@ -120,12 +145,16 @@ export const PAGES: Record<string, PageDef> = {
     ],
     facts: [[I.star, 'No gating', 'Every request has your Google link'], [I.chart, 'By stylist', 'Ratings and reviews per stylist'], [I.reply, 'One tap', 'Approve a drafted Google reply'], [I.cal, 'You set the pace', 'How many requests a day']],
     faq: [
-      ['Which booking systems does it read checkouts from?', 'SalonUltimate and Square. Each checkout is saved to the client\'s page and can start a review request.'],
+      ['What do my clients receive?', 'One short text after their visit, with your Google review link and their stylist\'s name. You can change the wording in the app. The first text a client ever gets from you also says how to opt out.'],
+      ['Which booking software does it work with?', 'SalonUltimate and Square. Review requests follow the checkouts there, so there are no lists to upload or names to type.'],
+      ['Does it text from my salon\'s number?', 'From its own local number, registered with the phone carriers in your salon\'s name. Clients don\'t need to call it: if someone texts it, they get an automatic answer with your salon\'s phone number and booking link.'],
+      ['What if a client is unhappy?', 'They still get your Google link like everyone else. If they reply with a 1, 2 or 3, it shows up in your app and your Monday email so you can call them and make it right.'],
+      ['Can it reply to my Google reviews?', 'Connect Google and every new review gets a reply already written, in your salon\'s voice, for you to approve. Nothing is posted until you say so.'],
+      ['How many requests go out?', '10 a day, picked at random from the day\'s checkouts. You can choose fewer or pause any time.'],
       ['Will clients get asked more than once?', 'No more than once in 90 days, whatever they book.'],
-      ['How much does it cost?', '$49 a month per location, with no setup fee and your first month free. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.'],
-      ['Does it text from my salon\'s number?', 'From its own local number, registered with the phone carriers in your salon\'s name. If a client texts it, they get an automatic answer with your salon\'s phone number and booking link.'],
-      ['Can I add the full front desk later?', 'Yes, from Billing: missed-call text-back, the AI that answers texts and books, and the AI answering your calls (30 minutes a month on Light, 200 on Pro). Same number, nothing to set up again.'],
       ['Can I change the text?', 'Yes. Edit the wording any time, or ask for a new draft. The first text a client gets from you ends with "Reply STOP to opt out"; later ones leave it off.'],
+      ['How much does it cost?', '$49 a month per location, with no setup fee and your first month free. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.'],
+      ['Can I add the full front desk later?', 'Yes, from Billing: missed-call text-back, the AI that answers texts and books, and the AI answering your calls (30 minutes a month on Light, 200 on Pro). Same number, nothing to set up again.'],
     ],
     next: [['/missed-calls', 'Missed calls and texts'], ['/owner-app', 'Owner app']],
   },
@@ -333,6 +362,8 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
             {page.facts.map(([icon, h, p]) => <div key={h}><span className="nx-ic">{icon}</span><b>{h}</b><span>{p}</span></div>)}
           </div>
         </section>
+
+        {page.price}
 
         <section className="nx-sec">
           <div className="nx-wrap nx-faq">
