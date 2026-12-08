@@ -65,7 +65,7 @@ const ReviewsPage = () => {
               <div>
                 <div className="h-kicker">Curivanta Reviews</div>
                 <h1>Get more Google reviews from the clients you already have.</h1>
-                <p className="h-sub">For salons with a team that keep their own phone line, on SalonUltimate or Square. After a checkout, the client gets one short text with your Google review link. Nobody is filtered out, nobody gets pestered, and anyone who rates you 1 to 3 by text shows up in your app so you can make it right.</p>
+                <p className="h-sub">After a checkout, the client gets one short text with your Google review link. Nobody is filtered out, nobody gets pestered, and anyone who rates you 1 to 3 by text shows up in your app so you can make it right.</p>
                 <ul className="h-does">
                   <li>Works with SalonUltimate and Square</li><li>10 review requests a day</li><li>Replies to your Google reviews</li>
                 </ul>
