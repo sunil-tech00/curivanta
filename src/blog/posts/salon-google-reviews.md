@@ -51,4 +51,4 @@ Reviews start with clients who came in. If your phone rings out, read [how many 
 
 ---
 
-*Curivanta texts a review request after visits, naming the client's stylist from your real checkouts. Clients can tap your Google link or reply 1 to 5, low ratings come to you privately, and AI drafts a reply to every Google review for you to approve. Review requests on their own are [$49 a month with Curivanta Reviews](/reviews-plan), for salons on SalonUltimate or Square. [See all plans and pricing](/pricing).*
+*Curivanta texts a review request after visits, naming the client's stylist from your real checkouts. Clients can tap your Google link or reply 1 to 5, low ratings come to you privately, and AI drafts a reply to every Google review for you to approve. Review requests on their own are [$49 a month with Curivanta Reviews](/reviews), for salons on SalonUltimate or Square. [See all plans and pricing](/pricing).*

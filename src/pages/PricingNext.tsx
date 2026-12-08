@@ -43,7 +43,7 @@ const FAQ: [string, string][] = [
   ['When does my monthly plan start?', 'When texting goes live, usually a few days after you sign up, once the phone carriers approve your number. There\'s no setup fee, and your first month is free.'],
   ['What counts as a text or a call minute?', 'Texts are the messages Curivanta sends for you: replies, text-backs, confirmations and review requests. Call minutes are the time calls spend on your Curivanta number. Calls you pick up on your own salon phone don\'t count. Texts and minutes share one allowance, and unused ones don\'t carry over.'],
   ['What if I go over?', 'Extra texts or call minutes are $10 per 250, added to your next bill. We email you at 80%, so it\'s never a surprise.'],
-  ['Can I use just one feature, like review requests only?', 'Yes. Curivanta Reviews is $49 a month for review requests only, for salons with a team that keep their own phone line, on SalonUltimate or Square: 10 a day, with replies to your Google reviews drafted for you. See curivanta.com/reviews-plan. For other features on their own, pick a plan and switch off what you don\'t need in the app.'],
+  ['Can I use just one feature, like review requests only?', 'Yes. Curivanta Reviews is $49 a month for review requests only, for salons with a team that keep their own phone line, on SalonUltimate or Square: 10 a day, with replies to your Google reviews drafted for you. See curivanta.com/reviews. For other features on their own, pick a plan and switch off what you don\'t need in the app.'],
   ['Can I change plans?', 'Move up any time from Billing in the app; the difference is prorated. Moving down is there too, and starts on your next billing date.'],
   ['What is Curi?', 'The assistant in your app. Ask it anything about Curivanta, or tell it what to change: "turn on the AI for calls all day", "Maya is off today", "add a client and text her". Every change shows as a card you confirm with a tap, and most can be undone.'],
   ['How do I cancel?', 'From Billing in the app. It ends at the end of the month you\'ve paid for. No contract.'],
@@ -75,7 +75,7 @@ const PricingNext = () => {
               </div>
             ))}
           </div>
-          <p className="nx-price-try">Only want Google review requests? <Link to="/reviews-plan">Curivanta Reviews is $49 a month</Link>: 10 a day for salons on SalonUltimate or Square that keep their own phone line.</p>
+          <p className="nx-price-try">Only want Google review requests? <Link to="/reviews">Curivanta Reviews is $49 a month</Link>: 10 a day for salons on SalonUltimate or Square that keep their own phone line.</p>
           <p className="nx-price-try">Not sure yet? <a href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="pricing">Hear it answer as your salon first</a>: find your salon and call.</p>
           <p className="nx-center"><Link to="/roi">Or see what missed calls cost your salon →</Link></p>
         </section>

@@ -33,6 +33,9 @@ services:
         source: /reviewautomation/welcome
         destination: /
       - type: redirect
+        source: /reviews-plan
+        destination: /reviews
+      - type: redirect
         source: /new
         destination: /
       - type: redirect
@@ -54,9 +57,6 @@ services:
       - type: rewrite
         source: /square
         destination: /square/index.html
-      - type: rewrite
-        source: /reviews-plan
-        destination: /reviews-plan/index.html
       - type: rewrite
         source: /salonultimate
         destination: /salonultimate/index.html

@@ -94,7 +94,7 @@ export const PAGES: Record<string, PageDef> = {
   },
 
   reviews: {
-    title: 'Google review requests and replies for salons | Curivanta',
+    title: 'Google review requests and replies for salons, $49 a month | Curivanta',
     plan: 'On their own for $49 a month, or on every plan',
     // One way forward (Sunil, 2026-12-08): every button goes to the Reviews plan's own sign-up.
     start: REVIEWS_START,
@@ -110,7 +110,7 @@ export const PAGES: Record<string, PageDef> = {
     ] },
     rows: [
       { h: 'One short text after checkout', p: 'Curivanta reads your SalonUltimate or Square checkouts and texts clients about an hour later. You choose how many go out a day, and clients are picked at random across the day.',
-        points: ['Texts go out only between 9 AM and 8 PM', 'Nobody is asked more than once in 90 days', 'Your wording, or ours', 'No booking software? Ask a client by hand from the app'],
+        points: ['Texts go out only between 9 AM and 8 PM', 'Nobody is asked more than once in 90 days', 'Your wording, or ours', 'Up to 10 a day, or fewer if you like'],
         art: { head: 'Review requests today', list: [['green', 'Priya · replied 5', '3:40 PM'], ['amber', 'Mark · sent', '2:15 PM'], ['green', 'Dana · left a Google review', '1:05 PM'], ['red', 'Lena · rated 3, with a note', '11:30 AM']] } },
       { h: 'Every request includes your Google link', p: 'No review gating: happy client or not, the request has your Google link, as Google\'s rules require. Clients can also reply 1 to 5. A low rating or a note comes straight to you, so you can make it right.',
         points: ['Ratings by stylist, so you see who clients love', 'A notification when someone needs a call back'],
@@ -122,6 +122,9 @@ export const PAGES: Record<string, PageDef> = {
     faq: [
       ['Which booking systems does it read checkouts from?', 'SalonUltimate and Square. Each checkout is saved to the client\'s page and can start a review request.'],
       ['Will clients get asked more than once?', 'No more than once in 90 days, whatever they book.'],
+      ['How much does it cost?', '$49 a month per location, with no setup fee and your first month free. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.'],
+      ['Does it text from my salon\'s number?', 'From its own local number, registered with the phone carriers in your salon\'s name. If a client texts it, they get an automatic answer with your salon\'s phone number and booking link.'],
+      ['Can I add the full front desk later?', 'Yes, from Billing: missed-call text-back, the AI that answers texts and books, and the AI answering your calls (30 minutes a month on Light, 200 on Pro). Same number, nothing to set up again.'],
       ['Can I change the text?', 'Yes. Edit the wording any time, or ask for a new draft. The first text a client gets from you ends with "Reply STOP to opt out"; later ones leave it off.'],
     ],
     next: [['/missed-calls', 'Missed calls and texts'], ['/owner-app', 'Owner app']],
