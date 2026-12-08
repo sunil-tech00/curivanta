@@ -98,6 +98,7 @@ export const PAGES: Record<string, PageDef> = {
     plan: 'On their own for $49 a month, or on every plan',
     // One way forward (Sunil, 2026-12-08): every button goes to the Reviews plan's own sign-up.
     start: REVIEWS_START,
+    final: ['Start asking every client for a Google review.', 'Set up in about 5 minutes. No setup fee, and your first month is free. Your monthly plan starts only when texting goes live.'],
     hero: <div className="nx-ctas left"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a></div>,
     finalCtas: <div className="nx-ctas"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started: $49/month</a></div>,
     h1: 'Get more 5-star Google reviews.',
