@@ -109,7 +109,11 @@ export const SampleCall = ({ page }: { page: string }) => {
       x.call = call;
       call.on('accept', connected);
       call.on('disconnect', finished); call.on('cancel', finished); call.on('reject', finished);
-      call.on('error', e => { if (!x.started) fail(NOPE, 'call ' + e?.code); });
+      call.on('error', e => {
+        if (x.started) return;
+        const c = e?.code;
+        if (c === 31401 || c === 31402 || c === 31208) fail(MIC, 'mic'); else fail(NOPE, 'call ' + c);
+      });
     } catch (e) {
       const n = (e as { name?: string })?.name || '';
       fail(n === 'NotAllowedError' || n === 'PermissionDeniedError' ? MIC : NOPE, n === 'NotAllowedError' ? 'mic' : 'connect');
