@@ -53,7 +53,15 @@ export const SampleCall = ({ page }: { page: string }) => {
   const [preview, setPreview] = useState(TRY_URL);
   const r = useRef<{ device?: TwilioDevice; call?: TwilioCall; timer?: number; started: number; limit: number; over: boolean }>({ started: 0, limit: 180, over: false });
 
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => { step(page, 'view'); setPreview(tryUrl()); }, [page]);
+  useEffect(() => {                    // did they see the button at all? (once, when most of it is on screen)
+    const el = box.current?.querySelector('button');
+    if (!el || !('IntersectionObserver' in window)) return;
+    const o = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { o.disconnect(); step(page, 'saw_button'); } }, { threshold: 0.6 });
+    o.observe(el);
+    return () => o.disconnect();
+  }, [page]);
   useEffect(() => () => { const x = r.current; window.clearInterval(x.timer); x.call?.disconnect(); x.device?.destroy(); }, []);
 
   const cleanup = () => {
@@ -121,7 +129,7 @@ export const SampleCall = ({ page }: { page: string }) => {
   };
 
   return (
-    <div className="nx-sample">
+    <div className="nx-sample" ref={box}>
       {state === 'live' || state === 'starting' ? (
         <div className="nx-sample-live" role="status">
           <span className="nx-sample-dot" aria-hidden="true" />
