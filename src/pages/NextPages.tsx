@@ -19,6 +19,8 @@ export type PageDef = {
   next: [string, string][];
   extra?: JSX.Element;
   ctas?: JSX.Element;                // an extra button beside Get started (instead of See pricing)
+  hero?: JSX.Element;                // the hero's buttons, in place of Get started + ctas (salonultimate: the sample call)
+  finalCtas?: JSX.Element;           // the closing section's buttons, in place of Get started + ctas
   after?: JSX.Element;               // a section after the feature rows
   final?: [string, string];          // closing heading and line, instead of the generic ones
   fine?: JSX.Element;                // a small line under the hero buttons (plans and prices)
@@ -284,10 +286,12 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
               {page.plan && <p className="nx-plan">{page.plan}</p>}
               <h1>{page.h1}</h1>
               <p className="nx-lede">{page.lede}</p>
-              <div className="nx-ctas left">
-                <a className="nx-btn" href={START_URL}>Get started</a>
-                {page.ctas ?? <Link className="nx-btn nx-btn-ghost" to="/pricing">See pricing</Link>}
-              </div>
+              {page.hero ?? (
+                <div className="nx-ctas left">
+                  <a className="nx-btn" href={START_URL}>Get started</a>
+                  {page.ctas ?? <Link className="nx-btn nx-btn-ghost" to="/pricing">See pricing</Link>}
+                </div>
+              )}
               {page.fine && <p className="nx-fine">{page.fine}</p>}
             </div>
             <div className="nx-phero-art"><ArtCard art={page.art} /></div>
@@ -332,7 +336,7 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
           <div className="nx-wrap nx-final-in">
             <h2>{page.final?.[0] ?? 'Stop losing bookings to missed calls.'}</h2>
             <p>{page.final?.[1] ?? 'Set up in about 15 minutes. Your monthly plan starts only when texting goes live.'}</p>
-            <div className="nx-ctas"><a className="nx-btn" href={START_URL}>Get started</a>{page.ctas ?? <Link className="nx-btn nx-btn-ghost" to="/roi">Try the ROI calculator</Link>}</div>
+            {page.finalCtas ?? <div className="nx-ctas"><a className="nx-btn" href={START_URL}>Get started</a>{page.ctas ?? <Link className="nx-btn nx-btn-ghost" to="/roi">Try the ROI calculator</Link>}</div>}
           </div>
         </section>
       </main>

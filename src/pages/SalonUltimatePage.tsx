@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ProductPage, type PageDef } from './NextPages';
 import { I, START_URL, TRY_URL } from './next/Chrome';
+import { SampleCall, tryUrl } from './next/SampleCall';
 
 // curivanta.com/salonultimate (rewritten 2026-12-05, Sunil: show a SalonUltimate owner what only Curivanta does, not
 // the missed-call/AI-receptionist pitch every front desk makes). Each claim follows curivanta-app:
@@ -51,14 +52,28 @@ const HeroArt = () => (
   </div>
 );
 
+// The closing buttons: the preview first (it carries this browser's id so the funnel follows), sign-up second.
+const FinalCtas = () => {
+  const [href, setHref] = useState(TRY_URL);
+  useEffect(() => setHref(tryUrl()), []);
+  return (
+    <div className="nx-ctas">
+      <a className="nx-btn" href={href} data-umami-event="try_preview" data-umami-event-where="salonultimate_final">Hear it as your salon</a>
+      <a className="nx-btn nx-btn-ghost" href={START_URL}>Get started</a>
+    </div>
+  );
+};
+
 const SALONULTIMATE: PageDef = {
   title: 'AI front desk for SalonUltimate: knows your clients, books into your appointment book | Curivanta',
   plan: 'Made for SalonUltimate salons',
   h1: 'The front desk that knows your SalonUltimate clients.',
   lede: "Curivanta connects to SalonUltimate. When a client calls or texts, it looks up their number and sees who they are, who they usually see and when they're booked next. Bookings go into the same appointment book your front desk uses.",
   // Get started = Light (the sign-up default); Pro has its own link. Same plans and minutes as /pricing.
-  fine: <>Or call our demo salon now: <a href="tel:+19495231889" data-umami-event="demo_call" data-umami-event-where="salonultimate_hero">(949) 523-1889</a><br />Light $99/month includes 30 minutes a month of calls answered by the AI · <a href={START_URL + '?plan=pro'}>Pro $149/month</a> includes 200 · No setup fee, first month free</>,
-  ctas: <a className="nx-btn nx-btn-ghost" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="salonultimate_hero">Hear it as your salon</a>,
+  // Ad traffic (TX, 2026-12-08): talk to the demo AI first, then the preview; signing up is the second step (nav, the end).
+  hero: <SampleCall page="salonultimate" />,
+  fine: <>Light $99/month includes 30 minutes a month of calls answered by the AI · <a href={START_URL + '?plan=pro'}>Pro $149/month</a> includes 200 · No setup fee, first month free</>,
+  finalCtas: <FinalCtas />,
   art: { el: <HeroArt /> },
   rows: [
     { h: 'Recognizes clients by their phone number', p: "When a call or text comes in, Curivanta looks the number up in SalonUltimate. It sees the names on that phone, the last year of visits, who each person usually sees and anything already booked, so clients don't have to repeat themselves.",
@@ -119,12 +134,12 @@ const SALONULTIMATE: PageDef = {
     ['Where do the openings come from?', 'From your SalonUltimate online booking (BookedBy), the same live openings your clients see when they book online. Curivanta finds and sets that up for you.'],
     ['Can clients move or cancel by themselves?', 'Only if you switch it on, and only their own appointments. You choose the cutoff: 24 hours, or same day up to 4, 2 or 1 hour before. Anything closer goes to your front desk.'],
     ['We run several locations on one franchise site. Does that work?', 'Yes. Curivanta picks your location by store number, ZIP code and phone number, so each location has its own setup, openings, bookings and checkouts.'],
-    ['Can I hear it before I sign up?', 'Yes. Find your salon on our preview page and call: the AI answers as your salon. If your salon books online through SalonUltimate, it offers your real open times. Nothing is booked during a preview.'],
+    ['Can I hear it before I sign up?', 'Yes. Tap Try a sample call at the top to talk to our demo salon in your browser. Or find your salon on our preview page and call: the AI answers as your salon. If your salon books online through SalonUltimate, it offers your real open times. Nothing is booked during a preview.'],
     ['Is anyone actually using it on SalonUltimate?', "Yes. Curivanta runs every day in our founder's own SalonUltimate salons: texting clients, booking into SalonUltimate, sending review requests and answering calls."],
     ['How much does it cost?', "Light is $99 a month for salons with a team and includes 30 minutes a month of calls answered by the AI. Pro is $149 a month with 200 minutes, for salons that want the AI answering most missed calls. Starter is $49 for solo stylists, without AI call answering. There's no setup fee, your first month is free, and the monthly plan starts only when your texting goes live."],
   ],
   next: [['/cover-the-chair', 'Cover the Chair'], ['/missed-calls', 'Missed calls and texts'], ['/square', 'Square']],
-  final: ['Try it with your own SalonUltimate salon.', 'Hear it first: call our demo salon at (949) 523-1889, or hear it answer as your own salon. Setup is adding one receptionist.'],
+  final: ['Hear it answer as your own SalonUltimate salon.', 'Find your salon and call: the AI answers with your name, services and real open times. Free, nothing is booked. When you\'re ready, setup is adding one receptionist.'],
 };
 
 const SalonUltimatePage = () => <ProductPage page={SALONULTIMATE} />;
