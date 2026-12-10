@@ -171,7 +171,7 @@ export const PAGES: Record<string, PageDef> = {
       { who: 'caller', t: 'Ten, please.' },
     ] },
     rows: [
-      { h: 'Your salon line in the app', p: 'Call clients from your phone or computer and they see your salon\'s number. Incoming calls ring whoever has the Phone screen open. On Android, calls can ring the app even when it\'s closed.',
+      { h: 'Your salon line in the app', p: 'Call clients from your phone or computer and they see your salon\'s number. Incoming calls ring whoever has the Phone screen open. In the iPhone and Android app, calls can ring your phone even when the app is closed.',
         points: ['Hold, and pick up from another phone', 'Transfer to a team member or a cell', 'Your salon name on caller ID'],
         art: { head: 'Phone', list: [['green', 'Dana · outgoing, 3 min', '4:10 PM'], ['amber', 'On hold for Jess', '3:58 PM'], ['blue', 'Transferred to the back desk', '3:20 PM'], ['red', 'Missed · texted back', '2:14 PM']] } },
       { h: 'Calls answered when nobody can pick up', p: 'On Light and Pro, the assistant answers when nobody can. It says up front that it\'s automated and the call is recorded, answers questions from your menu, and books real open times.',
