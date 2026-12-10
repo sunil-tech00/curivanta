@@ -2,11 +2,10 @@
 title: 7 SalonUltimate Settings That Get You More Bookings
 description: Small SalonUltimate settings that quietly cost salons bookings, from services clients can't find online to duplicate clients and the report that makes payroll easy.
 date: 2026-12-10
-draft: true
 ---
 SalonUltimate does a lot more than most salons use it for. The appointment book is the part everyone knows. The settings behind it, which services show up online, what each login can see, how clients are saved, decide whether a client who wants to book actually gets booked.
 
-Over the past month we connected four salons to SalonUltimate, and the same handful of small settings kept getting in the way. None of them take more than a few minutes to fix. Here are the seven worth checking this week.
+Over the past month we connected several salons to SalonUltimate, and the same handful of small settings kept getting in the way. None of them take more than a few minutes to fix. Here are the seven worth checking this week.
 
 ## 1. Check which services clients can book online
 

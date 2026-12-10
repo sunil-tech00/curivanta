@@ -53,6 +53,8 @@ Your next 50 bookings are not strangers. They are past clients sitting in your o
 
 Want more bookings from the clients already calling you? Read [how many clients your salon loses to missed calls](/blog/missed-calls-salon) and [how to fill last-minute cancellations](/blog/salon-last-minute-cancellations).
 
+On SalonUltimate? Here are [7 SalonUltimate settings that get you more bookings](/blog/salonultimate-settings).
+
 ---
 
 *Curivanta is a front desk for salons. It reads each client's past visits and usual stylist from SalonUltimate or Square, so when a past client calls or texts, it can offer "the same again with Jess?" and book one of her real openings. It also texts back missed calls and asks for Google reviews after each visit. From $49 a month, with no setup fee and your first month free. [Hear it answer as your salon](https://app.curivanta.com/try).*
