@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, SaidLine, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
+import { APP_STORE_URL, CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, SaidLine, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
 import NotFound from './NotFound';
 
 const REVIEWS_START = 'https://app.curivanta.com/start?plan=reviews';
@@ -218,7 +218,7 @@ export const PAGES: Record<string, PageDef> = {
     ],
     facts: [[I.chart, 'Home', 'Numbers vs before, by stylist'], [I.user, 'Clients', 'Every call, text, visit, review'], [I.phone, 'Phone and computer', 'Same app everywhere'], [I.bolt, 'Morning email', 'Yesterday at a glance']],
     faq: [
-      ['Is there a phone app?', <>Yes, on Android: <a href={PLAY_URL} target="_blank" rel="noopener" data-umami-event="play_faq">get Curivanta on Google Play</a>. On iPhone, add Curivanta to your Home Screen from Safari to get notifications; the iPhone app is on its way.</>],
+      ['Is there a phone app?', <>Yes, for iPhone and Android: <a href={APP_STORE_URL} target="_blank" rel="noopener" data-umami-event="app_store_faq">get Curivanta on the App Store</a> or <a href={PLAY_URL} target="_blank" rel="noopener" data-umami-event="play_faq">on Google Play</a>. Sign in with your email code and allow notifications.</>],
       ['Can my front desk use it?', 'Yes, on Light and Pro. Front-desk logins see clients, messages, calls and reviews, but not usage, billing or settings. Replies show who sent them.'],
       ['What is Curi?', 'The assistant in your app: ask it anything, or tell it what to change. You confirm every change with a tap.'],
       ['Can I add a walk-in and text them?', 'Yes, from Clients ("+ Add a client") or by asking Curi. Tick that they gave you their number and are OK with texts; your salon\'s name and "Reply STOP to opt out" are added for you.'],

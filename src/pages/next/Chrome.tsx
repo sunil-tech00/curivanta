@@ -76,6 +76,9 @@ export const NxNav = ({ start = START_URL }: { start?: string } = {}) => { useTo
 // Google's own "Get it on Google Play" badge, unchanged (Google's badge rules: official artwork, links straight to the
 // listing, trademark line on the page). public/brand/google-play-badge.png from play.google.com/intl/en_us/badges.
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.curivanta.app';
+// The iPhone app (App Store, approved 2026-12-10). A plain text link until Apple's official badge artwork is added
+// (Apple Marketing Tools); never a home-made look-alike of the badge.
+export const APP_STORE_URL = 'https://apps.apple.com/app/curivanta/id6842795251';
 // Curivanta's YouTube channel (2026-11-26) and the full walkthrough on it.
 export const YT_CHANNEL = 'https://www.youtube.com/@Curivantaapp';
 export const FB_PAGE = 'https://www.facebook.com/curivantaapp';
@@ -83,9 +86,14 @@ export const IG_PAGE = 'https://www.instagram.com/curivantaapp';
 export const YT_WALKTHROUGH = 'https://www.youtube.com/watch?v=cckLD6s0kkI';
 
 export const PlayBadge = () => (
-  <a className="nx-play" href={PLAY_URL} target="_blank" rel="noopener" data-umami-event="play_badge">
-    <img src="/brand/google-play-badge.png" alt="Get it on Google Play" width={646} height={250} />
-  </a>
+  <span className="nx-apps">
+    <a className="nx-play" href={PLAY_URL} target="_blank" rel="noopener" data-umami-event="play_badge">
+      <img src="/brand/google-play-badge.png" alt="Get it on Google Play" width={646} height={250} />
+    </a>
+    <a className="nx-appstore" href={APP_STORE_URL} target="_blank" rel="noopener" data-umami-event="app_store">
+      Download on the App Store
+    </a>
+  </span>
 );
 
 export const NxFoot = () => (
@@ -97,7 +105,7 @@ export const NxFoot = () => (
       <div><h4>Resources</h4><Link to="/roi">ROI calculator</Link><Link to="/blog">Blog</Link><Link to="/salonultimate">SalonUltimate</Link><Link to="/square">Square</Link><a href={YT_CHANNEL} target="_blank" rel="noopener" data-umami-event="youtube_footer">YouTube</a><a href={FB_PAGE} target="_blank" rel="noopener" data-umami-event="facebook_footer">Facebook</a><a href={IG_PAGE} target="_blank" rel="noopener" data-umami-event="instagram_footer">Instagram</a></div>
       <div><h4>Company</h4><Link to="/story">Our story</Link><a href={SIGNIN_URL}>Sign in</a><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>
     </div>
-    <div className="nx-wrap nx-copy">© 2026 Curivanta. Google Play and the Google Play logo are trademarks of Google LLC.</div>
+    <div className="nx-wrap nx-copy">© 2026 Curivanta. Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.</div>
   </footer>
 );
 
