@@ -89,7 +89,7 @@ const SALONULTIMATE: PageDef = {
         done: 'Booked in SalonUltimate: Dana, Sat 10:00 with Maya',
       } } },
     { h: 'Their usual stylist, offered first', p: 'Returning clients are offered their usual service with their usual stylist, so most book with one reply. The times come from your SalonUltimate online booking, so only open times are offered.',
-      points: ['By text, or by phone when the AI answers', 'If they ask for a different stylist, it checks that stylist'],
+      points: ['By text, or by phone when the AI answers', 'If they ask for a different stylist, it checks that stylist', 'In English or Spanish, whichever the client uses'],
       art: { head: 'Sarah · text', chat: [{ who: 'them', t: 'Anything Saturday?' }, { who: 'us', t: 'Hi Sarah! Another root touch-up with Jess, like last time? She has 10:00 or 1:30.' }, { who: 'them', t: '10' }, { who: 'ok', t: 'Booked in SalonUltimate: root touch-up with Jess' }] } },
     { h: 'Bookings show up in SalonUltimate', p: 'The booking goes into SalonUltimate with the client, service and stylist, and your front desk sees it like any other booking. New clients are saved with their phone number, so they are recognized next time.',
       points: ['Your front desk keeps working in SalonUltimate', 'A notification for every booking', 'Nothing booked until the client says yes'],
