@@ -90,9 +90,10 @@ function jsonLd(body) {
     { "@type": "SoftwareApplication", name: "Curivanta", applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android", url: `${SITE}/`, publisher: { "@id": `${SITE}/#org` },
       description: "AI front desk for hair salons and solo stylists: missed-call text-back, AI texting that answers clients and books appointments into SalonUltimate or Square, Google review requests, and AI phone answering on Pro.",
-      offers: [plan("Starter", "49", "For solo stylists: 400 texts and 300 call minutes a month, $49 setup counted toward the first month."),
-               plan("Light", "99", "For salons with a team: 1,000 texts and 300 call minutes a month, $49 setup counted toward the first month."),
-               plan("Pro", "149", "AI answers calls: 1,500 texts, 300 call minutes and 200 assistant minutes a month, $49 setup counted toward the first month.")] },
+      // Same as the pricing page (PricingNext.tsx): one shared allowance, no setup fee and the first month free.
+      offers: [plan("Starter", "49", "For solo stylists: 700 texts and call minutes a month, any mix. No setup fee, first month free."),
+               plan("Light", "99", "For salons with a team: 1,300 texts and call minutes a month, any mix, plus 30 minutes of calls answered by the AI. No setup fee, first month free."),
+               plan("Pro", "149", "The AI answers calls: 1,800 texts and call minutes a month, any mix, plus 200 minutes of calls answered by the AI. No setup fee, first month free.")] },
     { "@type": "FAQPage", mainEntity: faq },
   ];
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
