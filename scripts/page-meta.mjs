@@ -33,8 +33,8 @@ const PAGES = [
     route: "/salonultimate",
     title: "AI front desk for SalonUltimate: knows your clients, books into your appointment book | Curivanta",
     description: "Curivanta works inside SalonUltimate: it knows who is calling or texting, their kids, usual stylist and what is booked, then books, moves or cancels in your appointment book. From $49/month.",
-    image: "/brand/og-front-desk.jpg",
-    imageAlt: "Curivanta: the AI front desk for SalonUltimate salons"
+    image: "/brand/og-salonultimate.jpg",
+    imageAlt: "Curivanta: the front desk that works inside SalonUltimate"
   },
   {
     route: "/privacy",
