@@ -76,8 +76,8 @@ export const NxNav = ({ start = START_URL }: { start?: string } = {}) => { useTo
 // Google's own "Get it on Google Play" badge, unchanged (Google's badge rules: official artwork, links straight to the
 // listing, trademark line on the page). public/brand/google-play-badge.png from play.google.com/intl/en_us/badges.
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.curivanta.app';
-// The iPhone app (App Store, approved 2026-12-10). A plain text link until Apple's official badge artwork is added
-// (Apple Marketing Tools); never a home-made look-alike of the badge.
+// The iPhone app (App Store, approved 2026-12-10). Apple's official black "Download on the App Store" badge, unchanged
+// (public/brand/app-store-badge.svg from Apple Marketing Tools); same visible height as the Google Play badge.
 export const APP_STORE_URL = 'https://apps.apple.com/app/curivanta/id6842795251';
 // Curivanta's YouTube channel (2026-11-26) and the full walkthrough on it.
 export const YT_CHANNEL = 'https://www.youtube.com/@Curivantaapp';
@@ -91,7 +91,7 @@ export const PlayBadge = () => (
       <img src="/brand/google-play-badge.png" alt="Get it on Google Play" width={646} height={250} />
     </a>
     <a className="nx-appstore" href={APP_STORE_URL} target="_blank" rel="noopener" data-umami-event="app_store">
-      Download on the App Store
+      <img src="/brand/app-store-badge.svg" alt="Download on the App Store" width={120} height={40} />
     </a>
   </span>
 );

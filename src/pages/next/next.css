@@ -797,5 +797,9 @@
   font-size:15px; padding:11px 18px; cursor:pointer; }
 .dark .nx .nx-sample-note.err { color:#ff8a80; }
 
-.nx .nx-apps { display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
-.nx .nx-appstore { display:inline-block; margin:2px 0 0 2px; font-weight:600; font-size:.95rem; color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+.nx .nx-apps { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+.nx .nx-apps .nx-play { margin-right:-9px; }
+.nx .nx-appstore { display:inline-block; line-height:0; margin-top:10px; }
+.nx .nx-appstore img { height:35px; width:auto; margin:0; }
+.nx .nx-foot .nx-appstore { margin-top:6px; }
+.nx .nx-foot .nx-appstore img { height:39px; }
