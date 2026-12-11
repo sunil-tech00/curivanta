@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { APP_STORE_URL, CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, SaidLine, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
+import { APP_STORE_URL, CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, PlayBadge, SaidLine, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
 import NotFound from './NotFound';
 
 const REVIEWS_START = 'https://app.curivanta.com/start?plan=reviews';
@@ -16,7 +16,7 @@ export type SuFound = { head: string; rows: [string, string][]; call?: Said[]; c
 type Art = { client: true } | { su: SuFound } | { el: JSX.Element } | { call: Said[]; head: string; sub: string; done?: string; ended?: string } | { img: string; frame: 'browser' | 'phone'; alt: string } | { chat: Line[]; head?: string } | { list: [string, string, string][]; head: string } | { tiles: [string, string][]; head: string };
 type Row = { h: string; p: string; points?: string[]; note?: string; id?: string; art: Art };
 export type PageDef = {
-  title: string; h1: string; lede: string; plan?: string | JSX.Element; art: Art;
+  title: string; h1: string; lede: string; plan?: string | JSX.Element; art: Art; badges?: boolean;
   rows: Row[]; facts: [JSX.Element, string, string][]; faq: [string, React.ReactNode][];
   next: [string, string][];
   extra?: JSX.Element;
@@ -196,6 +196,7 @@ export const PAGES: Record<string, PageDef> = {
     title: 'The salon owner app: calls, bookings and reviews on one screen | Curivanta',
     h1: 'See how your salon is doing.',
     lede: 'Calls, bookings and reviews on one screen, on your phone or computer. What needs you is at the top, and a short email lands every morning.',
+    badges: true,
     art: { head: 'Today at Glow Studio', tiles: [['21', 'calls'], ['7', 'missed, 6 texted back'], ['6', 'booked · $540'], ['2', 'new Google reviews']] },
     rows: [
       { h: 'Your numbers for any day, week or month', p: 'Every number compared with the same stretch before, a chart that follows the dates you pick, and each stylist\'s ratings and reviews.',
@@ -332,6 +333,7 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
                 </div>
               )}
               {page.fine && <p className="nx-fine">{page.fine}</p>}
+              {page.badges && <div className="nx-hero-apps"><PlayBadge /></div>}
             </div>
             <div className="nx-phero-art"><ArtCard art={page.art} /></div>
           </div>

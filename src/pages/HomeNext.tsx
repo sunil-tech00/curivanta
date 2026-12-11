@@ -146,7 +146,7 @@ const HomeNext = () => {
             </div>
             <p className="nx-hear">On SalonUltimate? <Link to="/salonultimate">See how it works with your appointment book →</Link></p>
             <p className="nx-hear">Or call our demo salon now: <a href="tel:+19495231889">(949) 523-1889</a></p>
-            <p className="nx-fine">From $49/month · AI call answering on Light and Pro · Set up in about 15 minutes · No contract</p>
+            <p className="nx-fine">From $49/month · AI call answering on Light and Pro · Set up in about 15 minutes · No contract · iPhone and Android app</p>
           </div>
 
           <div className="nx-wrap">
