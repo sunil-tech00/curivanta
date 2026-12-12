@@ -8,6 +8,18 @@ const DIST = "dist";
 const SITE = "https://curivanta.com";
 // Booking-system pages (/square, /salonultimate) get FAQ structured data too.
 const FAQ_PAGES = { "/square": "Square", "/salonultimate": "SalonUltimate", "/reviews": "Curivanta Reviews" };
+// Booking-system pages: what the product does with that system, for AI search and rich results. Kept to claims the
+// page itself makes (SalonUltimatePage.tsx / SquarePage), and the same plans and prices as /pricing.
+const INTEGRATIONS = {
+  "/salonultimate": {
+    description: "AI front desk for salons that use SalonUltimate (BookedBy): recognizes clients by phone number, offers their usual stylist, books, moves and cancels appointments directly in the SalonUltimate appointment book, answers calls and texts, and sends Google review requests after checkout.",
+    features: ["Books directly into the SalonUltimate appointment book", "Recognizes returning clients by phone number",
+      "Offers each client's usual stylist first", "Live openings from SalonUltimate online booking (BookedBy)",
+      "AI call answering and missed-call text-back", "Clients can move or cancel within a cutoff you set",
+      "Cover the Chair: rebooks a sick stylist's clients", "Google review requests after checkout",
+      "Connects as a Receptionist employee; no owner password shared"],
+  },
+};
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom", logLevel: "error" });
 try {
@@ -53,9 +65,19 @@ function faqOf(body) {
 function faqLd(body, route) {
   const faq = faqOf(body);
   if (faq.length < 5) throw new Error(`prerender: found only ${faq.length} FAQ entries on ${route}`);
+  const integ = INTEGRATIONS[route];
+  const app = { "@type": "SoftwareApplication", name: "Curivanta", url: `${SITE}/` };
+  if (integ) Object.assign(app, {
+    name: `Curivanta for ${FAQ_PAGES[route]}`, applicationCategory: "BusinessApplication", operatingSystem: "Web, iOS, Android",
+    description: integ.description, featureList: integ.features, softwareRequirements: FAQ_PAGES[route],
+    publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: "Curivanta", url: `${SITE}/` },
+    offers: [["Light", "99"], ["Pro", "149"]].map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "USD",
+      priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", unitText: "MONTH" },
+      url: `https://app.curivanta.com/start?plan=${name.toLowerCase()}` })),
+  });
   const graph = [
     { "@type": "WebPage", "@id": `${SITE}${route}`, url: `${SITE}${route}`, name: `Curivanta for ${FAQ_PAGES[route]}`,
-      isPartOf: { "@id": `${SITE}/#site` }, about: { "@type": "SoftwareApplication", name: "Curivanta", url: `${SITE}/` },
+      isPartOf: { "@id": `${SITE}/#site` }, about: app,
       mentions: { "@type": "SoftwareApplication", name: FAQ_PAGES[route] } },
     { "@type": "FAQPage", mainEntity: faq },
   ];
