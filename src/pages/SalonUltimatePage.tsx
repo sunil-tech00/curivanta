@@ -105,7 +105,7 @@ const SALONULTIMATE: PageDef = {
       ] } },
     { h: 'When a stylist calls out sick', id: 'cover', p: 'Pick the stylist and the day. Curivanta pulls her appointments from SalonUltimate, finds who else is free for the same service, and texts each client. When a client replies, the AI moves or cancels the appointment once they say yes.',
       points: ['A family on one phone gets one text', "Her times aren't offered while she's out"],
-      note: 'Cover the Chair is on every plan from $49.',
+      note: 'Cover the Chair is on every plan from $49, with SalonUltimate connected.',
       art: { head: "Maya's appointments · today", list: [['green', 'Ava · haircut · Sam is free', '10:00 AM'], ['green', "Noah · men's cut · Jordan is free", '11:30 AM'], ['amber', 'Leo · cut and color · nobody free', '2:00 PM']] } },
     { h: 'Checkouts build the client history', p: "Curivanta reads your SalonUltimate checkouts during the day. Each one is added to the client's history, which is how it knows their usual stylist and how often they come in. A checkout can also send a review request that mentions their stylist.",
       points: ['Ratings and Google reviews by stylist', 'You choose how many review requests go out a day'],
