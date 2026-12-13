@@ -127,6 +127,7 @@ const SALONULTIMATE: PageDef = {
   ),
   facts: [[I.user, 'Known by phone', 'Name, usual stylist, next visit'], [I.cal, 'Books straight in', 'No second calendar'], [I.scissors, 'Cover the Chair', "Reads the day's book"], [I.star, 'Every checkout', 'History and review requests']],
   faq: [
+    ['Is this SalonUltimate\'s own AI?', "No. Curivanta is an independent AI front desk built for SalonUltimate salons, by a salon owner who runs SalonUltimate in his own salons. It connects as a receptionist login and works inside your appointment book: it knows who is calling, books, moves and cancels, covers a stylist's day and asks for reviews after checkout."],
     ['Does Curivanta book directly into SalonUltimate?', 'Yes. It books straight into your SalonUltimate appointment book by text, and by phone when the AI answers. Your staff sees the booking like any other; there is no second calendar.'],
     ['What does Curivanta read from SalonUltimate?', 'Your services, prices and stylists, live openings from your SalonUltimate online booking, and your checkouts. When a number calls or texts, it looks up the clients on that phone: their names, their appointments coming up and from the past year, and who they usually see. It changes an appointment only when the client asks and says yes.'],
     ['How does it know a returning client?', "By their phone number. SalonUltimate already has it, so Curivanta knows the names on that phone, each person's usual service and stylist, and what's booked. If a family shares one phone, it books the person they ask about."],
