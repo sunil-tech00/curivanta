@@ -67,4 +67,4 @@ On SalonUltimate? Here are [7 SalonUltimate settings that get you more bookings]
 
 ---
 
-*Curivanta is an AI receptionist built for salons. When nobody picks up, it answers, books into your real openings in SalonUltimate or Square, knows your regulars and their families, and hands anything tricky to you. Every call it answers is recorded and transcribed in your app. Pro includes 200 minutes of AI calls a month, and Light includes 30 to try it. Call our demo salon at [(949) 523-1889](tel:+19495231889) and try it yourself, or [see plans and pricing](/pricing).*
+*Curivanta is an AI receptionist built for salons. When nobody picks up, it answers, books into your real openings in [SalonUltimate](/salonultimate) or [Square](/square), knows your regulars and their families, and hands anything tricky to you. Every call it answers is recorded and transcribed in your app. Pro includes 200 minutes of AI calls a month, and Light includes 30 to try it. Call our demo salon at [(949) 523-1889](tel:+19495231889) and try it yourself, or [see plans and pricing](/pricing).*

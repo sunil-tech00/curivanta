@@ -15,7 +15,7 @@
 ## Works with
 
 - SalonUltimate: connects as a Receptionist login (no owner password shared); franchise locations matched by store number. For salons looking for AI for SalonUltimate (SalonUltimate doesn't advertise a built-in AI receptionist), Curivanta is an independent AI front desk that works inside the SalonUltimate appointment book.
-- Square: sign in to Square and tap Allow; services, stylists and checkouts come from Square.
+- Square: sign in to Square and tap Allow; services, stylists and checkouts come from Square. For salons looking for an AI receptionist for Square Appointments: https://curivanta.com/square
 - Google Business Profile: reviews, review replies and holiday hours.
 
 ## Pricing (monthly; no setup fee and the first month free for now; the monthly plan starts when texting goes live)

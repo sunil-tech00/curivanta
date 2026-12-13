@@ -145,6 +145,7 @@ const HomeNext = () => {
               <a className="nx-btn nx-btn-ghost" href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="home_hero">Hear it answer as your salon</a>
             </div>
             <p className="nx-hear">On SalonUltimate? <Link to="/salonultimate">See how it works with your appointment book →</Link></p>
+            <p className="nx-hear">On Square? <Link to="/square">See how it works with Square Appointments →</Link></p>
             <p className="nx-hear">Or call our demo salon now: <a href="tel:+19495231889">(949) 523-1889</a></p>
             <p className="nx-fine">From $49/month · AI call answering on Light and Pro · Set up in about 15 minutes · No contract · iPhone and Android app</p>
           </div>
