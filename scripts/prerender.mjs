@@ -111,7 +111,7 @@ function jsonLd(body) {
     { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "Curivanta", publisher: { "@id": `${SITE}/#org` } },
     { "@type": "SoftwareApplication", name: "Curivanta", applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android", url: `${SITE}/`, publisher: { "@id": `${SITE}/#org` },
-      description: "AI front desk for hair salons and solo stylists: missed-call text-back, AI texting that answers clients and books appointments into SalonUltimate or Square, Google review requests, and AI phone answering on Pro.",
+      description: "AI front desk for hair salons and solo stylists: missed-call text-back, AI texting that answers clients and books appointments into SalonUltimate or Square, Google review requests, and AI phone answering on Light and Pro.",
       // Same as the pricing page (PricingNext.tsx): one shared allowance, no setup fee and the first month free.
       offers: [plan("Starter", "49", "For solo stylists: 700 texts and call minutes a month, any mix. No setup fee, first month free."),
                plan("Light", "99", "For salons with a team: 1,300 texts and call minutes a month, any mix, plus 30 minutes of calls answered by the AI. No setup fee, first month free."),
