@@ -319,6 +319,10 @@ const HomeNext = () => {
               <div className="nx-price main"><span className="nx-tag">Most salons</span><h3>Light</h3><p className="nx-for">For salons with a team</p><div className="nx-amt">$99<small>/month</small></div><p>Keep your salon number. Team logins, ratings by stylist, and 30 minutes a month of calls answered for you.</p><a className="nx-btn" href={START_URL}>Start with Light</a></div>
               <div className="nx-price"><h3>Pro</h3><p className="nx-for">Calls answered for you</p><div className="nx-amt">$149<small>/month</small></div><p>Everything in Light, and calls nobody picks up answered for you: 200 minutes a month.</p><a className="nx-btn nx-btn-ghost" href={START_URL + '?plan=pro'}>Start with Pro</a></div>
             </div>
+            <div className="nx-revstrip">
+              <div><b>Just want more Google reviews?</b><span>After every checkout, your client gets a text naming their stylist, with your Google link. Up to 10 a day, $49 a month, first month free.</span></div>
+              <Link className="nx-btn nx-btn-ghost" to="/reviews" data-umami-event="reviews_strip">See Curivanta Reviews</Link>
+            </div>
             <p className="nx-price-try">Not sure yet? <a href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="home_pricing">Hear it answer as your salon first</a>: find your salon and call.</p>
             <ul className="nx-nosurprise">
               <li>{I.check}Prices on the page, no sales call</li>

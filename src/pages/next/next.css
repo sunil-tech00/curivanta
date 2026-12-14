@@ -813,3 +813,10 @@
 .nx .nx-notfit li::before { content:'–'; position:absolute; left:0; color:var(--ink3); }
 .nx .nx-notfit b { color:var(--ink); }
 .nx .nx-notfit li { font-size:17px; line-height:1.55; }
+
+/* Reviews strip under the homepage plans (2026-12-13). */
+.nx .nx-revstrip { display:flex; align-items:center; justify-content:space-between; gap:24px; max-width:980px; margin:28px auto 0; padding:22px 28px; border:1px solid var(--line); border-radius:22px; background:var(--soft); }
+.nx .nx-revstrip b { display:block; font-size:18px; margin-bottom:4px; }
+.nx .nx-revstrip span { color:var(--ink2); font-size:16px; }
+.nx .nx-revstrip .nx-btn { flex:none; }
+@media (max-width:720px) { .nx .nx-revstrip { flex-direction:column; align-items:flex-start; } }

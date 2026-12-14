@@ -154,6 +154,7 @@ export const PAGES: Record<string, PageDef> = {
       ['Will clients get asked more than once?', 'No more than once in 90 days, whatever they book.'],
       ['Can I change the text?', 'Yes. Edit the wording any time, or ask for a new draft. The first text a client gets from you ends with "Reply STOP to opt out"; later ones leave it off.'],
       ['How much does it cost?', '$49 a month per location, with no setup fee and your first month free. It includes 700 texts a month, enough for 10 requests a day. No contract, and the monthly plan starts only when your texts go live, usually a few days after sign-up.'],
+      ['Reviews or Starter?', 'Both are $49 a month. Curivanta Reviews is for salons with several stylists that keep their own phone line: 10 review requests a day from your SalonUltimate or Square checkouts, ratings by stylist, and replies to your Google reviews drafted for you. Starter is for a solo stylist: your own business number, missed-call text-back and booking by text, with 5 review requests a day.'],
       ['Can I add the full front desk later?', 'Yes, from Billing: missed-call text-back, the AI that answers texts and books, and the AI answering your calls (30 minutes a month on Light, 200 on Pro). Same number, nothing to set up again.'],
     ],
     next: [['/missed-calls', 'Missed calls and texts'], ['/owner-app', 'Owner app']],
