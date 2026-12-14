@@ -7,7 +7,7 @@ import { createServer } from "vite";
 const DIST = "dist";
 const SITE = "https://curivanta.com";
 // Booking-system pages (/square, /salonultimate) get FAQ structured data too.
-const FAQ_PAGES = { "/square": "Square", "/salonultimate": "SalonUltimate", "/reviews": "Curivanta Reviews" };
+const FAQ_PAGES = { "/square": "Square", "/salonultimate": "SalonUltimate", "/reviews": "Curivanta Reviews", "/best-ai-receptionist-salons": "salons" };
 // Booking-system pages: what the product does with that system, for AI search and rich results. Kept to claims the
 // page itself makes (SalonUltimatePage.tsx / SquarePage), and the same plans and prices as /pricing.
 const INTEGRATIONS = {

@@ -804,3 +804,12 @@
 .nx .nx-foot .nx-appstore { margin-top:6px; }
 .nx .nx-foot .nx-appstore img { height:39px; }
 .nx .nx-hero-apps { margin-top:8px; }
+
+/* Comparison page (2026-12-13): question tables read left to right, and the not-a-fit list. */
+.nx .nx-qa td, .nx .nx-qa th { text-align:left; vertical-align:top; font-size:15px; }
+.nx .nx-qa td:first-child { color:var(--ink); min-width:200px; }
+.nx .nx-notfit { list-style:none; padding:0; max-width:820px; margin:0 auto; display:grid; gap:16px; }
+.nx .nx-notfit li { padding-left:22px; position:relative; color:var(--ink2); }
+.nx .nx-notfit li::before { content:'–'; position:absolute; left:0; color:var(--ink3); }
+.nx .nx-notfit b { color:var(--ink); }
+.nx .nx-notfit li { font-size:17px; line-height:1.55; }

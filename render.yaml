@@ -124,6 +124,9 @@ services:
         source: /cover-the-chair
         destination: /cover-the-chair/index.html
       - type: rewrite
+        source: /best-ai-receptionist-salons
+        destination: /best-ai-receptionist-salons/index.html
+      - type: rewrite
         source: /salons
         destination: /salons/index.html
       - type: rewrite

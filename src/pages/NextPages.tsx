@@ -299,6 +299,99 @@ export const PAGES: Record<string, PageDef> = {
     next: [['/pricing', 'Pricing'], ['/missed-calls', 'Missed calls and texts']],
   },
 
+  'best-ai-receptionist-salons': {
+    title: 'Best AI receptionist for salons: what to look for | Curivanta',
+    h1: 'The best AI receptionist for a salon books into your own calendar.',
+    lede: 'It books into the booking software you already use, knows returning clients by their phone number, and answers in English and Spanish. Curivanta does this for salons on SalonUltimate and Square, from $49 a month. Below: the questions to ask any AI receptionist, and where Curivanta isn\'t the right fit.',
+    plan: 'Updated December 2026',
+    art: { head: 'What to look for', list: [
+      ['green', 'Books into your own software', 'Must'],
+      ['green', 'Knows returning clients', 'Must'],
+      ['green', 'Answers calls and texts', 'Must'],
+      ['green', 'Every client asked for a review', 'Must'],
+      ['blue', 'English and Spanish', 'Nice'],
+      ['blue', 'Handles a stylist calling out', 'Nice'],
+    ] },
+    rows: [
+      { h: 'It books, it doesn\'t just take messages', p: 'Many AI receptionists answer the phone and then email you a message to call the client back. A salon receptionist should check real open times and put the appointment in your book, so it\'s there when the stylist looks.',
+        points: ['Ask: "Does it book into my software, or send me a message?"', 'Ask: "Does it only offer times that are really open?"'],
+        art: { head: 'Text · 9:40 PM', chat: [{ who: 'them', t: 'Any time Saturday for a trim?' }, { who: 'us', t: 'Maya has Saturday at 10:00 or 11:30. Which works?' }, { who: 'them', t: '10' }, { who: 'ok', t: 'Booked in your calendar: Sat 10:00 with Maya' }] } },
+      { h: 'It knows your regulars', p: 'Your regulars don\'t want to spell their name and explain their usual. A good AI receptionist looks up the caller\'s phone number in your booking software and offers what they usually get, with the stylist they usually see.',
+        points: ['Ask: "What does it know when a regular calls?"', 'Families: several kids on one phone, each with their own stylist'],
+        art: { head: 'Sarah · returning client', chat: [{ who: 'them', t: 'Hi, need my roots done this week' }, { who: 'us', t: 'Hi Sarah! Another root touch-up with Jess, like last time? She has Thursday at 2:00 or Friday at 11:00.' }] } },
+      { h: 'It handles the bad days too', p: 'Answering the phone is the easy part. Ask what happens when a stylist calls out sick, a client wants to move their appointment, or someone leaves an upset voicemail. In real salons in December 2026, Curivanta booked 13 appointments in a kids salon\'s first 4 days, and texted a sick stylist\'s 14 clients the night before, settling 9 of them without anyone calling.',
+        points: ['Ask: "Can clients move or cancel, and can I set a cutoff?"', 'Ask: "What happens when a stylist calls out?"', 'Ask: "What comes to me, and what does it handle?"'],
+        art: { head: 'Stylist out tomorrow', tiles: [['14', 'clients texted'], ['9', 'settled by the AI'], ['5', 'for the front desk'], ['0', 'phone calls made']] } },
+    ],
+    after: (
+      <>
+        <section className="nx-sec nx-soft">
+          <div className="nx-wrap">
+            <div className="nx-head"><h2>10 questions to ask any AI receptionist</h2><p>And Curivanta's answers, so you can compare.</p></div>
+            <div className="nx-tablewrap">
+              <table className="nx-compare nx-qa">
+                <thead><tr><th>Ask</th><th>Why it matters</th><th className="main">Curivanta</th></tr></thead>
+                <tbody>{([
+                  ['Does it book into my booking software?', 'Otherwise someone still has to call every client back.', 'Yes: SalonUltimate and Square. Other software: it sends your online booking link.'],
+                  ['Does it know returning clients?', 'Regulars expect to be recognized.', 'Yes, by phone number: name, usual service, usual stylist, upcoming appointments.'],
+                  ['Does it answer calls, texts, or both?', 'Clients do both, often after hours.', 'Both. Calls on Light (30 minutes a month) and Pro (200); texts on every plan.'],
+                  ['What happens to a missed call?', 'Many callers hang up without leaving a voicemail.', 'A text from your salon within about a minute; it carries on and books.'],
+                  ['Does it speak Spanish?', 'Many families text and call in Spanish.', 'Yes, by text and on calls.'],
+                  ['Can clients move or cancel?', 'Changes are a big share of front-desk calls.', 'If you switch it on, with a cutoff you choose.'],
+                  ['Does it ask every client for a review?', 'Asking only happy clients breaks Google\'s rules.', 'Yes, every client gets your Google link; no gating.'],
+                  ['Can I hear what it said?', 'You\'re trusting it with your clients.', 'Yes: every call\'s recording and transcript, every text.'],
+                  ['Will clients know it\'s AI?', 'Some states require you to say so.', 'Yes: it says it\'s the salon\'s automated assistant and that the call is recorded.'],
+                  ['Is there a contract or setup fee?', 'You should be able to leave if it doesn\'t work.', 'Month to month. No setup fee and the first month free for now.'],
+                ] as [string, string, string][]).map(([q, w, c]) => <tr key={q}><td><b>{q}</b></td><td>{w}</td><td className="main">{c}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="nx-sec">
+          <div className="nx-wrap">
+            <div className="nx-head"><h2>The kinds of tools you'll find</h2><p>Four kinds of tools answer a salon's phone. Each one suits a different salon.</p></div>
+            <div className="nx-tablewrap">
+              <table className="nx-compare nx-qa">
+                <thead><tr><th>Kind</th><th>Good at</th><th>Watch out for</th></tr></thead>
+                <tbody>{([
+                  ['Answering services with people', 'A human voice; good for complicated calls.', 'Usually can\'t book into your software; priced per call or minute; often no texting.'],
+                  ['General AI receptionists (any business)', 'Answering around the clock, taking messages.', 'Often don\'t know salon services or your booking software; may only take messages.'],
+                  ['Your booking software\'s own texting', 'Reminders and confirmations, already connected.', 'Usually doesn\'t answer calls or hold a conversation.'],
+                  ['A front desk made for salons (Curivanta)', 'Books into your software, knows your clients, reviews and stylist call-outs.', 'Works best on SalonUltimate or Square; other software gets your booking link.'],
+                ] as [string, string, string][]).map(([k, g, w]) => <tr key={k}><td><b>{k}</b></td><td>{g}</td><td>{w}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="nx-sec nx-soft">
+          <div className="nx-wrap">
+            <div className="nx-head"><h2>Where Curivanta isn't the right fit</h2><p>Better to know before you sign up.</p></div>
+            <ul className="nx-notfit">
+              <li><span><b>Your booking software isn't SalonUltimate or Square.</b> The AI still answers and texts, but it sends your online booking link instead of booking for you, and Cover the Chair isn't available.</span></li>
+              <li><span><b>You want to replace your phone line.</b> You keep your number and forward the calls you miss; moving your number over isn't offered yet.</span></li>
+              <li><span><b>You want a person answering.</b> Curivanta is an AI; it hands anything it shouldn't handle to you.</span></li>
+              <li><span><b>You're outside the US.</b> Texting and numbers are US only for now.</span></li>
+            </ul>
+          </div>
+        </section>
+      </>
+    ),
+    facts: [[I.cal, 'Books in', 'SalonUltimate and Square'], [I.user, 'Knows regulars', 'By phone number'], [I.chat, 'English + Spanish', 'Calls and texts'], [I.tag, 'From $49', 'Month to month']],
+    faq: [
+      ['What is the best AI receptionist for a hair salon?', 'One that books into the booking software you already use, knows returning clients by their phone number, answers both calls and texts, and asks every client for a review. Curivanta does this for salons on SalonUltimate and Square, from $49 a month.'],
+      ['Is there an AI receptionist that works with SalonUltimate?', <>Yes. Curivanta connects to SalonUltimate as a Receptionist login, reads live openings, and books, moves and cancels in your appointment book. See <Link to="/salonultimate">Curivanta for SalonUltimate</Link>.</>],
+      ['Can an AI receptionist book appointments in Square?', <>Yes. Curivanta books into Square Appointments, on Square's free plan too, and knows returning clients from Square. See <Link to="/square">Curivanta for Square</Link>.</>],
+      ['How much does an AI receptionist for a salon cost?', <>Curivanta is $49 a month for solo stylists, $99 for salons with a team (30 minutes a month of AI call answering) and $149 with 200 minutes. Month to month, no setup fee for now. See <Link to="/pricing">pricing</Link>.</>],
+      ['Will my clients know they are talking to AI?', 'Yes. On calls it says it is the salon\'s automated assistant and that the call is recorded and transcribed. Most clients just want their appointment booked.'],
+      ['Does an AI receptionist replace my front desk?', 'No. It catches what the front desk can\'t get to: calls while everyone is with a client, texts after hours, and the changes and questions in between. Anything it shouldn\'t handle comes to you with a suggested reply.'],
+      ['Can I try it before I sign up?', <>Yes. Call the demo salon, Glow Studio, at (949) 523-1889, or <a href="https://app.curivanta.com/try">hear it answer as your own salon</a>.</>],
+    ],
+    next: [['/salonultimate', 'SalonUltimate'], ['/square', 'Square'], ['/pricing', 'Pricing']],
+    final: ['See if it fits your salon.', 'Set up in about 15 minutes. Your monthly plan starts only when texting goes live.'],
+  },
+
   locations: {
     title: 'Curivanta for salons with several locations | Curivanta',
     h1: 'All your salons in one login.',
