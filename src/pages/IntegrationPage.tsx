@@ -25,6 +25,7 @@ export type Integration = {
   steps: { h: string; p: string; t: string }[];
   faq: { q: string; a: string }[];
   other: { to: string; label: string };
+  compare?: { to: string; label: string };   // a comparison page, linked under the questions
 };
 
 const IntegrationPage = ({ page }: { page: Integration }) => {
@@ -82,6 +83,7 @@ const IntegrationPage = ({ page }: { page: Integration }) => {
             <div className="h-faq">
               {page.faq.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
             </div>
+            {page.compare && <p className="h-faq-more" style={{ textAlign: 'center', marginTop: 24 }}>Comparing options? <Link to={page.compare.to}>{page.compare.label}</Link></p>}
           </div>
         </section>
 

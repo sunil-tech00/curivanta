@@ -127,6 +127,9 @@ services:
         source: /best-ai-receptionist-salons
         destination: /best-ai-receptionist-salons/index.html
       - type: rewrite
+        source: /best-ai-receptionist-square
+        destination: /best-ai-receptionist-square/index.html
+      - type: rewrite
         source: /salons
         destination: /salons/index.html
       - type: rewrite

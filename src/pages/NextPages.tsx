@@ -383,14 +383,90 @@ export const PAGES: Record<string, PageDef> = {
     faq: [
       ['What is the best AI receptionist for a hair salon?', 'One that books into the booking software you already use, knows returning clients by their phone number, answers both calls and texts, and asks every client for a review. Curivanta does this for salons on SalonUltimate and Square, from $49 a month.'],
       ['Is there an AI receptionist that works with SalonUltimate?', <>Yes. Curivanta connects to SalonUltimate as a Receptionist login, reads live openings, and books, moves and cancels in your appointment book. See <Link to="/salonultimate">Curivanta for SalonUltimate</Link>.</>],
-      ['Can an AI receptionist book appointments in Square?', <>Yes. Curivanta books into Square Appointments, on Square's free plan too, and knows returning clients from Square. See <Link to="/square">Curivanta for Square</Link>.</>],
+      ['Can an AI receptionist book appointments in Square?', <>Yes. Curivanta books into Square Appointments, on Square's free plan too, and knows returning clients from Square. See <Link to="/square">Curivanta for Square</Link>, or <Link to="/best-ai-receptionist-square">four AI receptionists for Square compared, with prices</Link>.</>],
       ['How much does an AI receptionist for a salon cost?', <>Curivanta is $49 a month for solo stylists, $99 for salons with a team (30 minutes a month of AI call answering) and $149 with 200 minutes. Month to month, no setup fee for now. See <Link to="/pricing">pricing</Link>.</>],
       ['Will my clients know they are talking to AI?', 'Yes. On calls it says it is the salon\'s automated assistant and that the call is recorded and transcribed. Most clients just want their appointment booked.'],
       ['Does an AI receptionist replace my front desk?', 'No. It catches what the front desk can\'t get to: calls while everyone is with a client, texts after hours, and the changes and questions in between. Anything it shouldn\'t handle comes to you with a suggested reply.'],
       ['Can I try it before I sign up?', <>Yes. Call the demo salon, Glow Studio, at (949) 523-1889, or <a href="https://app.curivanta.com/try">hear it answer as your own salon</a>.</>],
     ],
-    next: [['/salonultimate', 'SalonUltimate'], ['/square', 'Square'], ['/pricing', 'Pricing']],
+    next: [['/salonultimate', 'SalonUltimate'], ['/square', 'Square'], ['/best-ai-receptionist-square', 'Square options compared'], ['/pricing', 'Pricing']],
     final: ['See if it fits your salon.', 'Set up in about 15 minutes. Your monthly plan starts only when texting goes live.'],
+  },
+
+  // Named comparison for salons on Square (2026-12-14). Competitor facts only from each vendor's own page, read
+  // Dec 14, 2026: receptionaly.com (home), callpad.ai/post/best-ai-receptionist-for-us-salons-and-spas,
+  // nextclient.ai/for/beauty. Anything a vendor page didn't state is left out, not guessed. Re-check prices every ~2 months.
+  'best-ai-receptionist-square': {
+    title: 'Best AI receptionist for Square Appointments salons: 4 compared, with prices | Curivanta',
+    h1: 'AI receptionists that book into Square Appointments, compared.',
+    lede: "Four AI receptionists that book straight into Square Appointments, with the price at which each one actually books, which Square plan it needs, and who each fits. Curivanta books into Square from $49 by text and from $99 by phone, on Square's free plan too. We make Curivanta, so we've said where another tool is the better pick.",
+    plan: 'Prices checked December 14, 2026 · Written by Curivanta',
+    art: { head: 'Live booking into Square, from', list: [
+      ['green', 'Curivanta Light: calls and texts', '$99'],
+      ['blue', 'ReceptionAly Pro', '$149'],
+      ['blue', 'CallPad Basic', '$150'],
+      ['blue', 'NextClient: needs Square Plus or Premium', 'Usage'],
+    ] },
+    rows: [
+      { h: 'The price that matters is the one that books', p: "Several AI receptionists start cheap, but their lowest plan only texts the caller your booking link. Compare the price of the plan that puts the appointment in your Square calendar. For Curivanta that's Starter at $49 by text, or Light at $99 by phone and text.",
+        points: ['ReceptionAly: $79 Starter sends your link; live Square booking starts at $149', 'CallPad: $150 a month per location, all minutes included', 'Curivanta: $49 books by text, $99 adds AI phone answering'],
+        art: { head: 'Books into Square, per month', tiles: [['$49', 'Curivanta, by text'], ['$99', 'Curivanta, calls too'], ['$149', 'ReceptionAly Pro'], ['$150', 'CallPad Basic']] } },
+      { h: "Check what works on Square's free plan", p: "Many salons run Square Appointments Free. Some AI receptionists only book on Plus or Premium, and on the free plan they send you a booking request to finish by hand. Curivanta books the same way your Square online booking page does, so it works on the free plan.",
+        points: ['Curivanta: books on Square Free', 'ReceptionAly: new bookings on Free; cancel and reschedule need Plus or Premium', 'NextClient: booking requests on Free; booking needs Plus or Premium'],
+        art: { head: 'Text · Square Appointments Free', chat: [{ who: 'them', t: 'Can I get a trim Saturday morning?' }, { who: 'us', t: 'Maya has Saturday at 10:00 or 11:30. Which works?' }, { who: 'them', t: '10 please' }, { who: 'ok', t: 'Booked in Square: Sat 10:00 with Maya' }] } },
+    ],
+    after: (
+      <>
+        <section className="nx-sec nx-soft">
+          <div className="nx-wrap">
+            <div className="nx-head"><h2>Side by side</h2><p>From each company's own website, read December 14, 2026. Prices change, so check before you buy.</p></div>
+            <div className="nx-tablewrap">
+              <table className="nx-compare nx-qa">
+                <thead><tr><th></th><th className="main">Curivanta</th><th>ReceptionAly</th><th>CallPad</th><th>NextClient</th></tr></thead>
+                <tbody>{([
+                  ['Lowest plan that books into Square', '$49 Starter (by text); $99 Light (by phone and text)', '$149 Pro ($79 Starter texts your booking link)', '$150 Basic, per location', 'Usage-based; see their site'],
+                  ["Works on Square's free Appointments plan", 'Yes', 'New bookings yes; cancel and reschedule need Plus or Premium', 'Yes, per CallPad', 'Booking requests only; booking needs Plus or Premium'],
+                  ['AI phone answering', 'Light: 30 min a month. Pro ($149): 200 min', 'Pro: 600 min. Max ($249): 1,500 min', 'All minutes included', 'Yes'],
+                  ['Answers texts', 'Yes, on every plan', 'Yes', 'Replies to texts; WhatsApp and email too', 'Yes, with AI Texting on'],
+                  ['Extra usage', 'Only up to a limit you choose', '$0.35 a minute, $0.05 a text', 'None: minutes included', 'Usage-based'],
+                  ['Trial and setup', 'No setup fee; first month free', '7-day trial with 120 call minutes', 'A free first month', '7-day trial'],
+                ] as [string, string, string, string, string][]).map(([k, c, r, cp, n]) => <tr key={k}><td><b>{k}</b></td><td className="main">{c}</td><td>{r}</td><td>{cp}</td><td>{n}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="nx-sec">
+          <div className="nx-wrap">
+            <div className="nx-head"><h2>When another tool is the better pick</h2><p>We'd rather you pick the right one.</p></div>
+            <ul className="nx-notfit">
+              <li><span><b>Your phone rings all day.</b> Curivanta's AI answers 30 minutes of calls a month on Light and 200 on Pro, then more only up to a limit you set. CallPad includes all minutes, and ReceptionAly's Pro includes 600.</span></li>
+              <li><span><b>Clients message you on WhatsApp or email.</b> CallPad answers those too. Curivanta answers calls and texts.</span></li>
+              <li><span><b>You want an app listed in Square's App Marketplace.</b> NextClient is listed there. Curivanta connects through your Square sign-in, but isn't listed yet.</span></li>
+              <li><span><b>You're outside the US.</b> Curivanta's texting and numbers are US only for now.</span></li>
+            </ul>
+            <div className="nx-head" style={{ marginTop: 48 }}><h2>When Curivanta is the better pick</h2></div>
+            <ul className="nx-notfit">
+              <li><span><b>You want live Square booking for under $100.</b> $49 by text, $99 with AI phone answering.</span></li>
+              <li><span><b>You're on Square's free plan.</b> Curivanta books there without an upgrade. On Light and Pro, clients can also move or cancel, within a cutoff you choose.</span></li>
+              <li><span><b>You want more than the phone answered.</b> Returning clients are offered their usual stylist, every Square checkout can send a Google review request, and Cover the Chair texts a sick stylist's clients and moves them in one tap.</span></li>
+              <li><span><b>Your clients text in Spanish.</b> Curivanta answers calls and texts in English and Spanish.</span></li>
+            </ul>
+          </div>
+        </section>
+      </>
+    ),
+    facts: [[I.cal, 'Books into Square', "On the free plan too"], [I.tag, 'From $49', 'Month to month'], [I.phone, 'Calls on Light', '$99, 30 minutes a month'], [I.chat, 'English + Spanish', 'Calls and texts']],
+    faq: [
+      ['What is the best AI receptionist for a salon on Square Appointments?', "It depends on how many calls you get. For live Square booking at the lowest price, and on Square's free plan, Curivanta books by text from $49 and by phone from $99. If your phone rings all day, CallPad ($150, all minutes included) or ReceptionAly Pro ($149, 600 minutes) include more call time."],
+      ["Which AI receptionists work on Square's free Appointments plan?", "Curivanta books on Square's free plan, the same way your Square online booking page does. ReceptionAly makes new bookings on the free plan, but needs Plus or Premium to cancel and reschedule. CallPad says it works on the free plan. NextClient sends booking requests on the free plan and books on Plus or Premium."],
+      ['How much does an AI receptionist for Square cost?', <>From each company's site in December 2026: Curivanta $49 (books by text) or $99 (phone and text), ReceptionAly $149 for live Square booking, CallPad $150 per location. NextClient is usage-based. Curivanta has no setup fee and the first month is free; see <Link to="/pricing">pricing</Link>.</>],
+      ['Who wrote this comparison?', "Curivanta did, so read it knowing that. Every competitor fact comes from that company's own website, read on December 14, 2026, and we've said where another tool fits better. If something is out of date, email hello@curivanta.com and we'll fix it."],
+      ['What should I test in a free trial?', 'Call as a new client and book with a named stylist; text to move an appointment; ask for a fully booked time; and check that every booking appears in Square right away, with the right service, stylist and length.'],
+      ['Can I hear Curivanta before I sign up?', <>Yes. Call the demo salon, Glow Studio, at (949) 523-1889, or <a href="https://app.curivanta.com/try">hear it answer as your own salon</a>. More on <Link to="/square">Curivanta for Square</Link>.</>],
+    ],
+    next: [['/square', 'Curivanta for Square'], ['/best-ai-receptionist-salons', 'Choosing an AI receptionist'], ['/pricing', 'Pricing']],
+    final: ['See if it fits your Square salon.', 'Connect Square in about a minute. Your monthly plan starts only when texting goes live.'],
   },
 
   locations: {

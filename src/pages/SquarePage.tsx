@@ -35,6 +35,7 @@ const SQUARE: Integration = {
     { q: 'How much does it cost?', a: "Starter is $49 a month for solo stylists, without AI call answering. Light is $99 for salons with a team and includes 30 minutes a month of AI phone answering. Pro is $149 with 200 minutes. There's no setup fee, your first month is free, and the monthly plan starts only when your texting goes live." },
   ],
   other: { to: '/salonultimate', label: 'SalonUltimate' },
+  compare: { to: '/best-ai-receptionist-square', label: 'Four AI receptionists for Square, compared with prices →' },
 };
 
 // The /new preview's wording (2026-11-22): no "every", and a detail of its own (free plan, sign-in connect). The live
