@@ -86,6 +86,8 @@ const PRODUCTS = [
   { icon: I.phone, t: 'Phone', to: '/phone', d: 'Call from the app with your number. Hold and transfer.' },
   { icon: I.headset, t: 'Calls answered', to: '/phone', d: 'Calls nobody picks up, answered and booked. 30 minutes a month on Light, 200 on Pro.' },
   { icon: I.chart, t: 'Home and morning email', to: '/owner-app', d: 'How the salon did, and what needs you.' },
+  { icon: I.chart, t: 'Sales forecast', to: '/numbers', d: 'See where the month will end, plus a nightly sales close. With SalonUltimate.' },
+  { icon: I.chat, t: 'Connect your AI', to: '/mcp', d: 'Ask Claude or ChatGPT about your salon in your own words. On Pro.' },
   { icon: I.scissors, t: 'Cover the Chair', to: '/cover-the-chair', d: 'A stylist calls out? Their clients are texted in one tap and moved.' },
   { icon: I.bolt, t: 'Curi, your assistant', to: '/owner-app#curi', d: 'Ask, or tell it what to change. You confirm with a tap.' },
   { icon: I.reply, t: 'Suggested replies', to: '/owner-app#needs-you', d: 'When something needs you, the reply is already written.' },

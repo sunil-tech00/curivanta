@@ -11,10 +11,10 @@ const PLANS = [
     items: ['A separate business number, so your cell stays private', 'Calls ring your cell and the app during your hours', 'Call clients from the app, hold and transfer', 'Missed-call text-back, with voicemails as text', 'Your greeting in a natural voice, or your own recording', 'Texting that answers questions and books into SalonUltimate or Square, or sends your booking link', 'English and Spanish', 'Review requests: 5 a day', 'Google review replies drafted for you to approve', 'Owner app with phone alerts and a morning email', 'Curi: ask anything or change settings in plain English, typed or spoken', 'Add a walk-in and text them', 'Cover the Chair: out sick? Every client that day is texted and moved in one tap (with SalonUltimate or Square)'] },
   { key: 'light', name: 'Light', for: 'For salons with a team', price: 99, cta: 'Start with Light', url: START_URL, main: true,
     allow: '1,300 texts and call minutes a month, any mix, plus 30 minutes of calls answered for you.',
-    items: ['Everything in Starter, and you keep your salon number: missed calls forward to Curivanta', 'Books straight into SalonUltimate or Square, and can let clients move or cancel', 'Review requests: 10 a day', 'Team logins for managers and front desk; billing stays with you', 'Your salon name on caller ID', 'Ratings and reviews by stylist', 'One login for several salons', 'A suggested reply ready for everything that needs you', '30 minutes a month of calls answered for you, then more only up to a limit you choose'] },
+    items: ['Everything in Starter, and you keep your salon number: missed calls forward to Curivanta', 'Books straight into SalonUltimate or Square, and can let clients move or cancel', 'Review requests: 10 a day', 'Team logins for managers and front desk; billing stays with you', 'Your salon name on caller ID', 'Ratings and reviews by stylist', 'One login for several salons', 'A suggested reply ready for everything that needs you', '30 minutes a month of calls answered for you, then more only up to a limit you choose', 'Nightly sales close and this month\'s sales forecast, with SalonUltimate'] },
   { key: 'pro', name: 'Pro', for: 'For salons that want calls answered', price: 149, cta: 'Start with Pro', url: START_URL + '?plan=pro',
     allow: '1,800 texts and call minutes a month, any mix, plus 200 minutes of calls answered for you.',
-    items: ['Everything in Light, plus:', 'Calls nobody picks up answered: 200 minutes a month, about 100 calls', 'Answers questions, books, moves and cancels, and texts a confirmation', 'Knows returning clients and what they usually book', 'Takes messages, or asks you to call back', 'English or Spanish, and offers to finish by text on a bad line', 'Calls it answers are recorded, with a transcript in your app', 'You choose when it answers: always, or only when closed', 'Review requests: 20 a day'] },
+    items: ['Everything in Light, plus:', 'Calls nobody picks up answered: 200 minutes a month, about 100 calls', 'Answers questions, books, moves and cancels, and texts a confirmation', 'Knows returning clients and what they usually book', 'Takes messages, or asks you to call back', 'English or Spanish, and offers to finish by text on a bad line', 'Calls it answers are recorded, with a transcript in your app', 'You choose when it answers: always, or only when closed', 'Review requests: 20 a day', 'Payroll data from your booking system: hours, sales and tips for each pay period, with SalonUltimate', 'Connect your AI: ask Claude or ChatGPT about your salon'] },
 ];
 
 const ROWS: [string, string, string, string][] = [
@@ -37,6 +37,9 @@ const ROWS: [string, string, string, string][] = [
   ['Team logins', '–', '✓', '✓'],
   ['Ratings by stylist', '–', '✓', '✓'],
   ['Several salons, one login', '–', '✓', '✓'],
+  ['Nightly sales close and this month\'s sales forecast (SalonUltimate)', '–', '✓', '✓'],
+  ['Payroll data from your booking system (SalonUltimate)', '–', '–', '✓'],
+  ['Connect your AI: ask Claude or ChatGPT about your salon', '–', '–', '✓'],
 ];
 
 const FAQ: [string, string][] = [
@@ -47,6 +50,8 @@ const FAQ: [string, string][] = [
   ['Reviews or Starter?', 'Both are $49 a month. Curivanta Reviews is for salons with several stylists that keep their own phone line: 10 review requests a day from your SalonUltimate or Square checkouts, ratings by stylist, and replies to your Google reviews drafted for you. Starter is for a solo stylist: your own business number, missed-call text-back and booking by text, with 5 review requests a day.'],
   ['Can I change plans?', 'Move up any time from Billing in the app; the difference is prorated. Moving down is there too, and starts on your next billing date.'],
   ['What is Curi?', 'The assistant in your app. Ask it anything about Curivanta, or tell it what to change: "turn on the AI for calls all day", "Maya is off today", "add a client and text her". Every change shows as a card you confirm with a tap, and most can be undone.'],
+  ['Where will this month end?', 'On Light and Pro with SalonUltimate, the Sales page shows this month\'s sales forecast and its likely range, worked out from your own sales last year and how this month is going. Each night, 30 minutes after closing, owners also get the day\'s sales, the month so far and the same days last year.'],
+  ['Can I ask Claude or ChatGPT about my salon?', 'Yes, on Pro. Connect your AI app once, then ask about calls, clients, reviews, openings, sales and payroll in your own words. It can book, text a client or reply to a review only after you say yes. Owners only.'],
   ['How do I cancel?', 'From Billing in the app. It ends at the end of the month you\'ve paid for. No contract.'],
 ];
 

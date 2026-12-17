@@ -137,9 +137,11 @@ const SALONULTIMATE: PageDef = {
     ['We run several locations on one franchise site. Does that work?', 'Yes. Curivanta picks your location by store number, ZIP code and phone number, so each location has its own setup, openings, bookings and checkouts.'],
     ['Can I hear it before I sign up?', 'Yes. Tap Try a sample call at the top to talk to our demo salon in your browser. Or find your salon on our preview page and call: the AI answers as your salon. If your salon books online through SalonUltimate, it offers your real open times. Nothing is booked during a preview.'],
     ['Is anyone actually using it on SalonUltimate?', "Yes. Curivanta runs every day in our founder's own SalonUltimate salons: texting clients, booking into SalonUltimate, sending review requests and answering calls."],
+    ['Can I see my sales without opening SalonUltimate?', "Yes, on Light and Pro. Every night, 30 minutes after closing, owners get the day's sales, the month so far and the same days last year, and the Sales page shows where the month will likely end. On Pro, payroll data too: each person's hours, sales and tips for the pay period. Curivanta reads SalonUltimate's own sales report, so the numbers match."],
+    ['Can I ask Claude or ChatGPT about my salon?', 'Yes, on Pro. Connect your AI app once and ask about calls, clients, reviews, openings, sales and payroll in your own words. It changes things only after you say yes.'],
     ['How much does it cost?', "Light is $99 a month for salons with a team and includes 30 minutes a month of calls answered by the AI. Pro is $149 a month with 200 minutes, for salons that want the AI answering most missed calls. Starter is $49 for solo stylists, without AI call answering. There's no setup fee, your first month is free, and the monthly plan starts only when your texting goes live."],
   ],
-  next: [['/cover-the-chair', 'Cover the Chair'], ['/missed-calls', 'Missed calls and texts'], ['/square', 'Square']],
+  next: [['/numbers', 'Sales forecast and payroll data'], ['/cover-the-chair', 'Cover the Chair'], ['/mcp', 'Connect your AI']],
   final: ['Hear it answer as your own SalonUltimate salon.', 'Find your salon and call: the AI answers with your name, services and real open times. Free, nothing is booked. When you\'re ready, setup is adding one receptionist.'],
 };
 

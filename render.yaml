@@ -124,6 +124,12 @@ services:
         source: /cover-the-chair
         destination: /cover-the-chair/index.html
       - type: rewrite
+        source: /numbers
+        destination: /numbers/index.html
+      - type: rewrite
+        source: /mcp
+        destination: /mcp/index.html
+      - type: rewrite
         source: /best-ai-receptionist-salons
         destination: /best-ai-receptionist-salons/index.html
       - type: rewrite
