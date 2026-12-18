@@ -45,6 +45,7 @@ const ROWS: [string, string, string, string][] = [
 const FAQ: [string, string][] = [
   ['When does my monthly plan start?', 'When texting goes live, usually a few days after you sign up, once the phone carriers approve your number. There\'s no setup fee, and your first month is free.'],
   ['What counts as a text or a call minute?', 'Texts are the messages Curivanta sends for you: replies, text-backs, confirmations and review requests. Call minutes are the time calls spend on your Curivanta number. Calls you pick up on your own salon phone don\'t count. Texts and minutes share one allowance, and unused ones don\'t carry over.'],
+  ['Is it worth it for my salon?', 'At the salons using it, an appointment the assistant books is worth about $36 at their own prices. Light ($99) pays for itself with 3 of those a month and Pro ($149) with about 4, before counting the missed calls texted back and the new Google reviews.'],
   ['What if I go over?', 'Extra texts or call minutes are $10 per 250, added to your next bill. We email you at 80%, so it\'s never a surprise.'],
   ['Can I use just one feature, like review requests only?', 'Yes. Curivanta Reviews is $49 a month for review requests only, for salons with a team that keep their own phone line, on SalonUltimate or Square: 10 a day, with replies to your Google reviews drafted for you. See curivanta.com/reviews. For other features on their own, pick a plan and switch off what you don\'t need in the app.'],
   ['Reviews or Starter?', 'Both are $49 a month. Curivanta Reviews is for salons with several stylists that keep their own phone line: 10 review requests a day from your SalonUltimate or Square checkouts, ratings by stylist, and replies to your Google reviews drafted for you. Starter is for a solo stylist: your own business number, missed-call text-back and booking by text, with 5 review requests a day.'],
@@ -83,6 +84,8 @@ const PricingNext = () => {
           </div>
           <p className="nx-price-try">Only want Google review requests? <Link to="/reviews">Curivanta Reviews is $49 a month</Link>: 10 a day for salons on SalonUltimate or Square that keep their own phone line.</p>
           <p className="nx-price-try">Not sure yet? <a href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="pricing">Hear it answer as your salon first</a>: find your salon and call.</p>
+          {/* Real average: 82 bookings made by the assistant at the four live salons, Nov 15 - Dec 18, 2026, $2,963 at listed prices. */}
+          <p className="nx-price-try">At our salons, an appointment the assistant books is worth about $36. Light pays for itself with 3 bookings a month, Pro with about 4.</p>
           <p className="nx-center"><Link to="/roi">Or see what missed calls cost your salon →</Link></p>
         </section>
 
