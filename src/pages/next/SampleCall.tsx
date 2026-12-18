@@ -11,7 +11,7 @@ const SDK = APP + '/static/twilio-voice-2.18.5.min.js';
 const DEMO_TEL = '+19495231889';
 const DEMO = '(949) 523-1889';
 
-type TwilioCall = { on: (e: string, f: (x?: { code?: number }) => void) => void; disconnect: () => void };
+type TwilioCall = { on: (e: string, f: (x?: { code?: number }) => void) => void; disconnect: () => void; parameters?: { CallSid?: string } };
 type TwilioDevice = { on: (e: string, f: (x?: { code?: number }) => void) => void; connect: (o: object) => Promise<TwilioCall>; destroy: () => void };
 declare global { interface Window { Twilio?: { Device: { new (t: string, o: object): TwilioDevice; isSupported: boolean } } } }
 
@@ -51,6 +51,9 @@ export const SampleCall = ({ page }: { page: string }) => {
   const [note, setNote] = useState<{ t: string; err?: boolean } | null>(null);
   const [left, setLeft] = useState('');
   const [preview, setPreview] = useState(TRY_URL);
+  const [sid, setSid] = useState('');
+  const [mail, setMail] = useState('');
+  const [mailNote, setMailNote] = useState<{ t: string; sent?: boolean }>({ t: 'One email with what was said, nothing more.' });
   const r = useRef<{ device?: TwilioDevice; call?: TwilioCall; timer?: number; started: number; limit: number; over: boolean }>({ started: 0, limit: 180, over: false });
 
   const box = useRef<HTMLDivElement>(null);
@@ -83,6 +86,7 @@ export const SampleCall = ({ page }: { page: string }) => {
   };
   const connected = () => {
     const x = r.current;
+    setSid(x.call?.parameters?.CallSid || '');
     x.started = Date.now(); setState('live'); setLeft(mmss(x.limit) + ' left');
     step(page, 'sample_connected');
     x.timer = window.setInterval(() => {
@@ -94,7 +98,7 @@ export const SampleCall = ({ page }: { page: string }) => {
 
   const start = async () => {
     const x = r.current;
-    x.over = false; x.started = 0;
+    x.over = false; x.started = 0; setSid('');
     setState('starting'); setNote({ t: 'Your browser will ask to use your microphone.' });
     let d: { ok: boolean; token?: string; seconds?: number; error?: string };
     try {
@@ -128,6 +132,16 @@ export const SampleCall = ({ page }: { page: string }) => {
     }
   };
 
+  const sendMail = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    setMailNote({ t: 'Sending...' });
+    try {
+      const d = await (await fetch(APP + '/try/sample/email', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ v: visitorId(), page, email: mail, call: sid }) })).json();
+      setMailNote(d.ok ? { t: 'Sent. Check your inbox.', sent: true } : { t: d.error || "That didn't work. Please try again." });
+    } catch { setMailNote({ t: "That didn't work. Please try again." }); }
+  };
+
   return (
     <div className="nx-sample" ref={box}>
       {state === 'live' || state === 'starting' ? (
@@ -156,6 +170,18 @@ export const SampleCall = ({ page }: { page: string }) => {
           : note ? note.t
           : <>Talk to Glow Studio, our demo salon, right here in your browser. Ask for a haircut on Saturday. Up to 3 minutes, nothing to fill in. Prefer to call? <a href={'tel:' + DEMO_TEL} data-umami-event="demo_call" data-umami-event-where={page + '_hero'}>{DEMO}</a></>}
       </p>
+      {state === 'done' && sid && (
+        <form className="nx-sample-mail" onSubmit={sendMail}>
+          <label htmlFor="nx-sample-mail-in">Want the conversation by email?</label>
+          {!mailNote.sent && (
+            <div className="nx-sample-mail-row">
+              <input id="nx-sample-mail-in" type="email" autoComplete="email" required placeholder="you@yoursalon.com" value={mail} onChange={e => setMail(e.target.value)} />
+              <button type="submit" className="nx-btn nx-btn-ghost">Email it to me</button>
+            </div>
+          )}
+          <p className="nx-sample-note">{mailNote.t}</p>
+        </form>
+      )}
     </div>
   );
 };
