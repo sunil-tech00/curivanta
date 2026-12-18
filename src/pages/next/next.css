@@ -268,8 +268,8 @@
 /* Pilot numbers (2026-11-22): one navy panel, numbers centered, thin dividers between them. */
 .nx .nx-statpanel { background:linear-gradient(120deg,#0c2350,#123a7a 55%,#1460d4); color:#fff; border-radius:28px; padding:34px 28px 38px; box-shadow:0 30px 60px -30px rgba(12,35,80,.55); }
 .nx .nx-statband-h { text-align:center; color:#b9cdf2; font-size:15px; font-weight:600; margin:0 0 22px; }
-.nx .nx-statcards { display:grid; grid-template-columns:repeat(4,1fr); }
-.nx .nx-statcards > div { text-align:center; padding:6px 18px; }
+.nx .nx-statcards { display:grid; grid-template-columns:repeat(5,1fr); }
+.nx .nx-statcards > div { text-align:center; padding:6px 14px; }
 .nx .nx-statcards > div + div { border-left:1px solid rgba(255,255,255,.16); }
 .nx .nx-statcards b { display:block; white-space:nowrap; font-size:clamp(32px,3.6vw,50px); font-weight:800; letter-spacing:-.035em; line-height:1.05; margin-bottom:8px; color:#fff; }
 .nx .nx-statcards div > span { color:#c9d8f3; font-size:15px; }
@@ -281,8 +281,10 @@
   .nx .nx-statband-h { font-size:14px; margin-bottom:18px; padding:0 8px; }
   .nx .nx-statcards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .nx .nx-statcards > div { padding:14px 8px; }
-  .nx .nx-statcards > div:nth-child(3) { border-left:0; }
-  .nx .nx-statcards > div:nth-child(n+3) { border-top:1px solid rgba(255,255,255,.16); }
+  .nx .nx-statcards > div:first-child { grid-column:1 / -1; }
+  .nx .nx-statcards > div + div { border-left:0; }
+  .nx .nx-statcards > div:nth-child(odd):not(:first-child) { border-left:1px solid rgba(255,255,255,.16); }
+  .nx .nx-statcards > div:nth-child(n+2) { border-top:1px solid rgba(255,255,255,.16); }
   .nx .nx-statcards b { font-size:clamp(26px,8.4vw,38px); margin-bottom:6px; }
   .nx .nx-statcards div > span { display:block; font-size:13.5px; line-height:1.35; }
 }
