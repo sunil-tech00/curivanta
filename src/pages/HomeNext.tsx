@@ -177,11 +177,10 @@ const HomeNext = () => {
         <section className="nx-statband">
           <div className="nx-wrap">
             {/* Real totals from the four live salons, Nov 15 - Dec 18, 2026 (prod query; demo salon and previews left out).
-                Google reviews = posted since each salon's first review request. Bookings include a few of our own test bookings, hence "80+". */}
+                Google reviews = posted since each salon's first review request. Requests sent (576) left out: 27 of 576 reads weak (Sunil, 2026-12-18). Bookings include a few of our own test bookings, hence "80+". */}
             <div className="nx-statpanel">
             <p className="nx-statband-h">Four salons, since November 15</p>
             <div className="nx-statcards">
-              <div><b>576</b><span>review requests sent</span></div>
               <div><b>27</b><span>new Google reviews, 25 of them 5 stars</span></div>
               <div><b>187</b><span>missed calls texted back</span></div>
               <div><b>96</b><span>calls answered by the AI</span></div>
