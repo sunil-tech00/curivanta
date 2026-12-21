@@ -14,6 +14,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import DeleteAccount from "./pages/DeleteAccount";
 import SquarePage from "./pages/SquarePage";
+import ResultsPage from "./pages/ResultsPage";
 import SalonUltimatePage from "./pages/SalonUltimatePage";
 import { BlogIndex, BlogPost } from "./pages/Blog";
 
@@ -41,6 +42,7 @@ const App = () => (
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path="/square" element={<SquarePage />} />
+          <Route path="/results" element={<ResultsPage />} />
           <Route path="/reviews-plan" element={<Navigate to="/reviews" replace />} />
           <Route path="/salonultimate" element={<SalonUltimatePage />} />
           <Route path="/blog" element={<BlogIndex />} />
