@@ -65,7 +65,7 @@ const FinalCtas = () => {
 };
 
 const SALONULTIMATE: PageDef = {
-  title: 'AI front desk for SalonUltimate: knows your clients, books into your appointment book | Curivanta',
+  title: 'AI front desk for SalonUltimate salons | Curivanta',
   plan: 'Made for SalonUltimate salons',
   h1: 'The front desk that knows your SalonUltimate clients.',
   lede: "Curivanta connects to SalonUltimate. When a client calls or texts, it looks up their number and sees who they are, who they usually see and when they're booked next. Bookings go into the same appointment book your front desk uses.",

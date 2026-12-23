@@ -33,6 +33,7 @@ try {
     if (route === "/") html = html.replace("</head>", `${jsonLd(body)}\n  </head>`);
     else if (FAQ_PAGES[route]) html = html.replace("</head>", `${faqLd(body, route)}\n  </head>`);
     else if (route.startsWith("/blog/")) html = html.replace("</head>", `${articleLd(posts.find(p => `/blog/${p.slug}` === route))}\n  </head>`);
+    else if (faqOf(body).length >= 3) html = html.replace("</head>", `${pageFaqLd(body, route, html)}\n  </head>`);
     fs.writeFileSync(file, html);
     console.log(`prerender: ${route} (${Math.round(body.length / 1024)} KB)`);
   }
@@ -80,6 +81,19 @@ function faqLd(body, route) {
       isPartOf: { "@id": `${SITE}/#site` }, about: app,
       mentions: { "@type": "SoftwareApplication", name: FAQ_PAGES[route] } },
     { "@type": "FAQPage", mainEntity: faq },
+  ];
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  return `    <script type="application/ld+json">${json}</script>`;
+}
+
+// Any other page with 3+ questions and answers (pricing, feature pages): the FAQ as shown, so search and AI answers
+// can quote it.
+function pageFaqLd(body, route, html) {
+  const title = text((html.match(/<title>(.*?)<\/title>/s) || [, "Curivanta"])[1]);
+  const graph = [
+    { "@type": "WebPage", "@id": `${SITE}${route}`, url: `${SITE}${route}`, name: title, isPartOf: { "@id": `${SITE}/#site` },
+      about: { "@type": "SoftwareApplication", name: "Curivanta", url: `${SITE}/` } },
+    { "@type": "FAQPage", mainEntity: faqOf(body) },
   ];
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   return `    <script type="application/ld+json">${json}</script>`;
