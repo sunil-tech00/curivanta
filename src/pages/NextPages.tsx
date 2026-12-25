@@ -63,7 +63,8 @@ const ArtCard = ({ art }: { art: Art }) => {
 
 // Real results on /reviews (2026-12-25). No salon names. Ratings are from the salons' own Google reviews, read from
 // Curivanta's records on the date in RESULTS_DATE. Card 2 (Lake Forest) says 4.3 at Sunil's request; our records
-// average 4.37 (shows as 4.4): needs a Google screenshot showing 4.3 before publishing. The brow studios aren't in Curivanta: their ratings are Sunil's.
+// average 4.37 (shows as 4.4): needs a Google screenshot showing 4.3 before publishing. The brow studios aren't in Curivanta: their ratings and November 2026
+// review counts (La Mesa 24, Chula Vista 16) are Sunil's, not checked by us.
 const RESULTS_DATE = 'December 25, 2026';
 const RESULTS: { big: string; label: string; who: string; p: string }[] = [
   { big: '3.7 → 4.0', label: 'Google rating, within a few weeks', who: 'A family salon in Southern California',
@@ -73,7 +74,7 @@ const RESULTS: { big: string; label: string; who: string; p: string }[] = [
   { big: '10 new', label: 'Google reviews, averaging 4.9', who: 'A salon in the Seattle area',
     p: 'In its first 16 days of review requests.' },
   { big: '4.3 → 4.4', label: 'Google rating, in one month', who: 'Two brow studios in the San Diego area',
-    p: 'Both went up in the same month.' },
+    p: '40 new Google reviews between them: 24 at one, 16 at the other.' },
 ];
 const ReviewResults = () => (
   <section className="nx-sec nx-soft" id="results">
