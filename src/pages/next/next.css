@@ -273,6 +273,7 @@
 .nx .nx-statcards > div + div { border-left:1px solid rgba(255,255,255,.16); }
 .nx .nx-statcards b { display:block; white-space:nowrap; font-size:clamp(32px,3.6vw,50px); font-weight:800; letter-spacing:-.035em; line-height:1.05; margin-bottom:8px; color:#fff; }
 .nx .nx-statcards div > span { color:#c9d8f3; font-size:15px; }
+.nx .nx-statcards b small { font-size:.4em; font-weight:600; letter-spacing:0; color:#c9d8f3; }
 .nx p.nx-works { text-align:center; margin-top:26px; color:var(--ink3); font-size:15px; border:0; background:none; }
 .nx p.nx-works a { color:var(--ink2); font-weight:700; }
 /* Phones: two equal columns (minmax(0,1fr): the wide "4.4 -> 4.5" can't squeeze the other column), a line between the rows. */
