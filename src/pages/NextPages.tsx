@@ -88,7 +88,7 @@ const ReviewResults = () => (
           </div>
         ))}
       </div>
-      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon. One of these salons is our own, and its results and the brow studios' came from the review texts we ran before Curivanta. The other two are on Pro, which can send more requests a day than the $49 plan.</p>
+      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon.</p>
     </div>
   </section>
 );
