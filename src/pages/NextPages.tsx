@@ -61,6 +61,37 @@ const ArtCard = ({ art }: { art: Art }) => {
   );
 };
 
+// Real results on /reviews (2026-12-25). No salon names. Ratings are from the salons' own Google reviews, read from
+// Curivanta's records on the date in RESULTS_DATE. The brow studios aren't in Curivanta: their ratings are Sunil's.
+const RESULTS_DATE = 'December 25, 2026';
+const RESULTS: { big: string; label: string; who: string; p: string }[] = [
+  { big: '3.7 → 4.0', label: 'Google rating, in 15 days', who: 'A family salon in Southern California',
+    p: '23 new Google reviews since December 10, and 21 of them are 5 stars. On the Pro plan.' },
+  { big: '4.4 → 4.5', label: 'Google rating, in one month', who: 'Our own salon in Southern California',
+    p: '22 new Google reviews in October, all 5 stars. This was with the review texts we ran before Curivanta.' },
+  { big: '10 new', label: 'Google reviews, averaging 4.9', who: 'A salon in the Seattle area',
+    p: 'In its first 16 days of review requests. It already had a 4.6 from about 200 reviews. On the Pro plan.' },
+  { big: '4.3 → 4.4', label: 'Google rating, in one month', who: 'Two brow studios',
+    p: 'Both went up in the same month, with the review texts we ran before Curivanta.' },
+];
+const ReviewResults = () => (
+  <section className="nx-sec nx-soft" id="results">
+    <div className="nx-wrap">
+      <h2 className="nx-rr-h">What salons have seen</h2>
+      <div className="nx-rr-grid">
+        {RESULTS.map(r => (
+          <div className="nx-rr-card" key={r.who}>
+            <b>{r.big}</b><span>{r.label}</span>
+            <h3>{r.who}</h3>
+            <p>{r.p}</p>
+          </div>
+        ))}
+      </div>
+      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon. Pro can send more requests a day than the $49 plan. Every request on Curivanta has the salon's Google link, happy client or not.</p>
+    </div>
+  </section>
+);
+
 export const PAGES: Record<string, PageDef> = {
   'missed-calls': {
     title: 'Missed-call text-back and booking by text for salons | Curivanta',
@@ -101,6 +132,7 @@ export const PAGES: Record<string, PageDef> = {
     plan: 'On their own for $49 a month, or on every plan',
     // One way forward (Sunil, 2026-12-08): every button goes to the Reviews plan's own sign-up.
     start: REVIEWS_START,
+    extra: <ReviewResults />,
     final: ['Start asking every client for a Google review.', 'Set up in about 5 minutes. No setup fee, and your first month is free. Your monthly plan starts only when texting goes live.'],
     hero: <div className="nx-ctas left"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a></div>,
     finalCtas: <div className="nx-ctas"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started: $49/month</a></div>,
