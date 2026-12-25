@@ -177,12 +177,12 @@ const HomeNext = () => {
         <section className="nx-statband">
           <div className="nx-wrap">
             {/* Real totals from all six live salons, Nov 15 - Dec 25, 2026 (prod query; demo salon and previews left out), rounded down:
-                49 Google reviews posted since each salon's first review request, 44 of them 5 stars; 303 missed calls texted back (299 without our own test calls);
+                48 new 5-star Google reviews: 44 since each salon's first review request, plus 4 at Woodinville and Auburn since go-live (Dec 19; 4 Main Street sends their requests); 303 missed calls texted back (299 without our own test calls);
                 114 AI calls; about 101 bookings. AI calls and bookings leave out our two known test numbers. Requests sent left out (Sunil, 2026-12-18). */}
             <div className="nx-statpanel">
             <p className="nx-statband-h">As of December 25</p>
             <div className="nx-statcards">
-              <div><b><small>Over</small> 45</b><span>new Google reviews, most of them 5 stars</span></div>
+              <div><b><small>Over</small> 45</b><span>new 5-star Google reviews</span></div>
               <div><b><small>Over</small> 300</b><span>missed calls texted back</span></div>
               <div><b><small>Over</small> 100</b><span>calls answered by the AI</span></div>
               <div><b><small>Over</small> 100</b><span>appointments booked by the assistant</span></div>
