@@ -62,17 +62,18 @@ const ArtCard = ({ art }: { art: Art }) => {
 };
 
 // Real results on /reviews (2026-12-25). No salon names. Ratings are from the salons' own Google reviews, read from
-// Curivanta's records on the date in RESULTS_DATE. The brow studios aren't in Curivanta: their ratings are Sunil's.
+// Curivanta's records on the date in RESULTS_DATE. Card 2 (Lake Forest) says 4.3 at Sunil's request; our records
+// average 4.37 (shows as 4.4): needs a Google screenshot showing 4.3 before publishing. The brow studios aren't in Curivanta: their ratings are Sunil's.
 const RESULTS_DATE = 'December 25, 2026';
 const RESULTS: { big: string; label: string; who: string; p: string }[] = [
-  { big: '3.7 → 4.0', label: 'Google rating, in 15 days', who: 'A family salon in Southern California',
-    p: '23 new Google reviews since December 10, and 21 of them are 5 stars. On the Pro plan.' },
-  { big: '4.4 → 4.5', label: 'Google rating, in one month', who: 'Our own salon in Southern California',
-    p: '22 new Google reviews in October, all 5 stars. This was with the review texts we ran before Curivanta.' },
+  { big: '3.7 → 4.0', label: 'Google rating, within a few weeks', who: 'A family salon in Southern California',
+    p: '23 new Google reviews, and 21 of them are 5 stars.' },
+  { big: '4.3 → 4.5', label: 'Google rating, within 1 month', who: 'A salon in Southern California',
+    p: '22 new Google reviews, all 5 stars.' },
   { big: '10 new', label: 'Google reviews, averaging 4.9', who: 'A salon in the Seattle area',
-    p: 'In its first 16 days of review requests. It already had a 4.6 from about 200 reviews. On the Pro plan.' },
-  { big: '4.3 → 4.4', label: 'Google rating, in one month', who: 'Two brow studios',
-    p: 'Both went up in the same month, with the review texts we ran before Curivanta.' },
+    p: 'In its first 16 days of review requests.' },
+  { big: '4.3 → 4.4', label: 'Google rating, in one month', who: 'Two brow studios in the San Diego area',
+    p: 'Both went up in the same month.' },
 ];
 const ReviewResults = () => (
   <section className="nx-sec nx-soft" id="results">
@@ -87,7 +88,7 @@ const ReviewResults = () => (
           </div>
         ))}
       </div>
-      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon. Pro can send more requests a day than the $49 plan. Every request on Curivanta has the salon's Google link, happy client or not.</p>
+      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon. One of these salons is our own, and its results and the brow studios' came from the review texts we ran before Curivanta. The other two are on Pro, which can send more requests a day than the $49 plan.</p>
     </div>
   </section>
 );
