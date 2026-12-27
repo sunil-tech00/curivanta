@@ -311,7 +311,7 @@ const HomeNext = () => {
         <section className="nx-wrap" id="story">
           <div className="nx-founder">
             <div className="nx-founder-copy">
-              <p className="nx-quote">"I own salons and can't stand behind every front desk. I built Curivanta to catch the calls we were missing, and it runs in my own salons every day."</p>
+              <p className="nx-quote">"I own salons and can't stand behind every front desk. I built Curivanta so a missed call or a sick stylist doesn't have to mean an empty chair. It runs in my own salons every day."</p>
               <p className="nx-who"><b>Salon owner</b> · Founder, Curivanta</p>
               <a className="nx-btn nx-btn-light" href={START_URL}>Get started</a>
             </div>
@@ -358,7 +358,7 @@ const HomeNext = () => {
 
         <section className="nx-final">
           <div className="nx-wrap nx-final-in">
-            <h2>Stop losing bookings to missed calls.</h2>
+            <h2>Ready to keep your chairs full?</h2>
             <p>Set up in about 15 minutes. Your monthly plan starts only when texting goes live.</p>
             <div className="nx-ctas"><a className="nx-btn" href={START_URL}>Get started</a><Link className="nx-btn nx-btn-ghost" to="/roi">Try the ROI calculator</Link></div>
           </div>
