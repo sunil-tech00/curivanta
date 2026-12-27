@@ -23,7 +23,7 @@ const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call';
     { from: 'me', t: 'Hi! Can I get in Saturday?' },
   ] },
   // A returning client (2026-12-05, Sunil: show what only Curivanta does): known from the booking software by phone.
-  { key: 'booking', tab: 'Booking', icon: I.cal, kind: 'sms', when: 'Today 2:15 PM', done: 'Knew Dana · booked in SalonUltimate', msgs: [
+  { key: 'booking', tab: 'Your regulars', icon: I.user, kind: 'sms', when: 'Today 2:15 PM', done: 'Knew Dana · booked in SalonUltimate', msgs: [
     { from: 'me', t: 'Hi! Can I get in Saturday?' },
     { from: 'salon', t: 'Hi Dana! Another cut and color with Maya, like last time? She has 10:00 or 1:30.' },
     { from: 'me', t: '10 please!' },
@@ -145,9 +145,9 @@ const HomeNext = () => {
           <div className="nx-wrap nx-hero-in">
             <h1>We keep your chairs full.</h1>
             <p className="nx-lede">
-              When the phone rings and everyone's with a client, Curivanta texts the caller back and books them in. When a
-              stylist calls out sick, it texts their clients and helps each one keep the time or pick another. It works with the
-              SalonUltimate or Square you already use, and it was built by a salon owner.
+              Curivanta texts back the calls you miss. It knows your regulars, so they're offered their usual stylist and
+              booked straight into SalonUltimate or Square. When a stylist calls out sick, it texts their clients and
+              helps each one keep the time or pick another. Built by a salon owner.
             </p>
             <div className="nx-ctas">
               <a className="nx-btn" href={START_URL}>Get started</a>
