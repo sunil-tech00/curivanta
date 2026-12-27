@@ -837,3 +837,18 @@
 .nx .nx-rr-card p { color:var(--ink2); font-size:15px; margin:0; }
 .nx p.nx-rr-note { color:var(--ink3); font-size:14px; text-align:center; max-width:720px; margin:22px auto 0; }
 @media (max-width:760px) { .nx .nx-rr-grid { grid-template-columns:1fr; } }
+
+/* Home: what it does, grouped by what the owner gets (2026-12-27) */
+.nx .nx-goal { display:grid; grid-template-columns:minmax(220px,300px) 1fr; gap:20px 56px; padding:44px 0; border-top:1px solid var(--line); }
+.nx .nx-goal-h h3 { font-size:clamp(24px,2.6vw,31px); letter-spacing:-.025em; }
+.nx .nx-goal-h p { color:var(--ink2); font-size:16.5px; margin-top:10px; }
+.nx .nx-goal-cards { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 24px; }
+.nx .nx-goal-cards a { display:flex; gap:14px; align-items:flex-start; padding:12px; border-radius:14px; color:var(--ink); transition:background .15s; }
+.nx .nx-goal-cards a:hover { background:var(--soft); }
+.nx .nx-goal-cards .nx-ic { flex:none; width:40px; height:40px; border-radius:12px; }
+.nx .nx-goal-cards .nx-ic svg { width:21px; height:21px; }
+.nx .nx-goal-cards b { display:block; font-size:16.5px; letter-spacing:-.01em; }
+.nx .nx-goal-cards a > span:last-child > span { display:block; color:var(--ink2); font-size:15px; line-height:1.45; margin-top:3px; }
+.nx .nx-goal-more { border-top:1px solid var(--line); padding-top:28px; }
+@media (max-width:900px) { .nx .nx-goal { grid-template-columns:1fr; padding:32px 0; } }
+@media (max-width:600px) { .nx .nx-goal-cards { grid-template-columns:1fr; gap:2px; } .nx .nx-goal-cards a { padding:10px 0; } }
