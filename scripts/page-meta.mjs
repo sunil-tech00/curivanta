@@ -11,26 +11,26 @@ const SITE = "https://curivanta.com";
 // are in index.html (its canonical is added below); the old product pages are archived.
 const PAGES = [
   // The new site's pages (switch-over 2026-11-22).
-  { "route": "/missed-calls", "title": "Missed-call text-back and booking by text for salons | Curivanta", "description": "When nobody can pick up, the caller gets a text from your salon within a minute. Curivanta answers their questions and books them into your calendar, day or night.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/reviews", "title": "Google review requests for salons, $49/mo | Curivanta", "description": "After each visit, clients get one short text with your Google review link. Replies to your reviews drafted for you. $49 a month on SalonUltimate or Square.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/phone", "title": "A phone system for salons, in the app | Curivanta", "description": "Call clients from the app with your salon's number, put calls on hold or transfer them, and on Pro, have calls nobody picks up answered and booked for you.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/owner-app", "title": "The salon owner app: calls, bookings, reviews | Curivanta", "description": "Calls, bookings and reviews on one screen, on your phone or computer. What needs you is at the top, and a short email lands every morning.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/cover-the-chair", "title": "When a stylist calls out: text their clients in one tap | Curivanta", "description": "Pick the stylist and the day. Curivanta lists their appointments, finds who else is free at the same time, and texts each client. The AI handles the answers.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/numbers", "title": "SalonUltimate sales forecast and payroll data | Curivanta", "description": "The day's sales after closing, next to the same day last year, and where the month is likely to end. Payroll data on Pro. For SalonUltimate salons.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists" },
-  { "route": "/mcp", "title": "Connect Claude or ChatGPT to your salon | Curivanta", "description": "Owners on Pro connect Claude, ChatGPT or another AI app to Curivanta, ask about calls, clients, reviews, openings and sales, and have it text clients, book or turn on AI calls after they say yes.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists" },
-  { "route": "/salons", "title": "Curivanta for salons with a team | Curivanta", "description": "Keep your salon number. Curivanta catches the calls your team can't get to, books them into SalonUltimate or Square, and asks clients for reviews.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/solo", "title": "Curivanta for solo stylists and booth renters | Curivanta", "description": "Starter gives you a separate business number that rings your cell during your hours, texts back the calls you miss, and books clients while you work.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/locations", "title": "Curivanta for salons with several locations | Curivanta", "description": "Each location gets its own number, setup and plan. You switch between them in one app, and notifications tell you which salon they're for.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/best-ai-receptionist-square", "title": "Best AI receptionist for Square salons | Curivanta", "description": "Curivanta, ReceptionAly, CallPad and NextClient compared for salons on Square: the price at which each books into Square Appointments, which Square plan it needs, call minutes, and who each fits. Prices checked December 2026.", "image": "/brand/og-front-desk.jpg", "imageAlt": "AI receptionists for Square Appointments salons, compared"},
-  { "route": "/best-ai-receptionist-salons", "title": "Best AI receptionist for salons: what to look for | Curivanta", "description": "The best AI receptionist for a salon books into your own booking software, knows returning clients by phone number and answers in English and Spanish. 10 questions to ask, and where Curivanta isn't the right fit.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/pricing", "title": "Pricing | Curivanta", "description": "Starter $49, Light $99, Pro $149 a month, per location. Texts and call minutes included, AI call answering on Light and Pro, no contract. No setup fee and your first month free.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/roi", "title": "What missed calls cost your salon | Curivanta", "description": "Work out what missed calls cost your salon each month, how many bookings Curivanta could win back, and how soon a plan pays for itself.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
-  { "route": "/story", "title": "Our story | Curivanta", "description": "Curivanta was built by a salon owner, at our own front desk. What we promise: prices on the page, no review gating, texts that play by the rules, and a real person who answers.", "image": "/brand/og-front-desk.jpg", "imageAlt": "Curivanta: the AI front desk for salons and solo stylists"},
+  { "route": "/missed-calls", "title": "Missed-call text-back and booking by text for salons | Curivanta", "description": "When nobody can pick up, the caller gets a text from your salon within a minute. Curivanta answers their questions and books them into your calendar, day or night.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/reviews", "title": "Google review requests for salons, $49/mo | Curivanta", "description": "After each visit, clients get one short text with your Google review link. Replies to your reviews drafted for you. $49 a month on SalonUltimate or Square.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/phone", "title": "A phone system for salons, in the app | Curivanta", "description": "Call clients from the app with your salon's number, put calls on hold or transfer them, and on Pro, have calls nobody picks up answered and booked for you.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/owner-app", "title": "The salon owner app: calls, bookings, reviews | Curivanta", "description": "Calls, bookings and reviews on one screen, on your phone or computer. What needs you is at the top, and a short email lands every morning.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/cover-the-chair", "title": "When a stylist calls out: text their clients in one tap | Curivanta", "description": "Pick the stylist and the day. Curivanta lists their appointments, finds who else is free at the same time, and texts each client. The AI handles the answers.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/numbers", "title": "SalonUltimate sales forecast and payroll data | Curivanta", "description": "The day's sales after closing, next to the same day last year, and where the month is likely to end. Payroll data on Pro. For SalonUltimate salons.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists" },
+  { "route": "/mcp", "title": "Connect Claude or ChatGPT to your salon | Curivanta", "description": "Owners on Pro connect Claude, ChatGPT or another AI app to Curivanta, ask about calls, clients, reviews, openings and sales, and have it text clients, book or turn on AI calls after they say yes.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists" },
+  { "route": "/salons", "title": "Curivanta for salons with a team | Curivanta", "description": "Keep your salon number. Curivanta catches the calls your team can't get to, books them into SalonUltimate or Square, and asks clients for reviews.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/solo", "title": "Curivanta for solo stylists and booth renters | Curivanta", "description": "Starter gives you a separate business number that rings your cell during your hours, texts back the calls you miss, and books clients while you work.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/locations", "title": "Curivanta for salons with several locations | Curivanta", "description": "Each location gets its own number, setup and plan. You switch between them in one app, and notifications tell you which salon they're for.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/best-ai-receptionist-square", "title": "Best AI receptionist for Square salons | Curivanta", "description": "Curivanta, ReceptionAly, CallPad and NextClient compared for salons on Square: the price at which each books into Square Appointments, which Square plan it needs, call minutes, and who each fits. Prices checked December 2026.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "AI receptionists for Square Appointments salons, compared"},
+  { "route": "/best-ai-receptionist-salons", "title": "Best AI receptionist for salons: what to look for | Curivanta", "description": "The best AI receptionist for a salon books into your own booking software, knows returning clients by phone number and answers in English and Spanish. 10 questions to ask, and where Curivanta isn't the right fit.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/pricing", "title": "Pricing | Curivanta", "description": "Starter $49, Light $99, Pro $149 a month, per location. Texts and call minutes included, AI call answering on Light and Pro, no contract. No setup fee and your first month free.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/roi", "title": "What missed calls cost your salon | Curivanta", "description": "Work out what missed calls cost your salon each month, how many bookings Curivanta could win back, and how soon a plan pays for itself.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
+  { "route": "/story", "title": "Our story | Curivanta", "description": "Curivanta was built by a salon owner, at our own front desk. What we promise: prices on the page, no review gating, texts that play by the rules, and a real person who answers.", "image": "/brand/og-chairs-full.jpg", "imageAlt": "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"},
   {
     route: "/square",
     title: "AI front desk for Square salons: books into Square Appointments | Curivanta",
     description: "Curivanta texts back missed calls, answers clients by text 24/7 and books them into Square Appointments, on Square's free plan too. Google review requests after every checkout. From $49/month.",
-    image: "/brand/og-front-desk.jpg",
+    image: "/brand/og-chairs-full.jpg",
     imageAlt: "Curivanta: the AI front desk for Square salons"
   },
   {
@@ -44,22 +44,22 @@ const PAGES = [
     route: "/privacy",
     title: "Privacy Policy | Curivanta",
     description: "How Curivanta handles salon owners' and clients' information: texts, calls, recordings, AI, who we share with, and your choices.",
-    image: "/brand/og-front-desk.jpg",
-    imageAlt: "Curivanta: the AI front desk for salons and solo stylists"
+    image: "/brand/og-chairs-full.jpg",
+    imageAlt: "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"
   },
   {
     route: "/delete-account",
     title: "Delete your account | Curivanta",
     description: "How to delete your Curivanta account and its data: what we delete, what we keep and for how long.",
-    image: "/brand/og-front-desk.jpg",
-    imageAlt: "Curivanta: the AI front desk for salons and solo stylists"
+    image: "/brand/og-chairs-full.jpg",
+    imageAlt: "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"
   },
   {
     route: "/terms",
     title: "Terms of Service | Curivanta",
     description: "The terms for Curivanta's Starter, Light and Pro plans: billing, included usage, cancelling, and how the AI front desk works.",
-    image: "/brand/og-front-desk.jpg",
-    imageAlt: "Curivanta: the AI front desk for salons and solo stylists"
+    image: "/brand/og-chairs-full.jpg",
+    imageAlt: "Curivanta: we keep your chairs full. The AI front desk for salons and solo stylists"
   }
 ];
 
@@ -78,12 +78,12 @@ PAGES.push({
   route: "/blog",
   title: "Blog: running a salon front desk | Curivanta",
   description: "Plain advice for salon owners and solo stylists on missed calls, bookings, reviews and the AI tools that help, from someone who runs salons.",
-  image: "/brand/og-front-desk.jpg",
+  image: "/brand/og-chairs-full.jpg",
   imageAlt: "The Curivanta blog",
   noindex: listed.length === 0,
 });
 for (const p of posts) PAGES.push({ route: `/blog/${p.slug}`, title: `${p.title} | Curivanta`, description: p.description,
-  image: "/brand/og-front-desk.jpg", imageAlt: p.title, noindex: p.draft, article: true });
+  image: "/brand/og-chairs-full.jpg", imageAlt: p.title, noindex: p.draft, article: true });
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const base = fs.readFileSync(path.join(DIST, "index.html"), "utf8");

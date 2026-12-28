@@ -122,7 +122,7 @@ const FAQ = [
 ];
 
 const HomeNext = () => {
-  useSamplePage("Curivanta | Your front desk when everyone's with a client");
+  useSamplePage("AI front desk for salons: we keep your chairs full | Curivanta");
   const { hash } = useLocation();
   useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView(); }, [hash]);
 

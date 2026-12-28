@@ -103,7 +103,7 @@ function pageFaqLd(body, route, html) {
 function articleLd(p) {
   const url = `${SITE}/blog/${p.slug}`;
   const json = JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
-    description: p.description, datePublished: p.date, url, mainEntityOfPage: url, image: `${SITE}/brand/og-front-desk.jpg`,
+    description: p.description, datePublished: p.date, url, mainEntityOfPage: url, image: `${SITE}/brand/og-chairs-full.jpg`,
     author: { "@type": "Organization", name: p.author, url: `${SITE}/` },
     publisher: { "@type": "Organization", name: "Curivanta", logo: { "@type": "ImageObject", url: `${SITE}/brand/logo-light.png` } } })
     .replace(/</g, "\\u003c");
@@ -125,7 +125,7 @@ function jsonLd(body) {
     { "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "Curivanta", publisher: { "@id": `${SITE}/#org` } },
     { "@type": "SoftwareApplication", name: "Curivanta", applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS, Android", url: `${SITE}/`, publisher: { "@id": `${SITE}/#org` },
-      description: "AI front desk for hair salons and solo stylists: missed-call text-back, AI texting that answers clients and books appointments into SalonUltimate or Square, Google review requests, and AI phone answering on Light and Pro.",
+      description: "AI front desk for hair salons and solo stylists that helps keep chairs full: texts back missed calls, knows returning clients and their usual stylist, books into SalonUltimate or Square, texts a sick stylist's clients to keep or move their appointments, sends Google review requests, and answers calls with AI on Light and Pro.",
       // Same as the pricing page (PricingNext.tsx): one shared allowance, no setup fee and the first month free.
       offers: [plan("Starter", "49", "For solo stylists: 700 texts and call minutes a month, any mix. No setup fee, first month free."),
                plan("Light", "99", "For salons with a team: 1,300 texts and call minutes a month, any mix, plus 30 minutes of calls answered by the AI. No setup fee, first month free."),
