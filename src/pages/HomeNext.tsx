@@ -18,6 +18,11 @@ const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call';
     { from: 'me', t: '1' },
     { from: 'salon', t: 'Done! Your 2 PM cut is with Sam today. See you soon.' },
   ] },
+  { key: 'calls', tab: 'Calls', icon: I.headset, kind: 'call', when: '0:48', done: 'Booked Sat 10:00 · confirmation texted', msgs: [
+    { from: 'salon', t: "Hi, thanks for calling Glow Studio. I'm the salon's automated assistant, and this call is recorded and transcribed. How can I help?" },
+    { from: 'me', t: 'Can Maya do a trim Saturday morning?' },
+    { from: 'salon', t: 'She has ten or eleven thirty. Which works?' },
+  ] },
   { key: 'textback', tab: 'Text-back', icon: I.missed, kind: 'sms', when: 'Today 2:14 PM', done: 'Missed call texted back in 38 seconds', msgs: [
     { from: 'salon', t: "Hi, it's Glow Studio. Sorry we missed your call! How can we help? You can book right here." },
     { from: 'me', t: 'Hi! Can I get in Saturday?' },
@@ -32,11 +37,6 @@ const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call';
   { key: 'reviews', tab: 'Reviews', icon: I.star, kind: 'sms', when: 'Sat 12:20 PM', done: 'New 5-star Google review', msgs: [
     { from: 'salon', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow Or reply 1-5 to rate Maya.' },
     { from: 'me', t: '5! She was amazing' },
-  ] },
-  { key: 'calls', tab: 'Calls', icon: I.headset, kind: 'call', when: '0:48', done: 'Booked Sat 10:00 · confirmation texted', msgs: [
-    { from: 'salon', t: "Hi, thanks for calling Glow Studio. I'm the salon's automated assistant, and this call is recorded and transcribed. How can I help?" },
-    { from: 'me', t: 'Can Maya do a trim Saturday morning?' },
-    { from: 'salon', t: 'She has ten or eleven thirty. Which works?' },
   ] },
 ];
 
@@ -76,14 +76,14 @@ const FEED = [
   ['blue', "Maya is out: 6 clients texted, 5 settled", '2h'],
 ];
 
-// Grouped by what the owner gets, not by tool (2026-12-27, after Weave and Podium). AI calls are one card, not the headline.
+// Grouped by what the owner gets, not by tool (2026-12-27, after Weave and Podium). AI calls come first in 'Win the client' and in the hero text, but aren't the headline (Sunil).
 type Card = { icon: JSX.Element; t: string; to: string; d: string };
 const GOALS: { key: string; h: string; p: string; cards: Card[] }[] = [
   { key: 'win', h: 'Win the client', p: 'Someone wants an appointment and nobody can get to the phone. They still get an answer, and a time.', cards: [
+    { icon: I.headset, t: 'AI receptionist', to: '/phone', d: 'Answers when nobody can pick up, and books the client. 30 minutes a month on Light, 200 on Pro.' },
     { icon: I.missed, t: 'Missed-call text-back', to: '/missed-calls', d: 'A text within a minute. Left a voicemail? The text answers it.' },
     { icon: I.chat, t: 'Booking by text', to: '/missed-calls', d: 'Real open times, booked straight into SalonUltimate or Square.' },
     { icon: I.user, t: 'Knows your regulars', to: '/salonultimate', d: 'Who is on that phone, their usual stylist and what they had last time.' },
-    { icon: I.headset, t: 'Calls answered by AI', to: '/phone', d: 'For the calls nobody picks up. 30 minutes a month on Light, 200 on Pro.' },
     { icon: I.star, t: 'Google review requests', to: '/reviews', d: 'One short text after a visit, with your Google link.' },
     { icon: I.reply, t: 'Google review replies', to: '/reviews', d: 'A reply drafted for every new review. You approve it.' },
   ] },
@@ -145,7 +145,7 @@ const HomeNext = () => {
           <div className="nx-wrap nx-hero-in">
             <h1>We keep your chairs full.</h1>
             <p className="nx-lede">
-              Curivanta texts back the calls you miss. It knows your regulars, so they're offered their usual stylist and
+              When nobody can pick up, Curivanta answers the call or texts back within a minute. It knows your regulars, so they're offered their usual stylist and
               booked straight into SalonUltimate or Square. When a stylist calls out sick, it texts their clients and
               helps each one keep the time or pick another. Built by a salon owner.
             </p>
