@@ -12,18 +12,23 @@ import './next/next.css';
 // the right. The Calls tab is the iPhone call screen with what's being said. "done" shows beside the phone.
 type Msg = { from: 'salon' | 'me'; t: string };
 const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call'; when: string; msgs: Msg[]; done: string }[] = [
+  // Cover the Chair first (2026-12-27): the one thing other front-desk products don't show.
+  { key: 'cover', tab: 'Stylist out', icon: I.scissors, kind: 'sms', when: 'Today 8:02 AM', done: 'Kept the 2 PM, now with Sam', msgs: [
+    { from: 'salon', t: "Hi, it's Glow Studio. So sorry, Maya can't come in today. We can keep your 2 PM cut at that time with Sam, or move it to another day with Maya. Reply 1 for Sam, 2 for another day." },
+    { from: 'me', t: '1' },
+    { from: 'salon', t: 'Done! Your 2 PM cut is with Sam today. See you soon.' },
+  ] },
+  { key: 'calls', tab: 'Calls', icon: I.headset, kind: 'call', when: '0:48', done: 'Booked Sat 10:00 · confirmation texted', msgs: [
+    { from: 'salon', t: "Hi, thanks for calling Glow Studio. I'm the salon's automated assistant, and this call is recorded and transcribed. How can I help?" },
+    { from: 'me', t: 'Can Maya do a trim Saturday morning?' },
+    { from: 'salon', t: 'She has ten or eleven thirty. Which works?' },
+  ] },
   { key: 'textback', tab: 'Text-back', icon: I.missed, kind: 'sms', when: 'Today 2:14 PM', done: 'Missed call texted back in 38 seconds', msgs: [
     { from: 'salon', t: "Hi, it's Glow Studio. Sorry we missed your call! How can we help? You can book right here." },
     { from: 'me', t: 'Hi! Can I get in Saturday?' },
   ] },
-  // The text back answers the voicemail (2026-12-05, app/voicemail.py); cancelling needs the salon's "changes" switch.
-  { key: 'voicemail', tab: 'Voicemail', icon: I.chat, kind: 'sms', when: 'Today 8:14 AM', done: 'Voicemail answered · cancelled in SalonUltimate', msgs: [
-    { from: 'salon', t: "Hi, this is Glow Studio. So sorry you're sick, Rosa! Want me to cancel your color Thursday at 3:30 with Maya?" },
-    { from: 'me', t: 'Yes please' },
-    { from: 'salon', t: "Done, it's cancelled. Feel better! Text us when you'd like a new time." },
-  ] },
   // A returning client (2026-12-05, Sunil: show what only Curivanta does): known from the booking software by phone.
-  { key: 'booking', tab: 'Booking', icon: I.cal, kind: 'sms', when: 'Today 2:15 PM', done: 'Knew Dana · booked in SalonUltimate', msgs: [
+  { key: 'booking', tab: 'Your regulars', icon: I.user, kind: 'sms', when: 'Today 2:15 PM', done: 'Knew Dana · booked in SalonUltimate', msgs: [
     { from: 'me', t: 'Hi! Can I get in Saturday?' },
     { from: 'salon', t: 'Hi Dana! Another cut and color with Maya, like last time? She has 10:00 or 1:30.' },
     { from: 'me', t: '10 please!' },
@@ -32,11 +37,6 @@ const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call';
   { key: 'reviews', tab: 'Reviews', icon: I.star, kind: 'sms', when: 'Sat 12:20 PM', done: 'New 5-star Google review', msgs: [
     { from: 'salon', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow Or reply 1-5 to rate Maya.' },
     { from: 'me', t: '5! She was amazing' },
-  ] },
-  { key: 'calls', tab: 'Calls', icon: I.headset, kind: 'call', when: '0:48', done: 'Booked Sat 10:00 · confirmation texted', msgs: [
-    { from: 'salon', t: "Hi, thanks for calling Glow Studio. I'm the salon's automated assistant, and this call is recorded and transcribed. How can I help?" },
-    { from: 'me', t: 'Can Maya do a trim Saturday morning?' },
-    { from: 'salon', t: 'She has ten or eleven thirty. Which works?' },
   ] },
 ];
 
@@ -73,24 +73,32 @@ const FEED = [
   ['amber', 'Review request sent to Priya', '12m'],
   ['green', 'New 5-star Google review', '25m'],
   ['blue', 'Answered: "Do you take walk-ins?"', '31m'],
-  ['gray', 'Voicemail from Rosa, as text', '48m'],
+  ['blue', "Maya is out: 6 clients texted, 5 settled", '2h'],
 ];
 
-const PRODUCTS = [
-  { icon: I.user, t: 'Knows your clients', to: '/salonultimate', d: 'Who is on that phone, their usual stylist and what is booked, from your booking software.' },
-  { icon: I.user, t: 'Every client on one page', to: '/owner-app#client-page', d: 'Every call, text, visit and review, and what is coming up.' },
-  { icon: I.chat, t: 'Books into your calendar', to: '/missed-calls', d: 'Answers questions and books real open times straight into SalonUltimate or Square.' },
-  { icon: I.missed, t: 'Missed-call text-back', to: '/missed-calls', d: 'A text within a minute. Left a voicemail? The text answers it.' },
-  { icon: I.star, t: 'Review requests', to: '/reviews', d: 'One short text after a visit, with your Google link.' },
-  { icon: I.reply, t: 'Google review replies', to: '/reviews', d: 'A reply drafted for every new review, you approve.' },
-  { icon: I.phone, t: 'Phone', to: '/phone', d: 'Call from the app with your number. Hold and transfer.' },
-  { icon: I.headset, t: 'Calls answered', to: '/phone', d: 'Calls nobody picks up, answered and booked. 30 minutes a month on Light, 200 on Pro.' },
-  { icon: I.chart, t: 'Home and morning email', to: '/owner-app', d: 'How the salon did, and what needs you.' },
-  { icon: I.chart, t: 'Sales forecast', to: '/numbers', d: 'Where the month is likely to end, and the day\'s sales after closing. With SalonUltimate.' },
-  { icon: I.chat, t: 'Connect your AI', to: '/mcp', d: 'Ask Claude or ChatGPT about your salon, and have it make changes after your yes. On Pro.' },
-  { icon: I.scissors, t: 'Cover the Chair', to: '/cover-the-chair', d: 'A stylist calls out? Their clients are texted in one tap and moved.' },
-  { icon: I.bolt, t: 'Curi, your assistant', to: '/owner-app#curi', d: 'Ask, or tell it what to change. You confirm with a tap.' },
-  { icon: I.reply, t: 'Suggested replies', to: '/owner-app#needs-you', d: 'When something needs you, the reply is already written.' },
+// Grouped by what the owner gets, not by tool (2026-12-27, after Weave and Podium). AI calls come first in 'Win the client' and in the hero text, but aren't the headline (Sunil).
+type Card = { icon: JSX.Element; t: string; to: string; d: string };
+const GOALS: { key: string; h: string; p: string; cards: Card[] }[] = [
+  { key: 'win', h: 'Win the client', p: 'Someone wants an appointment and nobody can get to the phone. They still get an answer, and a time.', cards: [
+    { icon: I.headset, t: 'AI receptionist', to: '/phone', d: 'Answers when nobody can pick up, and books the client. 30 minutes a month on Light, 200 on Pro.' },
+    { icon: I.missed, t: 'Missed-call text-back', to: '/missed-calls', d: 'A text within a minute. Left a voicemail? The text answers it.' },
+    { icon: I.chat, t: 'Booking by text', to: '/missed-calls', d: 'Real open times, booked straight into SalonUltimate or Square.' },
+    { icon: I.user, t: 'Knows your regulars', to: '/salonultimate', d: 'Who is on that phone, their usual stylist and what they had last time.' },
+    { icon: I.star, t: 'Google review requests', to: '/reviews', d: 'One short text after a visit, with your Google link.' },
+    { icon: I.reply, t: 'Google review replies', to: '/reviews', d: 'A reply drafted for every new review. You approve it.' },
+  ] },
+  { key: 'save', h: 'Save the day', p: 'A stylist is sick, or a client needs to change plans. The texting back and forth is done for you.', cards: [
+    { icon: I.scissors, t: 'Cover the Chair', to: '/cover-the-chair', d: "Pick who's out. Their clients are texted and moved to another stylist or day." },
+    { icon: I.cal, t: 'Move or cancel by text', to: '/missed-calls', d: 'Clients change their own appointment, up to the cutoff you set.' },
+    { icon: I.chat, t: 'Suggested replies', to: '/owner-app#needs-you', d: 'When something needs you, the reply is already written.' },
+    { icon: I.bolt, t: 'Curi, your assistant', to: '/owner-app#curi', d: 'Tell it "Maya is off today" and confirm with a tap.' },
+  ] },
+  { key: 'know', h: 'Know your numbers', p: "See how the salon did without driving over or asking anyone.", cards: [
+    { icon: I.chart, t: 'Your day by email', to: '/owner-app', d: 'Yesterday in one email each morning, and what still needs you.' },
+    { icon: I.star, t: 'Ratings by stylist', to: '/reviews', d: 'Clients rate their visit 1 to 5. Low ones come straight to you.' },
+    { icon: I.chart, t: 'Sales and forecast', to: '/numbers', d: "The day's sales after closing, and where the month is heading. With SalonUltimate." },
+    { icon: I.chat, t: 'Connect your AI', to: '/mcp', d: 'Ask Claude or ChatGPT how your salon is doing. On Pro.' },
+  ] },
 ];
 
 const JOURNEY: { step: string; title: string; text: string; card: Line[]; link?: [string, string] }[] = [
@@ -114,7 +122,7 @@ const FAQ = [
 ];
 
 const HomeNext = () => {
-  useSamplePage("Curivanta | Your front desk when everyone's with a client");
+  useSamplePage("AI front desk for salons: we keep your chairs full | Curivanta");
   const { hash } = useLocation();
   useEffect(() => { if (hash) document.getElementById(hash.slice(1))?.scrollIntoView(); }, [hash]);
 
@@ -135,12 +143,11 @@ const HomeNext = () => {
       <main id="top">
         <section className="nx-hero">
           <div className="nx-wrap nx-hero-in">
-            <h1>Your front desk when everyone's with a client.</h1>
-            <p className="nx-beats">Knows your clients. Books them in. Texts back the calls you miss.</p>
+            <h1>We keep your chairs full.</h1>
             <p className="nx-lede">
-              Curivanta is the front desk for salons. It knows your clients from your booking software, so a returning
-              client is offered their usual stylist and booked straight into SalonUltimate or Square. It answers the calls
-              you can't get to, texts back missed calls and asks clients for Google reviews. Built by a salon owner.
+              When nobody can pick up, Curivanta answers the call or texts back within a minute. It knows your regulars, so they're offered their usual stylist and
+              booked straight into SalonUltimate or Square. When a stylist calls out sick, it texts their clients and
+              helps each one keep the time or pick another. Built by a salon owner.
             </p>
             <div className="nx-ctas">
               <a className="nx-btn" href={START_URL}>Get started</a>
@@ -176,15 +183,16 @@ const HomeNext = () => {
 
         <section className="nx-statband">
           <div className="nx-wrap">
-            {/* Real totals from the four live salons, Nov 15 - Dec 18, 2026 (prod query; demo salon and previews left out).
-                Google reviews = posted since each salon's first review request. Requests sent (576) left out: 27 of 576 reads weak (Sunil, 2026-12-18). Bookings include a few of our own test bookings, hence "80+". */}
+            {/* Real totals from all six live salons, Nov 15 - Dec 25, 2026 (prod query; demo salon and previews left out), rounded down:
+                48 new 5-star Google reviews: 44 since each salon's first review request, plus 4 at Woodinville and Auburn since go-live (Dec 19; 4 Main Street sends their requests); 303 missed calls texted back (299 without our own test calls);
+                114 AI calls; about 101 bookings. AI calls and bookings leave out our two known test numbers. Requests sent left out (Sunil, 2026-12-18). */}
             <div className="nx-statpanel">
-            <p className="nx-statband-h">Four salons, since November 15</p>
+            <p className="nx-statband-h">As of December 25</p>
             <div className="nx-statcards">
-              <div><b>27</b><span>new Google reviews, 25 of them 5 stars</span></div>
-              <div><b>187</b><span>missed calls texted back</span></div>
-              <div><b>96</b><span>calls answered by the AI</span></div>
-              <div><b>80+</b><span>appointments booked by the assistant</span></div>
+              <div><b><small>Over</small> 45</b><span>new 5-star Google reviews</span></div>
+              <div><b><small>Over</small> 300</b><span>missed calls texted back</span></div>
+              <div><b><small>Over</small> 100</b><span>calls answered by the AI</span></div>
+              <div><b><small>Over</small> 100</b><span>appointments booked by the assistant</span></div>
             </div>
             </div>
             <p className="nx-works">Books straight into <Link to="/salonultimate">SalonUltimate</Link> and <Link to="/square">Square</Link> · Google · any online booking link</p>
@@ -208,19 +216,23 @@ const HomeNext = () => {
         <section className="nx-sec" id="product">
           <div className="nx-wrap">
             <div className="nx-head">
-              <h2>Your whole front desk in one app</h2>
-              <p>On your phone and your computer. Pick what you need and switch the rest off.</p>
+              <h2>What it does for your salon</h2>
+              <p>Pick what you need and switch the rest off.</p>
             </div>
-            <div className="nx-grid">
-              {PRODUCTS.map(p => (
-                <Link className="nx-tile" to={p.to} key={p.t}>
-                  <span className="nx-ic">{p.icon}</span>
-                  <h3>{p.t}</h3>
-                  <p>{p.d}</p>
-                  <span className="nx-more">Learn more {I.arrow}</span>
-                </Link>
-              ))}
-            </div>
+            {GOALS.map(g => (
+              <div className="nx-goal" key={g.key}>
+                <div className="nx-goal-h"><h3>{g.h}</h3><p>{g.p}</p></div>
+                <ul className="nx-goal-cards">
+                  {g.cards.map(c => (
+                    <li key={c.t}><Link to={c.to}>
+                      <span className="nx-ic">{c.icon}</span>
+                      <span><b>{c.t}</b><span>{c.d}</span></span>
+                    </Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p className="nx-center nx-goal-more">Also in the app: <Link to="/phone">calls from your salon number, with hold and transfer</Link>, and <Link to="/owner-app#client-page">every client on one page</Link>.</p>
           </div>
         </section>
 
@@ -299,7 +311,7 @@ const HomeNext = () => {
         <section className="nx-wrap" id="story">
           <div className="nx-founder">
             <div className="nx-founder-copy">
-              <p className="nx-quote">"I own salons and can't stand behind every front desk. I built Curivanta to catch the calls we were missing, and it runs in my own salons every day."</p>
+              <p className="nx-quote">"I own salons and can't stand behind every front desk. I built Curivanta so a missed call or a sick stylist doesn't have to mean an empty chair. It runs in my own salons every day."</p>
               <p className="nx-who"><b>Salon owner</b> · Founder, Curivanta</p>
               <a className="nx-btn nx-btn-light" href={START_URL}>Get started</a>
             </div>
@@ -346,7 +358,7 @@ const HomeNext = () => {
 
         <section className="nx-final">
           <div className="nx-wrap nx-final-in">
-            <h2>Stop losing bookings to missed calls.</h2>
+            <h2>Ready to keep your chairs full?</h2>
             <p>Set up in about 15 minutes. Your monthly plan starts only when texting goes live.</p>
             <div className="nx-ctas"><a className="nx-btn" href={START_URL}>Get started</a><Link className="nx-btn nx-btn-ghost" to="/roi">Try the ROI calculator</Link></div>
           </div>

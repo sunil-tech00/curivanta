@@ -19,6 +19,7 @@ export type PageDef = {
   title: string; h1: string; lede: string; plan?: string | JSX.Element; art: Art; badges?: boolean;
   rows: Row[]; facts: [JSX.Element, string, string][]; faq: [string, React.ReactNode][];
   next: [string, string][];
+  reads?: [string, string][];       // blog articles on the same subject, linked under See also
   extra?: JSX.Element;
   price?: JSX.Element;               // a price block between the facts and the questions
   ctas?: JSX.Element;                // an extra button beside Get started (instead of See pricing)
@@ -60,6 +61,39 @@ const ArtCard = ({ art }: { art: Art }) => {
   );
 };
 
+// Real results on /reviews (2026-12-25). No salon names. Ratings are from the salons' own Google reviews, read from
+// Curivanta's records on the date in RESULTS_DATE. Card 2 (Lake Forest) says 4.3 at Sunil's request; our records
+// average 4.37 (shows as 4.4): needs a Google screenshot showing 4.3 before publishing. The brow studios aren't in Curivanta: their ratings and November 2026
+// review counts (La Mesa 24, Chula Vista 16) are Sunil's, not checked by us.
+const RESULTS_DATE = 'December 25, 2026';
+const RESULTS: { big: string; label: string; who: string; p: string }[] = [
+  { big: '3.7 → 4.0', label: 'Google rating, within a few weeks', who: 'A family salon in Southern California',
+    p: '23 new Google reviews, and 21 of them are 5 stars.' },
+  { big: '4.3 → 4.5', label: 'Google rating, within 1 month', who: 'A salon in Southern California',
+    p: '22 new Google reviews, all 5 stars.' },
+  { big: '10 new', label: 'Google reviews, averaging 4.9', who: 'A salon in the Seattle area',
+    p: 'In its first 16 days of review requests.' },
+  { big: '4.3 → 4.4', label: 'Google rating, in one month', who: 'Two brow studios in the San Diego area',
+    p: '40 new Google reviews between them: 24 at one, 16 at the other.' },
+];
+const ReviewResults = () => (
+  <section className="nx-sec nx-soft" id="results">
+    <div className="nx-wrap">
+      <h2 className="nx-rr-h">What salons have seen</h2>
+      <div className="nx-rr-grid">
+        {RESULTS.map(r => (
+          <div className="nx-rr-card" key={r.who}>
+            <b>{r.big}</b><span>{r.label}</span>
+            <h3>{r.who}</h3>
+            <p>{r.p}</p>
+          </div>
+        ))}
+      </div>
+      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon.</p>
+    </div>
+  </section>
+);
+
 export const PAGES: Record<string, PageDef> = {
   'missed-calls': {
     title: 'Missed-call text-back and booking by text for salons | Curivanta',
@@ -91,14 +125,16 @@ export const PAGES: Record<string, PageDef> = {
       ['What if I reply to a client myself?', 'Once you reply, Curivanta stays out of that conversation for the rest of the day.'],
       ['Why does texting take a few days to go live?', 'US phone carriers approve every business that texts customers. We prepare and submit the paperwork for you, and your monthly plan starts only when they approve.'],
     ],
+    reads: [['/blog/missed-calls-salon', 'How many clients missed calls cost'], ['/blog/salon-front-desk-spanish', 'Does your front desk speak Spanish?'], ['/blog/salon-client-rebooking', 'Your salon already has its next 50 bookings']],
     next: [['/reviews', 'Reviews'], ['/phone', 'Phone']],
   },
 
   reviews: {
-    title: 'Google review requests and replies for salons, $49 a month | Curivanta',
+    title: 'Google review requests for salons, $49/mo | Curivanta',
     plan: 'On their own for $49 a month, or on every plan',
     // One way forward (Sunil, 2026-12-08): every button goes to the Reviews plan's own sign-up.
     start: REVIEWS_START,
+    extra: <ReviewResults />,
     final: ['Start asking every client for a Google review.', 'Set up in about 5 minutes. No setup fee, and your first month is free. Your monthly plan starts only when texting goes live.'],
     hero: <div className="nx-ctas left"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a></div>,
     finalCtas: <div className="nx-ctas"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started: $49/month</a></div>,
@@ -157,11 +193,12 @@ export const PAGES: Record<string, PageDef> = {
       ['Reviews or Starter?', 'Both are $49 a month. Curivanta Reviews is for salons with several stylists that keep their own phone line: 10 review requests a day from your SalonUltimate or Square checkouts, ratings by stylist, and replies to your Google reviews drafted for you. Starter is for a solo stylist: your own business number, missed-call text-back and booking by text, with 5 review requests a day.'],
       ['Can I add the full front desk later?', 'Yes, from Billing: missed-call text-back, the AI that answers texts and books, and the AI answering your calls (30 minutes a month on Light, 200 on Pro). Same number, nothing to set up again.'],
     ],
+    reads: [['/blog/salon-google-reviews', 'How to get more Google reviews'], ['/blog/salon-google-review-replies', 'Replying to every Google review']],
     next: [['/missed-calls', 'Missed calls and texts'], ['/owner-app', 'Owner app']],
   },
 
   phone: {
-    title: 'A phone system for salons: calls in the app, answered when you can\'t | Curivanta',
+    title: 'A phone system for salons, in the app | Curivanta',
     h1: 'Answer your salon calls from anywhere.',
     lede: 'Call clients from the app with your salon\'s number, put calls on hold or transfer them, and have calls nobody picks up answered and booked for you: 30 minutes a month on Light, 200 on Pro.',
     plan: 'Calls answered for you: Pro, or 30 minutes a month on Light',
@@ -194,7 +231,7 @@ export const PAGES: Record<string, PageDef> = {
   },
 
   'owner-app': {
-    title: 'The salon owner app: calls, bookings and reviews on one screen | Curivanta',
+    title: 'The salon owner app: calls, bookings, reviews | Curivanta',
     h1: 'See how your salon is doing.',
     lede: 'Calls, bookings and reviews on one screen, on your phone or computer. What needs you is at the top, and a short email lands every morning.',
     badges: true,
@@ -225,6 +262,7 @@ export const PAGES: Record<string, PageDef> = {
       ['What is Curi?', 'The assistant in your app: ask it anything, or tell it what to change. You confirm every change with a tap.'],
       ['Can I add a walk-in and text them?', 'Yes, from Clients ("+ Add a client") or by asking Curi. Tick that they gave you their number and are OK with texts; your salon\'s name and "Reply STOP to opt out" are added for you.'],
     ],
+    reads: [['/blog/salon-client-rebooking', 'Your salon already has its next 50 bookings'], ['/blog/ai-for-salons', '5 ways salons can use AI this week']],
     next: [['/cover-the-chair', 'Cover the Chair'], ['/reviews', 'Reviews']],
     extra: <Anywhere />,
   },
@@ -261,6 +299,7 @@ export const PAGES: Record<string, PageDef> = {
       ['Which plans include it?', 'Starter, Light and Pro, with SalonUltimate or Square connected: it reads the day\'s appointments there and moves them. If you only share a booking link from another system, Cover the Chair isn\'t available. On Starter you cover your own day.'],
       ['Can I start it by just saying it?', 'Yes. Tell Curi "Maya is off today" and it opens Cover the Chair filled in.'],
     ],
+    reads: [['/blog/stylist-calls-out-sick', 'When your stylist calls out sick'], ['/blog/salon-last-minute-cancellations', 'Filling last-minute cancellations']],
     next: [['/owner-app', 'Owner app'], ['/missed-calls', 'Missed calls and texts']],
   },
 
@@ -301,7 +340,7 @@ export const PAGES: Record<string, PageDef> = {
   },
 
   numbers: {
-    title: "Sales forecast, nightly sales close and payroll data for SalonUltimate salons | Curivanta",
+    title: "SalonUltimate sales forecast and payroll data | Curivanta",
     h1: 'Your sales forecast and nightly close, from SalonUltimate.',
     lede: "After closing, owners get the day's sales next to the same days last year. The Sales page in the app shows where the month is likely to end.",
     plan: 'Light $99/month · Pro $149/month (payroll data on Pro)',
@@ -462,7 +501,7 @@ export const PAGES: Record<string, PageDef> = {
   // Dec 14, 2026: receptionaly.com (home), callpad.ai/post/best-ai-receptionist-for-us-salons-and-spas,
   // nextclient.ai/for/beauty. Anything a vendor page didn't state is left out, not guessed. Re-check prices every ~2 months.
   'best-ai-receptionist-square': {
-    title: 'Best AI receptionist for Square Appointments salons: 4 compared, with prices | Curivanta',
+    title: 'Best AI receptionist for Square salons | Curivanta',
     h1: 'AI receptionists that book into Square Appointments, compared.',
     lede: "Four AI receptionists that book straight into Square Appointments, with the price at which each one actually books, which Square plan it needs, and who each fits. Curivanta books into Square from $49 by text and from $99 by phone, on Square's free plan too. We make Curivanta, so we've said where another tool is the better pick.",
     plan: 'Prices checked December 14, 2026 · Written by Curivanta',
@@ -608,7 +647,8 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
         <section className="nx-sec">
           <div className="nx-wrap nx-faq">
             <div><h2>Questions</h2><p>Anything else: <a href="mailto:hello@curivanta.com">hello@curivanta.com</a></p>
-              <p className="nx-seealso">See also: {page.next.map(([to, label], i) => <span key={to}>{i > 0 && ' · '}<Link to={to}>{label}</Link></span>)}</p></div>
+              <p className="nx-seealso">See also: {page.next.map(([to, label], i) => <span key={to}>{i > 0 && ' · '}<Link to={to}>{label}</Link></span>)}</p>
+              {page.reads && <p className="nx-seealso">From the blog: {page.reads.map(([to, label], i) => <span key={to}>{i > 0 && ' · '}<Link to={to}>{label}</Link></span>)}</p>}</div>
             <div>{page.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
           </div>
         </section>

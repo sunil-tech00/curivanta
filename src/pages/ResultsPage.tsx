@@ -62,6 +62,15 @@ const SALONS: Salon[] = [
   },
 ];
 
+// One family's visit, from a salon's own records (Dec 25-28, 2026). No names: the salon's OK is needed before this goes live.
+const VISIT: [string, string][] = [
+  ['Christmas Day, 10:56 AM', 'A parent calls and nobody can pick up. Curivanta texts back right away.'],
+  ['Just after noon', 'Three daughters are booked for Monday at 3:00, side by side with three stylists.'],
+  ['Monday, 8:57 AM', 'One of the stylists is out sick. Curivanta texts the family to change the plan.'],
+  ['11:32 AM', 'New times are agreed by text. All three girls still come in that afternoon.'],
+  ['5:40 PM', 'After a review request by text, the salon has a new five-star Google review.'],
+];
+
 const Card = ({ s }: { s: Salon }) => (
   <article className={'nx-rs-card' + (s.own ? ' own' : '')}>
     <header>
@@ -97,6 +106,22 @@ const ResultsPage = () => {
           </div>
           <div className="nx-wrap">
             <p className="nx-rs-note">"Bookings made by Curivanta" counts appointments the text assistant or the AI put into the salon's own appointment book, not ones the front desk made. Review requests go to every client, happy or not.</p>
+          </div>
+        </section>
+
+        <section className="nx-sec nx-rs-visit">
+          <div className="nx-wrap nx-rs-visit-in">
+            <div>
+              <h2>One missed call, three haircuts</h2>
+              <p className="nx-rs-visit-lead">What happened with one family at a kids' salon in Southern California.</p>
+              <blockquote>
+                <p>"They were able to help me arrange appointments for my (3) daughters via text with no hassle."</p>
+                <p className="src">From a five-star Google review of the salon, December 28, 2026</p>
+              </blockquote>
+            </div>
+            <ol>
+              {VISIT.map(([when, what]) => <li key={when}><b>{when}</b><span>{what}</span></li>)}
+            </ol>
           </div>
         </section>
 
