@@ -35,8 +35,8 @@ const DEMO: { key: string; tab: string; icon: JSX.Element; kind: 'sms' | 'call';
     { from: 'salon', t: "You're booked: Sat 10:00 AM, cut and color with Maya. See you then!" },
   ] },
   { key: 'reviews', tab: 'Reviews', icon: I.star, kind: 'sms', when: 'Sat 12:20 PM', done: 'New 5-star Google review', msgs: [
-    { from: 'salon', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow Or reply 1-5 to rate Maya.' },
-    { from: 'me', t: '5! She was amazing' },
+    { from: 'salon', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow If anything was not perfect, just reply here. We\'ll make it right.' },
+    { from: 'me', t: 'Done! She was amazing' },
   ] },
 ];
 
@@ -95,7 +95,7 @@ const GOALS: { key: string; h: string; p: string; cards: Card[] }[] = [
   ] },
   { key: 'know', h: 'Know your numbers', p: "See how the salon did without driving over or asking anyone.", cards: [
     { icon: I.chart, t: 'Your day by email', to: '/owner-app', d: 'Yesterday in one email each morning, and what still needs you.' },
-    { icon: I.star, t: 'Ratings by stylist', to: '/reviews', d: 'Clients rate their visit 1 to 5. Low ones come straight to you.' },
+    { icon: I.star, t: 'Your Google reviews', to: '/reviews', d: 'Every new review and your average, with a reply ready to approve.' },
     { icon: I.chart, t: 'Sales and forecast', to: '/numbers', d: "The day's sales after closing, and where the month is heading. With SalonUltimate." },
     { icon: I.chat, t: 'Connect your AI', to: '/mcp', d: 'Ask Claude or ChatGPT how your salon is doing. On Pro.' },
   ] },
@@ -107,7 +107,7 @@ const JOURNEY: { step: string; title: string; text: string; card: Line[]; link?:
   { step: 'Booked', title: 'She books by text into your calendar', text: 'Only times that are really open. SalonUltimate and Square bookings go straight in; anything else gets your booking link.', card: [{ who: 'them', t: 'Saturday at 10?' }, { who: 'ok', t: 'Booked Sat 10:00 with Maya' }] },
   { step: 'Visit', title: 'She comes in and checks out as usual', text: 'Nothing changes at the desk. The checkout adds to her client page: visits, usual stylist, what she books.', card: [{ who: 'note', t: 'Checkout · cut and color with Maya · $140' }] },
   { step: 'Review request', title: 'One short text asks for a review', text: 'Every request includes your Google link, happy client or not. You set how many go out each day.', card: [{ who: 'us', t: 'Hope your visit with Maya was a hit! A quick Google review would mean the world to us.' }] },
-  { step: 'Rating', title: 'She rates her visit with Maya', text: 'Clients can reply 1 to 5. Anything below 4, or a note, comes straight to you so you can make it right.', card: [{ who: 'them', t: '5! She was amazing' }] },
+  { step: 'Feedback', title: "If anything wasn't right, she just replies", text: 'The review text invites it. A complaint comes straight to you, so you can make it right.', card: [{ who: 'us', t: "If anything was not perfect, just reply here. We'll make it right." }] },
   { step: 'Google reply', title: 'Her Google review gets a thank-you', text: 'A reply is drafted in your salon\'s voice. Approve it with one tap, and it posts on Google.', card: [{ who: 'ok', t: 'New 5-star review · reply ready to approve' }] },
   { step: 'Next visit', title: 'Curivanta remembers her', text: 'Her name, her usual stylist and what she booked last time are already there, so booking again takes one reply.', link: ['/owner-app#client-page', "See a client's page"], card: [{ who: 'them', t: 'Can I get in next week?' }, { who: 'us', t: 'Hi Dana! Another cut and color with Maya? She has Thursday at 4.' }] },
 ];
@@ -331,7 +331,7 @@ const HomeNext = () => {
             <div className="nx-head"><h2>Simple plans with clear prices</h2><p>Per location, month to month. No setup fee, and your first month is free.</p></div>
             <div className="nx-prices">
               <div className="nx-price"><h3>Starter</h3><p className="nx-for">For solo stylists</p><div className="nx-amt">$49<small>/month</small></div><p>Your own business number, text-back, booking by text and review requests.</p><a className="nx-btn nx-btn-ghost" href={START_URL + '?plan=starter'}>Start with Starter</a></div>
-              <div className="nx-price main"><span className="nx-tag">Most salons</span><h3>Light</h3><p className="nx-for">For salons with a team</p><div className="nx-amt">$99<small>/month</small></div><p>Keep your salon number. Team logins, ratings by stylist, and 30 minutes a month of calls answered for you.</p><a className="nx-btn" href={START_URL}>Start with Light</a></div>
+              <div className="nx-price main"><span className="nx-tag">Most salons</span><h3>Light</h3><p className="nx-for">For salons with a team</p><div className="nx-amt">$99<small>/month</small></div><p>Keep your salon number. Team logins, one login for several salons, and 30 minutes a month of calls answered for you.</p><a className="nx-btn" href={START_URL}>Start with Light</a></div>
               <div className="nx-price"><h3>Pro</h3><p className="nx-for">Calls answered for you</p><div className="nx-amt">$149<small>/month</small></div><p>Everything in Light, and calls nobody picks up answered for you: 200 minutes a month.</p><a className="nx-btn nx-btn-ghost" href={START_URL + '?plan=pro'}>Start with Pro</a></div>
             </div>
             <div className="nx-revstrip">

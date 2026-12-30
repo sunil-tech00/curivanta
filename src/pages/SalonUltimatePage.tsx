@@ -108,8 +108,8 @@ const SALONULTIMATE: PageDef = {
       note: 'Cover the Chair is on every plan from $49, with SalonUltimate connected.',
       art: { head: "Maya's appointments · today", list: [['green', 'Ava · haircut · Sam is free', '10:00 AM'], ['green', "Noah · men's cut · Jordan is free", '11:30 AM'], ['amber', 'Leo · cut and color · nobody free', '2:00 PM']] } },
     { h: 'Checkouts build the client history', p: "Curivanta reads your SalonUltimate checkouts during the day. Each one is added to the client's history, which is how it knows their usual stylist and how often they come in. A checkout can also send a review request that mentions their stylist.",
-      points: ['Ratings and Google reviews by stylist', 'You choose how many review requests go out a day'],
-      art: { head: 'Dana · after the visit', chat: [{ who: 'note', t: 'Checkout in SalonUltimate · cut and color with Maya' }, { who: 'us', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow Or reply 1-5 to rate Maya.' }, { who: 'them', t: '5!' }] } },
+      points: ["If something wasn't right, the client just replies and you hear about it", 'You choose how many review requests go out a day'],
+      art: { head: 'Dana · after the visit', chat: [{ who: 'note', t: 'Checkout in SalonUltimate · cut and color with Maya' }, { who: 'us', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow If anything was not perfect, just reply here. We\'ll make it right.' }, { who: 'them', t: 'Done, thank you!' }] } },
   ],
   after: (
     <section className="nx-sec nx-soft" id="first-week">
