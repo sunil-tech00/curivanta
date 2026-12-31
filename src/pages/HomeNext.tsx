@@ -90,6 +90,7 @@ const GOALS: { key: string; h: string; p: string; cards: Card[] }[] = [
   { key: 'save', h: 'Save the day', p: 'A stylist is sick, or a client needs to change plans. The texting back and forth is done for you.', cards: [
     { icon: I.scissors, t: 'Cover the Chair', to: '/cover-the-chair', d: "Pick who's out. Their clients are texted and moved to another stylist or day." },
     { icon: I.cal, t: 'Move or cancel by text', to: '/missed-calls', d: 'Clients change their own appointment, up to the cutoff you set.' },
+    { icon: I.reply, t: 'Waitlist', to: '/missed-calls#waitlist', d: 'No good time? The client gets a text when a spot opens, and a yes books it.' },
     { icon: I.chat, t: 'Suggested replies', to: '/owner-app#needs-you', d: 'When something needs you, the reply is already written.' },
     { icon: I.bolt, t: 'Curi, your assistant', to: '/owner-app#curi', d: 'Tell it "Maya is off today" and confirm with a tap.' },
   ] },

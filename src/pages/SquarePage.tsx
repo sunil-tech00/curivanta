@@ -15,6 +15,7 @@ const SQUARE: Integration = {
     { h: "Knows your services and stylists", p: "Your services, prices, lengths and team come straight from Square. Clients' own words (\"boys cut\", \"trim\") are matched to your menu, and returning clients are offered their usual service with their usual stylist." },
     { h: 'Every checkout counts', p: "Each completed Square checkout is saved to the client's history: who came in, the service and the stylist. That builds your client list and visit counts, and can trigger a Google review request about an hour later that names the stylist they saw." },
     { h: 'Missed calls become bookings', p: "Square doesn't answer your phone. Forward the calls you miss to Curivanta: the caller gets a text within about a minute, and on Light and Pro the AI picks up, answers questions and books by voice." },
+    { h: 'A waitlist that texts back', p: "When the open times don't work, the AI offers to text the client if something opens up. When a spot comes free in Square, it asks one client at a time and books the one who says yes. On every plan from $49." },
     { h: 'Cover the Chair: someone out sick', p: "Pick the stylist, or yourself, and the day. Curivanta reads the day's Square bookings, texts each client, and the AI moves or cancels each appointment in Square once they say yes. On every plan from $49." },
   ],
   stepsTitle: 'Connect Square in about a minute',

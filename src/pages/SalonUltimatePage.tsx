@@ -97,6 +97,10 @@ const SALONULTIMATE: PageDef = {
     { h: 'Clients can move or cancel, if you allow it', p: 'Turn this on and clients can move or cancel their own appointments by text or phone. You set the cutoff: 24 hours, or the same day up to 4, 2 or 1 hour before. Anything later goes to your front desk.',
       points: ["Only the client's own appointments", 'A move books the new time first, then cancels the old one', 'The client says yes before anything changes'],
       art: { head: 'Mark · text', chat: [{ who: 'them', t: 'Can I move my appointment to next week?' }, { who: 'us', t: "Sure! You're booked for a men's cut Thursday at 3:30 with Sam. Sam has next Tuesday at 4:00 or next Thursday at 3:30. Which works?" }, { who: 'them', t: 'Next Thursday' }, { who: 'ok', t: 'Moved in SalonUltimate: next Thursday, 3:30 PM' }] } },
+    { h: 'A waitlist that fills open spots', p: "When the open times don't work, Curivanta offers to text the client if something opens up. It watches your SalonUltimate online booking, asks one client at a time, and books the one who says yes.",
+      points: ['Whoever has waited longest is asked first', 'No answer in 10 minutes, and the next client gets the offer'],
+      note: 'The waitlist is on every plan from $49, with SalonUltimate connected.',
+      art: { head: 'Priya · text', chat: [{ who: 'us', t: "Hi, it's Glow Studio. A spot just opened for Priya: Saturday at 11:30 AM with Maya. Want it? Reply YES in the next 10 minutes and we'll book it if it's still open." }, { who: 'them', t: 'Yes please' }, { who: 'ok', t: 'Booked in SalonUltimate: Sat 11:30 with Maya' }] } },
     { h: 'The text back answers the voicemail', p: 'When someone leaves a voicemail, the text they get back answers what they said. If you let clients cancel, the text asks them to confirm and then cancels it in SalonUltimate. Otherwise it goes to Needs you with what to do.',
       art: { head: 'Voicemail · 8:12 AM', chat: [
         { who: 'note', t: '"Hi, it\'s Rosa. I have a color at 3:30 today but I\'m sick and can\'t make it."' },
