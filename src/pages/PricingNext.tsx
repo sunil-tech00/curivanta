@@ -8,7 +8,7 @@ import './next/next.css';
 const PLANS = [
   { key: 'starter', name: 'Starter', for: 'For solo stylists and booth renters', price: 49, cta: 'Start with Starter', url: START_URL + '?plan=starter',
     allow: '700 texts and call minutes a month, any mix.',
-    items: ['A separate business number, so your cell stays private', 'Calls ring your cell and the app during your hours', 'Call clients from the app, hold and transfer', 'Missed-call text-back, with voicemails as text', 'Your greeting in a natural voice, or your own recording', 'Texting that answers questions and books into SalonUltimate or Square, or sends your booking link', 'Waitlist: a client who can\'t get the time they want is texted when a spot opens (with SalonUltimate or Square)', 'English and Spanish', 'Review requests: 5 a day', 'Google review replies drafted for you to approve', 'Owner app with phone alerts and a morning email', 'Curi: ask anything or change settings in plain English, typed or spoken', 'Add a walk-in and text them', 'Cover the Chair: out sick? Every client that day is texted and moved in one tap (with SalonUltimate or Square)'] },
+    items: ['A separate business number, so your cell stays private', 'Calls ring your cell and the app during your hours', 'Call clients from the app, hold and transfer', 'Missed-call text-back, with voicemails as text', 'Your greeting in a natural voice, or your own recording', 'Texting that answers questions and books into SalonUltimate or Square, or sends your booking link', 'Catch the Opening, your waitlist: a client who can\'t get the time they want is texted when a spot opens (with SalonUltimate or Square)', 'English and Spanish', 'Review requests: 5 a day', 'Google review replies drafted for you to approve', 'Owner app with phone alerts and a morning email', 'Curi: ask anything or change settings in plain English, typed or spoken', 'Add a walk-in and text them', 'Cover the Chair: out sick? Every client that day is texted and moved in one tap (with SalonUltimate or Square)'] },
   { key: 'light', name: 'Light', for: 'For salons with a team', price: 99, cta: 'Start with Light', url: START_URL, main: true,
     allow: '1,300 texts and call minutes a month, any mix, plus 30 minutes of calls answered for you.',
     items: ['Everything in Starter, and you keep your salon number: missed calls forward to Curivanta', 'Books straight into SalonUltimate or Square, and can let clients move or cancel', 'Review requests: 10 a day', 'Team logins for managers and front desk; billing stays with you', 'Your salon name on caller ID', 'One login for several salons', 'A suggested reply ready for everything that needs you', '30 minutes a month of calls answered for you, then more only up to a limit you choose', 'Nightly sales close and this month\'s sales forecast, with SalonUltimate'] },
@@ -27,7 +27,7 @@ const ROWS: [string, string, string, string][] = [
   ['Own texting number, registered in your business name, never shared', '✓', '✓', '✓'],
   ['Missed-call text-back', '✓', '✓', '✓'],
   ['Texting and booking', '✓', '✓', '✓'],
-  ['Waitlist: clients get a text when a spot opens (SalonUltimate or Square)', '✓', '✓', '✓'],
+  ['Catch the Opening, a waitlist: clients get a text when a spot opens (SalonUltimate or Square)', '✓', '✓', '✓'],
   ['Review requests a day', '5', '10', '20'],
   ['Google review replies', '✓', '✓', '✓'],
   ['Curi: ask or change settings in plain English, typed or spoken', '✓', '✓', '✓'],

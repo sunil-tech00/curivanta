@@ -106,7 +106,7 @@ const SALONULTIMATE: PageDef = {
       art: { head: "Maya's appointments · today", list: [['green', 'Ava · haircut · Sam is free', '10:00 AM'], ['green', "Noah · men's cut · Jordan is free", '11:30 AM'], ['amber', 'Leo · cut and color · nobody free', '2:00 PM']] } },
     { h: "Fill the spot when someone cancels", p: "When no open time works, Curivanta offers to text the client if one opens up. When a spot opens, it asks one client at a time and books the one who says yes.",
       points: ["Whoever has waited longest is asked first", "No answer in 10 minutes, and the next client gets the offer"],
-      note: "The waitlist is on every plan from $49, with SalonUltimate connected.",
+      note: "Catch the Opening, your waitlist, is on every plan from $49, with SalonUltimate connected.",
       art: { head: 'Priya · text', chat: [{ who: 'us', t: "Hi, it's Glow Studio. A spot just opened for Priya: Saturday at 11:30 AM with Maya. Want it? Reply YES in the next 10 minutes and we'll book it if it's still open." }, { who: 'them', t: 'Yes please' }, { who: 'ok', t: 'Booked in SalonUltimate: Sat 11:30 with Maya' }] } },
     { h: "A client who can't make it picks another time", p: "Turn this on and clients can move or cancel their own appointment by text or phone, without waiting for someone to pick up. You find out early, while there's still time to fill the spot.",
       points: ["You set the cutoff: 24 hours, or the same day up to 4, 2 or 1 hour before", "A move books the new time first, then cancels the old one"],

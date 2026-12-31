@@ -49,7 +49,7 @@ const SQUARE: PageDef = {
       art: { head: "Maya's appointments · today", list: [['green', 'Ava · haircut · Sam is free', '10:00 AM'], ['green', "Noah · men's cut · Jordan is free", '11:30 AM'], ['amber', 'Leo · cut and color · nobody free', '2:00 PM']] } },
     { h: 'Fill the spot when someone cancels', p: 'When no open time works, Curivanta offers to text the client if one opens up. When a spot opens in Square, it asks one client at a time and books the one who says yes.',
       points: ['Whoever has waited longest is asked first', 'No answer in 10 minutes, and the next client gets the offer'],
-      note: 'The waitlist is on every plan from $49, with Square connected.',
+      note: 'Catch the Opening, your waitlist, is on every plan from $49, with Square connected.',
       art: { head: 'Priya · text', chat: [{ who: 'us', t: "Hi, it's Glow Studio. A spot just opened for Priya: Saturday at 11:30 AM with Maya. Want it? Reply YES in the next 10 minutes and we'll book it if it's still open." }, { who: 'them', t: 'Yes please' }, { who: 'ok', t: 'Booked in Square: Sat 11:30 with Maya' }] } },
     { goal: ['Know your numbers', 'See how the salon did without driving over or asking anyone.'], h: 'Yesterday in one email each morning', p: 'See the calls that came in, how many were texted back, what was booked and which clients still need you. Everything is in the app too, on each client\'s own page.',
       points: ["Every Square checkout is added to the client's history", 'A phone notification when something needs you'],
