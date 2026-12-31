@@ -1,8 +1,7 @@
 ---
 title: "Outsourced Receptionist for Your Salon: What It Costs and What to Check First"
 description: Thinking about a virtual or overseas receptionist for your salon? What the front desk, an answering service, a remote hire and an AI each cost, and what to ask first.
-date: 2027-01-06
-draft: true
+date: 2026-12-31
 ---
 Your stylists are with clients, the phone keeps ringing, and you're thinking about paying someone to answer it. Maybe a person at the desk a few days a week. Maybe a virtual receptionist, or someone overseas for a lot less.
 
@@ -49,7 +48,7 @@ If you're leaning toward outsourcing, get clear answers to these first.
 6. **How do they text?** Many clients would rather text. Ask whether that's included and which number it comes from.
 7. **What does it really cost?** Ask about setup fees, minimum months, extra minutes and how the time is rounded.
 
-Then test them. Call as a client and ask for two kids' cuts back to back, or your usual stylist on Saturday.
+Then test them. Call as a client and ask for two haircuts back to back, or your usual stylist on Saturday.
 
 ## When an AI front desk is the better choice
 
