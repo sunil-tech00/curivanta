@@ -4,7 +4,7 @@ import { I, START_URL, TRY_URL } from './next/Chrome';
 import { Payback } from './next/Payback';
 import { SampleCall, tryUrl } from './next/SampleCall';
 
-// curivanta.com/salonultimate (2026-12-31, Sunil: lead with value like the home page, not features: full book, proof,
+// curivanta.com/salonultimate (2026-12-31, Sunil: lead with value like the home page, not features: full book,
 // bookings that cover the plan, then the home page's three goals; how it connects comes after).
 // (Rewritten 2026-12-05, Sunil: show a SalonUltimate owner what only Curivanta does, not
 // the missed-call/AI-receptionist pitch every front desk makes). Each claim follows curivanta-app:
@@ -115,23 +115,8 @@ const SALONULTIMATE: PageDef = {
       points: ["Read from SalonUltimate's own sales report, so the numbers match", 'Yesterday in one email each morning, with what still needs you', "On Pro, each person's hours, sales and tips for the pay period"],
       art: { head: 'Glow Studio · sample numbers', tiles: [['$2,140', 'sales today'], ['31', 'visits'], ['$38,400', 'month so far'], ['+6%', 'vs last year']] } },
   ],
-  // All six live salons were on SalonUltimate, so these are the home page's totals (HomeNext.tsx says how they were counted).
-  lead: (
-    <>
-      <section className="nx-statband">
-        <div className="nx-wrap"><div className="nx-statpanel">
-          <p className="nx-statband-h">At salons on SalonUltimate, as of December 25</p>
-          <div className="nx-statcards">
-            <div><b><small>Over</small> 100</b><span>appointments booked by the assistant</span></div>
-            <div><b><small>Over</small> 300</b><span>missed calls texted back</span></div>
-            <div><b><small>Over</small> 100</b><span>calls answered by the AI</span></div>
-            <div><b><small>Over</small> 45</b><span>new 5-star Google reviews</span></div>
-          </div>
-        </div></div>
-      </section>
-      <Payback />
-    </>
-  ),
+  // Results stay on the home page only (Sunil, 2026-12-31).
+  lead: <Payback />,
   after: (
     <section className="nx-sec nx-soft" id="first-week">
       <div className="nx-wrap">

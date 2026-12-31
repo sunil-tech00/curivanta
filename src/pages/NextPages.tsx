@@ -27,7 +27,7 @@ export type PageDef = {
   hero?: JSX.Element;                // the hero's buttons, in place of Get started + ctas (salonultimate: the sample call)
   start?: string;                    // where every Get started on the page goes (top bar, hero, closing)
   finalCtas?: JSX.Element;           // the closing section's buttons, in place of Get started + ctas
-  lead?: JSX.Element;                // right under the hero: proof, what a booking is worth (salonultimate, square)
+  lead?: JSX.Element;                // right under the hero: what a booking is worth (salonultimate, square)
   after?: JSX.Element;               // a section after the feature rows
   final?: [string, string];          // closing heading and line, instead of the generic ones
   fine?: JSX.Element;                // a small line under the hero buttons (plans and prices)
