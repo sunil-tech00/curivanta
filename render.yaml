@@ -100,6 +100,9 @@ services:
         source: /blog/salonultimate-ai
         destination: /blog/salonultimate-ai/index.html
       - type: rewrite
+        source: /blog/salon-outsourced-receptionist
+        destination: /blog/salon-outsourced-receptionist/index.html
+      - type: rewrite
         source: /roi
         destination: /roi/index.html
       - type: rewrite
