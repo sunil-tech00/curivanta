@@ -29,14 +29,14 @@ const PAGES = [
   {
     route: "/square",
     title: "AI front desk for Square salons: books into Square Appointments | Curivanta",
-    description: "Curivanta texts back missed calls, answers clients by text 24/7 and books them into Square Appointments, on Square's free plan too. Google review requests after every checkout. From $49/month.",
+    description: "Keep your Square calendar full: missed calls get a text or an answer, regulars book with one reply, and a sick stylist's clients are moved for you. Works on Square's free plan. From $49/month.",
     image: "/brand/og-chairs-full.jpg",
     imageAlt: "Curivanta: the AI front desk for Square salons"
   },
   {
     route: "/salonultimate",
     title: "AI front desk for SalonUltimate salons | Curivanta",
-    description: "Curivanta works inside SalonUltimate: it knows who is calling or texting, their kids, usual stylist and what is booked, then books, moves or cancels in your appointment book. From $49/month.",
+    description: "Keep your SalonUltimate book full: missed calls get a text or an answer, regulars are booked with their usual stylist, and a sick stylist's clients are moved for you. From $49/month.",
     image: "/brand/og-salonultimate.jpg",
     imageAlt: "Curivanta: the front desk that works inside SalonUltimate"
   },

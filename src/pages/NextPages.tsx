@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { APP_STORE_URL, CallCard, Bubbles, I, ListCard, NxFoot, NxNav, PLAY_URL, PlayBadge, SaidLine, START_URL, useSamplePage, type Line, type Said } from './next/Chrome';
 import NotFound from './NotFound';
@@ -14,7 +15,7 @@ import './next/next.css';
 // su: what Curivanta finds in SalonUltimate for a phone number, then the call or text that follows (salonultimate page).
 export type SuFound = { head: string; rows: [string, string][]; call?: Said[]; chat?: Line[]; done?: string };
 type Art = { client: true } | { su: SuFound } | { el: JSX.Element } | { call: Said[]; head: string; sub: string; done?: string; ended?: string } | { img: string; frame: 'browser' | 'phone'; alt: string } | { chat: Line[]; head?: string } | { list: [string, string, string][]; head: string } | { tiles: [string, string][]; head: string };
-type Row = { h: string; p: string; points?: string[]; note?: string; id?: string; art: Art };
+type Row = { goal?: [string, string]; h: string; p: string; points?: string[]; note?: string; id?: string; art: Art };
 export type PageDef = {
   title: string; h1: string; lede: string; plan?: string | JSX.Element; art: Art; badges?: boolean;
   rows: Row[]; facts: [JSX.Element, string, string][]; faq: [string, React.ReactNode][];
@@ -26,6 +27,7 @@ export type PageDef = {
   hero?: JSX.Element;                // the hero's buttons, in place of Get started + ctas (salonultimate: the sample call)
   start?: string;                    // where every Get started on the page goes (top bar, hero, closing)
   finalCtas?: JSX.Element;           // the closing section's buttons, in place of Get started + ctas
+  lead?: JSX.Element;                // right under the hero: proof, what a booking is worth (salonultimate, square)
   after?: JSX.Element;               // a section after the feature rows
   final?: [string, string];          // closing heading and line, instead of the generic ones
   fine?: JSX.Element;                // a small line under the hero buttons (plans and prices)
@@ -619,20 +621,25 @@ export const ProductPage = ({ page }: { page: PageDef }) => {
           </div>
         </section>
 
+        {page.lead}
+
         {page.extra}
 
         <section className="nx-sec">
           <div className="nx-wrap">
             {page.rows.map((r, i) => (
-              <div className={'nx-frow' + (i % 2 ? ' flip' : '')} key={r.h} id={r.id}>
+              <Fragment key={r.h}>
+              {r.goal && <div className="nx-head nx-goalhead"><h2>{r.goal[0]}</h2><p>{r.goal[1]}</p></div>}
+              <div className={'nx-frow' + (i % 2 ? ' flip' : '')} id={r.id}>
                 <div>
-                  <h2>{r.h}</h2>
+                  {page.rows.some(x => x.goal) ? <h3 className="nx-frow-h">{r.h}</h3> : <h2>{r.h}</h2>}
                   <p>{r.p}</p>
                   {r.points && <ul className="nx-checks">{r.points.map(p => <li key={p}>{I.check}{p}</li>)}</ul>}
                   {r.note && <p className="nx-frow-note">{r.note}</p>}
                 </div>
                 <div className="nx-frow-art"><ArtCard art={r.art} /></div>
               </div>
+              </Fragment>
             ))}
           </div>
         </section>

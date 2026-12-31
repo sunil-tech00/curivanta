@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ProductPage, type PageDef } from './NextPages';
 import { I, START_URL, TRY_URL } from './next/Chrome';
+import { Payback } from './next/Payback';
 import { SampleCall, tryUrl } from './next/SampleCall';
 
-// curivanta.com/salonultimate (rewritten 2026-12-05, Sunil: show a SalonUltimate owner what only Curivanta does, not
+// curivanta.com/salonultimate (2026-12-31, Sunil: lead with value like the home page, not features: full book, proof,
+// bookings that cover the plan, then the home page's three goals; how it connects comes after).
+// (Rewritten 2026-12-05, Sunil: show a SalonUltimate owner what only Curivanta does, not
 // the missed-call/AI-receptionist pitch every front desk makes). Each claim follows curivanta-app:
 // booking.known (the caller's names, upcoming and past year of appointments, usual stylist, from the first words),
 // client_names (names for numbers; kids salons get "<name>'s family"), booking.move/cancel + features "changes" and
@@ -67,8 +70,8 @@ const FinalCtas = () => {
 const SALONULTIMATE: PageDef = {
   title: 'AI front desk for SalonUltimate salons | Curivanta',
   plan: 'Made for SalonUltimate salons',
-  h1: 'The front desk that knows your SalonUltimate clients.',
-  lede: "Curivanta connects to SalonUltimate. When a client calls or texts, it looks up their number and sees who they are, who they usually see and when they're booked next. Bookings go into the same appointment book your front desk uses.",
+  h1: 'Keep your SalonUltimate book full.',
+  lede: "When nobody can pick up, Curivanta answers the call or texts back within a minute. It already knows your SalonUltimate clients, so it offers their usual stylist and books them into your appointment book. When a stylist calls out sick, it texts their clients and helps each one keep the time or pick another.",
   // Get started = Light (the sign-up default); Pro has its own link. Same plans and minutes as /pricing.
   // Ad traffic (TX, 2026-12-08): talk to the demo AI first, then the preview; signing up is the second step (nav, the end).
   hero: <SampleCall page="salonultimate" />,
@@ -76,8 +79,8 @@ const SALONULTIMATE: PageDef = {
   finalCtas: <FinalCtas />,
   art: { el: <HeroArt /> },
   rows: [
-    { h: 'Recognizes clients by their phone number', p: "When a call or text comes in, Curivanta looks the number up in SalonUltimate. It sees the names on that phone, the last year of visits, who each person usually sees and anything already booked, so clients don't have to repeat themselves.",
-      points: ['A family on one phone: it books the person they ask about', 'Texts, and calls the AI answers (Light and Pro)', 'Numbers that had no name in your app get one'],
+    { goal: ['Win the client', 'Someone wants an appointment and nobody can get to the phone. They still get an answer, and a time.'], h: "A missed call can still be a booking", p: "The AI answers, or a text goes out within a minute. It looks the number up in SalonUltimate first, so a regular hears their own name and their usual stylist, and doesn't have to call another salon.",
+      points: ["The AI answers calls on Light and Pro; every plan texts back", "A family on one phone: it books the person they ask about", "Left a voicemail? The text back answers what they said"],
       art: { su: {
         head: 'Incoming call · (571) 555-0142',
         rows: [['Dana Reyes', 'client since 2023'], ['Usual', "women's cut with Maya, about every 8 weeks"], ['Last visit', 'Oct 14 with Maya']],
@@ -88,33 +91,47 @@ const SALONULTIMATE: PageDef = {
         ],
         done: 'Booked in SalonUltimate: Dana, Sat 10:00 with Maya',
       } } },
-    { h: 'Their usual stylist, offered first', p: 'Returning clients are offered their usual service with their usual stylist, so most book with one reply. The times come from your SalonUltimate online booking, so only open times are offered.',
-      points: ['By text, or by phone when the AI answers', 'If they ask for a different stylist, it checks that stylist', 'In English or Spanish, whichever the client uses'],
+    { h: "Your regulars book with one reply", p: "Returning clients are offered their usual service with their usual stylist, at times that are really open. They can do it at 9 PM from the couch, and nobody at your desk has to stop for it.",
+      points: ["Real open times from your SalonUltimate online booking", "In English or Spanish, whichever the client uses"],
       art: { head: 'Sarah · text', chat: [{ who: 'them', t: 'Anything Saturday?' }, { who: 'us', t: 'Hi Sarah! Another root touch-up with Jess, like last time? She has 10:00 or 1:30.' }, { who: 'them', t: '10' }, { who: 'ok', t: 'Booked in SalonUltimate: root touch-up with Jess' }] } },
-    { h: 'Bookings show up in SalonUltimate', p: 'The booking goes into SalonUltimate with the client, service and stylist, and your front desk sees it like any other booking. New clients are saved with their phone number, so they are recognized next time.',
-      points: ['Your front desk keeps working in SalonUltimate', 'A notification for every booking', 'Nothing booked until the client says yes'],
+    { h: "New clients land in your book too", p: "A first-time caller gets the same quick answer. The booking goes into SalonUltimate with the client, service and stylist, and their phone number is saved so they're a regular the next time they call.",
+      points: ["Your front desk keeps working in SalonUltimate", "A notification for every booking"],
       art: { head: 'Booked by Curivanta · Saturday', list: [['green', 'Dana Reyes · cut and color with Maya', '10:00 AM'], ['green', 'Sarah Whitman · root touch-up with Jess', '1:30 PM'], ['green', 'New client: Priya N. · blowout with Sam', '3:15 PM']] } },
-    { h: 'Clients can move or cancel, if you allow it', p: 'Turn this on and clients can move or cancel their own appointments by text or phone. You set the cutoff: 24 hours, or the same day up to 4, 2 or 1 hour before. Anything later goes to your front desk.',
-      points: ["Only the client's own appointments", 'A move books the new time first, then cancels the old one', 'The client says yes before anything changes'],
-      art: { head: 'Mark · text', chat: [{ who: 'them', t: 'Can I move my appointment to next week?' }, { who: 'us', t: "Sure! You're booked for a men's cut Thursday at 3:30 with Sam. Sam has next Tuesday at 4:00 or next Thursday at 3:30. Which works?" }, { who: 'them', t: 'Next Thursday' }, { who: 'ok', t: 'Moved in SalonUltimate: next Thursday, 3:30 PM' }] } },
-    { h: 'A waitlist that fills open spots', p: "When the open times don't work, Curivanta offers to text the client if something opens up. It watches your SalonUltimate online booking, asks one client at a time, and books the one who says yes.",
-      points: ['Whoever has waited longest is asked first', 'No answer in 10 minutes, and the next client gets the offer'],
-      note: 'The waitlist is on every plan from $49, with SalonUltimate connected.',
-      art: { head: 'Priya · text', chat: [{ who: 'us', t: "Hi, it's Glow Studio. A spot just opened for Priya: Saturday at 11:30 AM with Maya. Want it? Reply YES in the next 10 minutes and we'll book it if it's still open." }, { who: 'them', t: 'Yes please' }, { who: 'ok', t: 'Booked in SalonUltimate: Sat 11:30 with Maya' }] } },
-    { h: 'The text back answers the voicemail', p: 'When someone leaves a voicemail, the text they get back answers what they said. If you let clients cancel, the text asks them to confirm and then cancels it in SalonUltimate. Otherwise it goes to Needs you with what to do.',
-      art: { head: 'Voicemail · 8:12 AM', chat: [
-        { who: 'note', t: '"Hi, it\'s Rosa. I have a color at 3:30 today but I\'m sick and can\'t make it."' },
-        { who: 'us', t: "Hi, this is Glow Studio. So sorry you're not feeling well, Rosa! We got your message about your 3:30 today and will let the team know." },
-        { who: 'ok', t: "Needs you: cancel Rosa's 3:30 PM today, wants to rebook" },
-      ] } },
-    { h: 'When a stylist calls out sick', id: 'cover', p: 'Pick the stylist and the day. Curivanta pulls her appointments from SalonUltimate, finds who else is free for the same service, and texts each client. When a client replies, the AI moves or cancels the appointment once they say yes.',
-      points: ['A family on one phone gets one text', "Her times aren't offered while she's out"],
-      note: 'Cover the Chair is on every plan from $49, with SalonUltimate connected.',
-      art: { head: "Maya's appointments · today", list: [['green', 'Ava · haircut · Sam is free', '10:00 AM'], ['green', "Noah · men's cut · Jordan is free", '11:30 AM'], ['amber', 'Leo · cut and color · nobody free', '2:00 PM']] } },
-    { h: 'Checkouts build the client history', p: "Curivanta reads your SalonUltimate checkouts during the day. Each one is added to the client's history, which is how it knows their usual stylist and how often they come in. A checkout can also send a review request that mentions their stylist.",
-      points: ["If something wasn't right, the client just replies and you hear about it", 'You choose how many review requests go out a day'],
+    { h: "Every visit is a chance at a Google review", p: "People choose a salon by its reviews. After a SalonUltimate checkout, the client gets a short text that names their stylist and carries your Google link.",
+      points: ["You choose how many go out a day", "If something wasn't right, they just reply and you hear about it", "A reply is drafted for each new review, and you approve it"],
       art: { head: 'Dana · after the visit', chat: [{ who: 'note', t: 'Checkout in SalonUltimate · cut and color with Maya' }, { who: 'us', t: 'Hi Dana, hope your visit with Maya at Glow Studio was a hit! A quick Google review would mean the world to us: g.page/r/glow If anything was not perfect, just reply here. We\'ll make it right.' }, { who: 'them', t: 'Done, thank you!' }] } },
+    { goal: ['Save the day', 'A stylist is sick, or a client needs to change plans. The texting back and forth is done for you.'], id: 'cover', h: "Keep the day when a stylist calls out sick", p: "Pick the stylist and the day. Curivanta reads their appointments from SalonUltimate, finds who else is free for the same service and texts each client. When they say yes, it moves the appointment.",
+      points: ["A family on one phone gets one text", "The stylist's times aren't offered while they're out"],
+      note: "Cover the Chair is on every plan from $49, with SalonUltimate connected.",
+      art: { head: "Maya's appointments · today", list: [['green', 'Ava · haircut · Sam is free', '10:00 AM'], ['green', "Noah · men's cut · Jordan is free", '11:30 AM'], ['amber', 'Leo · cut and color · nobody free', '2:00 PM']] } },
+    { h: "Fill the spot when someone cancels", p: "When no open time works, Curivanta offers to text the client if one opens up. When a spot opens, it asks one client at a time and books the one who says yes.",
+      points: ["Whoever has waited longest is asked first", "No answer in 10 minutes, and the next client gets the offer"],
+      note: "The waitlist is on every plan from $49, with SalonUltimate connected.",
+      art: { head: 'Priya · text', chat: [{ who: 'us', t: "Hi, it's Glow Studio. A spot just opened for Priya: Saturday at 11:30 AM with Maya. Want it? Reply YES in the next 10 minutes and we'll book it if it's still open." }, { who: 'them', t: 'Yes please' }, { who: 'ok', t: 'Booked in SalonUltimate: Sat 11:30 with Maya' }] } },
+    { h: "A client who can't make it picks another time", p: "Turn this on and clients can move or cancel their own appointment by text or phone, without waiting for someone to pick up. You find out early, while there's still time to fill the spot.",
+      points: ["You set the cutoff: 24 hours, or the same day up to 4, 2 or 1 hour before", "A move books the new time first, then cancels the old one"],
+      art: { head: 'Mark · text', chat: [{ who: 'them', t: 'Can I move my appointment to next week?' }, { who: 'us', t: "Sure! You're booked for a men's cut Thursday at 3:30 with Sam. Sam has next Tuesday at 4:00 or next Thursday at 3:30. Which works?" }, { who: 'them', t: 'Next Thursday' }, { who: 'ok', t: 'Moved in SalonUltimate: next Thursday, 3:30 PM' }] } },
+    { goal: ['Know your numbers', 'See how the salon did without driving over or asking anyone.'], h: "See the day's sales after closing", p: "Owners on Light and Pro get the day's sales 30 minutes after closing, the month so far, and the same days last year. The Sales page shows where the month is heading, while you can still do something about it.",
+      points: ["Read from SalonUltimate's own sales report, so the numbers match", 'Yesterday in one email each morning, with what still needs you', "On Pro, each person's hours, sales and tips for the pay period"],
+      art: { head: 'Glow Studio · sample numbers', tiles: [['$2,140', 'sales today'], ['31', 'visits'], ['$38,400', 'month so far'], ['+6%', 'vs last year']] } },
   ],
+  // All six live salons were on SalonUltimate, so these are the home page's totals (HomeNext.tsx says how they were counted).
+  lead: (
+    <>
+      <section className="nx-statband">
+        <div className="nx-wrap"><div className="nx-statpanel">
+          <p className="nx-statband-h">At salons on SalonUltimate, as of December 25</p>
+          <div className="nx-statcards">
+            <div><b><small>Over</small> 100</b><span>appointments booked by the assistant</span></div>
+            <div><b><small>Over</small> 300</b><span>missed calls texted back</span></div>
+            <div><b><small>Over</small> 100</b><span>calls answered by the AI</span></div>
+            <div><b><small>Over</small> 45</b><span>new 5-star Google reviews</span></div>
+          </div>
+        </div></div>
+      </section>
+      <Payback />
+    </>
+  ),
   after: (
     <section className="nx-sec nx-soft" id="first-week">
       <div className="nx-wrap">
