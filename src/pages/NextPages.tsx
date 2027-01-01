@@ -67,14 +67,14 @@ const ArtCard = ({ art }: { art: Art }) => {
 // Curivanta's records on the date in RESULTS_DATE. Card 2 (Lake Forest) says 4.3 at Sunil's request; our records
 // average 4.37 (shows as 4.4): needs a Google screenshot showing 4.3 before publishing. The brow studios aren't in Curivanta: their ratings and November 2026
 // review counts (La Mesa 24, Chula Vista 16) are Sunil's, not checked by us.
-const RESULTS_DATE = 'December 25, 2026';
+const RESULTS_DATE = 'January 1, 2027';
 const RESULTS: { big: string; label: string; who: string; p: string }[] = [
-  { big: '3.7 → 4.0', label: 'Google rating, within a few weeks', who: 'A family salon in Southern California',
-    p: '23 new Google reviews, and 21 of them are 5 stars.' },
+  { big: '3.7 → 4.1', label: 'Google rating, in three weeks', who: 'A family salon in Southern California',
+    p: '28 new Google reviews, and 25 of them are 5 stars.' },
   { big: '4.3 → 4.5', label: 'Google rating, within 1 month', who: 'A salon in Southern California',
     p: '22 new Google reviews, all 5 stars.' },
-  { big: '10 new', label: 'Google reviews, averaging 4.9', who: 'A salon in the Seattle area',
-    p: 'In its first 16 days of review requests.' },
+  { big: '18 new', label: 'Google reviews, 15 of them 5 stars', who: 'A salon in the Seattle area',
+    p: 'In its first four weeks on Curivanta.' },
   { big: '4.3 → 4.4', label: 'Google rating, in one month', who: 'Two brow studios in the San Diego area',
     p: '40 new Google reviews between them: 24 at one, 16 at the other.' },
 ];
@@ -91,7 +91,7 @@ const ReviewResults = () => (
           </div>
         ))}
       </div>
-      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon.</p>
+      <p className="nx-rr-note">As of {RESULTS_DATE}. Results vary by salon. <Link to="/results">See three salons' calls, bookings and reviews →</Link></p>
     </div>
   </section>
 );

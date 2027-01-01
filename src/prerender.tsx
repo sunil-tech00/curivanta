@@ -11,6 +11,7 @@ import NextPage, { PAGES as PRODUCT } from "./pages/NextPages";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import DeleteAccount from "./pages/DeleteAccount";
+import ResultsPage from "./pages/ResultsPage";
 import SquarePage from "./pages/SquarePage";
 import SalonUltimatePage from "./pages/SalonUltimatePage";
 import { BlogIndex, BlogPost } from "./pages/Blog";
@@ -18,7 +19,7 @@ import { ALL } from "./blog/posts";
 
 const PAGES: Record<string, () => JSX.Element> = { "/": HomeNext, "/roi": RoiNext, "/pricing": PricingNext,
   "/story": StoryNext, "/privacy": PrivacyPolicy, "/terms": TermsOfService, "/delete-account": DeleteAccount,
-  "/square": SquarePage, "/salonultimate": SalonUltimatePage, "/blog": BlogIndex };
+  "/square": SquarePage, "/results": ResultsPage, "/salonultimate": SalonUltimatePage, "/blog": BlogIndex };
 for (const p of ALL) PAGES[`/blog/${p.slug}`] = BlogPost;
 for (const slug of Object.keys(PRODUCT)) PAGES[`/${slug}`] = NextPage;     // /missed-calls, /reviews, ... (2026-11-22)
 

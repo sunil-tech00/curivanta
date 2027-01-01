@@ -39,12 +39,13 @@
 .nx .nx-logo-dark, .dark .nx .nx-logo-light { display:none !important; }
 .dark .nx .nx-logo-dark { display:block !important; }
 .nx .nx-links { display:flex; gap:28px; }
-.nx .nx-links a { color:var(--ink); font-size:15.5px; font-weight:500; }
+.nx .nx-links a { color:var(--ink); font-size:15.5px; font-weight:500; white-space:nowrap; }
 .nx .nx-links a:hover { color:var(--accent); }
 .nx .nx-nav-cta { margin-left:auto; display:flex; align-items:center; gap:14px; }
 .nx .nx-signin { color:var(--ink); font-size:15.5px; font-weight:500; }
 .nx .theme-toggle { color:var(--ink2); border-color:var(--line); }
 @media (max-width:860px) { .nx .nx-links { display:none; } }
+@media (min-width:861px) and (max-width:980px) { .nx .nx-links { gap:18px; } .nx .nx-links a { font-size:14.5px; } }
 @media (max-width:480px) { .nx .nx-signin { display:none; } }
 
 /* buttons */

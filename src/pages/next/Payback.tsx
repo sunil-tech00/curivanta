@@ -16,7 +16,7 @@ export const Payback = () => (
           <tr key={t}><th scope="row">${t}</th>{PLANS.map(([n, p]) => <td key={n}><b>{need(p, t)}</b><span>{need(p, t) === 1 ? 'booking' : 'bookings'}</span></td>)}</tr>
         ))}</tbody>
       </table>
-      <p className="nx-center nx-payback-more">Put in your own missed calls and prices in the <Link to="/roi">ROI calculator</Link>.</p>
+      <p className="nx-center nx-payback-more">Put in your own missed calls and prices in the <Link to="/roi">ROI calculator</Link>, or <Link to="/results">see what three salons got</Link>.</p>
     </div>
   </section>
 );

@@ -86,7 +86,7 @@ const PricingNext = () => {
           <p className="nx-price-try">Not sure yet? <a href={TRY_URL} data-umami-event="try_preview" data-umami-event-where="pricing">Hear it answer as your salon first</a>: find your salon and call.</p>
           {/* Real average: 82 bookings made by the assistant at the four live salons, Nov 15 - Dec 18, 2026, $2,963 at listed prices. */}
           <p className="nx-price-try">At our salons, an appointment the assistant books is worth about $36. Light pays for itself with 3 bookings a month, Pro with about 4.</p>
-          <p className="nx-center"><Link to="/roi">Or see what missed calls cost your salon →</Link></p>
+          <p className="nx-center"><Link to="/roi">Or see what missed calls cost your salon →</Link> &nbsp;·&nbsp; <Link to="/results">See what three salons got →</Link></p>
         </section>
 
         <section className="nx-sec">

@@ -61,6 +61,7 @@ export const NxNav = ({ start = START_URL }: { start?: string } = {}) => { useTo
         <Link to="/#product">Product</Link>
         <Link to="/salons">Who it's for</Link>
         <Link to="/pricing">Pricing</Link>
+        <Link to="/results">Results</Link>
         <Link to="/roi">ROI calculator</Link>
         <Link to="/blog">Blog</Link>
       </nav>
