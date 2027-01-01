@@ -184,16 +184,17 @@ const HomeNext = () => {
 
         <section className="nx-statband">
           <div className="nx-wrap">
-            {/* Real totals from all six live salons, Nov 15 - Dec 25, 2026 (prod query; demo salon and previews left out), rounded down:
-                48 new 5-star Google reviews: 44 since each salon's first review request, plus 4 at Woodinville and Auburn since go-live (Dec 19; 4 Main Street sends their requests); 303 missed calls texted back (299 without our own test calls);
-                114 AI calls; about 101 bookings. AI calls and bookings leave out our two known test numbers. Requests sent left out (Sunil, 2026-12-18). */}
+            {/* Real totals from six live salons, Nov 15, 2026 - Jan 1, 2027 (prod query; demo salon, previews and our own test numbers left out;
+                Bloomfield Hills left out until its owner agrees), rounded down: 53 new 5-star Google reviews since each salon's first review request
+                (11 more at Woodinville and Auburn not counted: 4 Main Street was still asking there); 407 missed calls texted back; 133 AI calls;
+                133 new bookings (67 moves and later cancellations left out). Requests sent left out (Sunil, 2026-12-18). */}
             <div className="nx-statpanel">
-            <p className="nx-statband-h">As of December 25</p>
+            <p className="nx-statband-h">As of January 1</p>
             <div className="nx-statcards">
-              <div><b><small>Over</small> 45</b><span>new 5-star Google reviews</span></div>
-              <div><b><small>Over</small> 300</b><span>missed calls texted back</span></div>
-              <div><b><small>Over</small> 100</b><span>calls answered by the AI</span></div>
-              <div><b><small>Over</small> 100</b><span>appointments booked by the assistant</span></div>
+              <div><b><small>Over</small> 50</b><span>new 5-star Google reviews</span></div>
+              <div><b><small>Over</small> 400</b><span>missed calls texted back</span></div>
+              <div><b><small>Over</small> 130</b><span>calls answered by the AI</span></div>
+              <div><b><small>Over</small> 130</b><span>appointments booked by the assistant</span></div>
             </div>
             </div>
             <p className="nx-works">Books straight into <Link to="/salonultimate">SalonUltimate</Link> and <Link to="/square">Square</Link> · Google · any online booking link</p>
