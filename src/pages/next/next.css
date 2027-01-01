@@ -827,6 +827,27 @@
 .nx .nx-revstrip .nx-btn { flex:none; }
 @media (max-width:720px) { .nx .nx-revstrip { flex-direction:column; align-items:flex-start; } }
 
+/* Results page (/results): one card per salon, side by side on computers. */
+.nx .nx-rs-head { text-align:center; max-width:760px; }
+.nx .nx-rs-head .nx-lede { margin:14px auto 6px; }
+.nx .nx-rs-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:start; }
+.nx .nx-rs-card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px 24px; box-shadow:var(--shadow); }
+.nx .nx-rs-card.own { background:var(--soft); box-shadow:none; }
+.nx .nx-rs-card header h2 { font-size:20px; letter-spacing:-.015em; }
+.nx .nx-rs-card header p { color:var(--ink3); font-size:14px; margin-top:4px; }
+.nx .nx-rs-tag { display:inline-block; font-size:12.5px; font-weight:600; color:var(--ink2); border:1px solid var(--line); border-radius:999px; padding:1px 10px; margin-bottom:10px; }
+.nx .nx-rs-big { margin:22px 0 18px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+.nx .nx-rs-big b { display:block; font-size:clamp(36px,4vw,50px); font-weight:800; letter-spacing:-.035em; line-height:1.05; }
+.nx .nx-rs-big span { color:var(--ink2); font-size:15px; }
+.nx .nx-rs-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 16px; margin:0 0 18px; }
+.nx .nx-rs-stats div { margin:0; }
+.nx .nx-rs-stats dt { font-size:24px; font-weight:700; letter-spacing:-.02em; }
+.nx .nx-rs-stats dd { margin:0; color:var(--ink2); font-size:14px; line-height:1.35; }
+.nx .nx-rs-story p { color:var(--ink2); font-size:15px; }
+.nx .nx-rs-story p + p { margin-top:10px; }
+.nx p.nx-rs-note { color:var(--ink3); font-size:14px; text-align:center; max-width:760px; margin:26px auto 0; }
+@media (max-width:980px) { .nx .nx-rs-grid { grid-template-columns:1fr; max-width:560px; margin:0 auto; } }
+
 /* /reviews: real results */
 .nx h2.nx-rr-h { text-align:center; margin:0 0 28px; font-size:clamp(26px,3vw,36px); letter-spacing:-.025em; }
 .nx .nx-rr-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:980px; margin:0 auto; }
@@ -868,3 +889,18 @@
 .nx .nx-payback td span { font-size:13.5px; color:var(--ink2); }
 .nx .nx-payback-more { margin-top:22px; color:var(--ink2); }
 @media (max-width:600px) { .nx .nx-payback th, .nx .nx-payback td { padding:14px 6px; } .nx .nx-payback thead th { font-size:14px; } .nx .nx-payback small { font-size:12px; } .nx .nx-frow + .nx-goalhead { padding-top:52px; } }
+/* Results page: one family's visit, step by step. */
+.nx .nx-rs-visit { background:var(--soft); }
+.nx .nx-rs-visit-in { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:56px; align-items:start; }
+.nx .nx-rs-visit-lead { color:var(--ink2); margin-top:12px; }
+.nx .nx-rs-visit blockquote { margin:28px 0 0; }
+.nx .nx-rs-visit blockquote p { font-size:21px; font-weight:600; line-height:1.45; letter-spacing:-.01em; color:var(--ink); }
+.nx .nx-rs-visit blockquote p.src { color:var(--ink2); font-size:14px; font-weight:400; letter-spacing:0; margin-top:10px; }
+.nx .nx-rs-visit h2 { font-size:clamp(28px,3.4vw,40px); letter-spacing:-.03em; line-height:1.12; }
+.nx .nx-rs-visit ol { list-style:none; margin:0; padding:0; }
+.nx .nx-rs-visit li { display:grid; grid-template-columns:190px minmax(0,1fr); gap:20px; padding:16px 0; border-top:1px solid var(--line); }
+.nx .nx-rs-visit li:first-child { border-top:0; padding-top:4px; }
+.nx .nx-rs-visit li b { font-size:15px; color:var(--ink); }
+.nx .nx-rs-visit li span { color:var(--ink2); font-size:16px; }
+@media (max-width:980px) { .nx .nx-rs-visit-in { grid-template-columns:1fr; gap:32px; } }
+@media (max-width:560px) { .nx .nx-rs-visit li { grid-template-columns:1fr; gap:3px; } }
