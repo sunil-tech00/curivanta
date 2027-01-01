@@ -50,9 +50,9 @@ const SALONS: Salon[] = [
   {
     own: true,
     who: 'Southern California',
-    big: '61', bigLabel: 'new bookings made by Curivanta in under seven weeks',
+    big: '61', bigLabel: 'new bookings in under seven weeks',
     stats: [
-      ['$2,225', 'worth of appointments, at our list prices'],
+      ['$2,225', 'in appointments, at list prices'],
       ['133', 'missed calls texted back'],
       ['37', 'of the bookings came from a missed call'],
       ['83', 'calls answered by the AI'],

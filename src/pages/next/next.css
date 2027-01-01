@@ -890,6 +890,11 @@
 .nx .nx-payback td span { font-size:13.5px; color:var(--ink2); }
 .nx .nx-payback-more { margin-top:22px; color:var(--ink2); }
 @media (max-width:600px) { .nx .nx-payback th, .nx .nx-payback td { padding:14px 6px; } .nx .nx-payback thead th { font-size:14px; } .nx .nx-payback small { font-size:12px; } .nx .nx-frow + .nx-goalhead { padding-top:52px; } }
+/* Results cards: same height, and the big numbers, counts and text line up across the three. */
+@media (min-width:981px) {
+  .nx .nx-rs-grid { align-items:stretch; row-gap:0; }
+  .nx .nx-rs-card { display:grid; grid-row:span 4; grid-template-rows:subgrid; align-content:start; }
+}
 /* Results page: one family's visit, step by step. */
 .nx .nx-rs-visit { background:var(--soft); }
 .nx .nx-rs-visit-in { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:56px; align-items:start; }
