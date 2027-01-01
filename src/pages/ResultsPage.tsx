@@ -4,13 +4,14 @@ import './next/next.css';
 
 // Results (2026-12-21, Sunil): real numbers from live salons, no city or salon name. Every number is read
 // from Curivanta's own records (scripts/prod_read.py) on the date in UPDATED; nothing estimated.
+// No start dates or plans on the cards (Sunil, 2027-01-01).
 // Update them by hand, with the date. Bookings are new appointments only (moves and ones later cancelled left out);
 // our own test numbers are left out of calls and bookings. Booked value: the salon's list prices.
 
 const UPDATED = 'January 1, 2027';
 
 type Salon = {
-  who: string; since: string; plan: string;
+  who: string;
   big: string; bigLabel: string;
   stats: [string, string][];
   story: string[];
@@ -19,7 +20,7 @@ type Salon = {
 
 const SALONS: Salon[] = [
   {
-    who: 'A family salon in Southern California', since: 'Since December 10, 2026', plan: 'Pro, on SalonUltimate',
+    who: 'A family salon in Southern California',
     big: '3.7 → 4.1', bigLabel: 'Google rating, in three weeks',
     stats: [
       ['28', 'new Google reviews, 25 of them 5 stars'],
@@ -33,7 +34,7 @@ const SALONS: Salon[] = [
     ],
   },
   {
-    who: 'A salon in the Seattle area', since: 'Since December 4, 2026', plan: 'Pro, on SalonUltimate',
+    who: 'A salon in the Seattle area',
     big: '64', bigLabel: 'missed calls texted back in four weeks',
     stats: [
       ['15', 'new bookings made by Curivanta'],
@@ -48,7 +49,7 @@ const SALONS: Salon[] = [
   },
   {
     own: true,
-    who: 'Southern California', since: 'Since November 15, 2026', plan: 'Light, on SalonUltimate',
+    who: 'Southern California',
     big: '61', bigLabel: 'new bookings made by Curivanta in under seven weeks',
     stats: [
       ['$2,225', 'worth of appointments, at our list prices'],
@@ -58,7 +59,6 @@ const SALONS: Salon[] = [
     ],
     story: [
       'This is the salon where Curivanta was built, so read it as our longest test rather than a customer\'s word.',
-      'It has used Curivanta every day since November 15, and most of what the other two salons use was first tried here.',
     ],
   },
 ];
@@ -77,7 +77,6 @@ const Card = ({ s }: { s: Salon }) => (
     <header>
       {s.own && <span className="nx-rs-tag">Our own salon</span>}
       <h2>{s.who}</h2>
-      <p>{s.since} · {s.plan}</p>
     </header>
     <div className="nx-rs-big"><b>{s.big}</b><span>{s.bigLabel}</span></div>
     <dl className="nx-rs-stats">
@@ -95,7 +94,7 @@ const ResultsPage = () => {
       <main>
         <section className="nx-hero nx-hero-sm">
           <div className="nx-wrap nx-rs-head">
-            <h1>Salons on Curivanta, their first weeks</h1>
+            <h1>What salons get from Curivanta</h1>
             <p className="nx-lede">Numbers from three salons, read from Curivanta's own records with nothing estimated. We leave out the salons' names and cities.</p>
             <p className="nx-fine">Updated {UPDATED}</p>
           </div>

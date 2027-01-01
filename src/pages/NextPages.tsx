@@ -74,7 +74,7 @@ const RESULTS: { big: string; label: string; who: string; p: string }[] = [
   { big: '4.3 → 4.5', label: 'Google rating, within 1 month', who: 'A salon in Southern California',
     p: '22 new Google reviews, all 5 stars.' },
   { big: '18 new', label: 'Google reviews, 15 of them 5 stars', who: 'A salon in the Seattle area',
-    p: 'In its first four weeks on Curivanta.' },
+    p: 'In four weeks.' },
   { big: '4.3 → 4.4', label: 'Google rating, in one month', who: 'Two brow studios in the San Diego area',
     p: '40 new Google reviews between them: 24 at one, 16 at the other.' },
 ];

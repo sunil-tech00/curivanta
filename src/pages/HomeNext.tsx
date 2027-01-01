@@ -197,7 +197,7 @@ const HomeNext = () => {
               <div><b><small>Over</small> 130</b><span>appointments booked by the assistant</span></div>
             </div>
             </div>
-            <p className="nx-center"><Link to="/results">See three salons' first weeks →</Link></p>
+            <p className="nx-center"><Link to="/results">See three salons' results →</Link></p>
             <p className="nx-works">Books straight into <Link to="/salonultimate">SalonUltimate</Link> and <Link to="/square">Square</Link> · Google · any online booking link</p>
           </div>
         </section>
