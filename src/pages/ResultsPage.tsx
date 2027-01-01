@@ -68,7 +68,7 @@ const VISIT: [string, string][] = [
   ['Christmas Day, 10:56 AM', 'A parent calls and nobody can pick up. Curivanta texts back right away.'],
   ['Just after noon', 'Three daughters are booked for Monday at 3:00, side by side with three stylists.'],
   ['Monday, 8:57 AM', 'One of the stylists is out sick. Curivanta texts the family to change the plan.'],
-  ['11:32 AM', 'New times are agreed by text. All three girls still come in that afternoon.'],
+  ['11:32 AM', 'New times are agreed by text, and all three girls come in that afternoon.'],
   ['5:40 PM', 'After a review request by text, the salon has a new five-star Google review.'],
 ];
 
