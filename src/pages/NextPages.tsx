@@ -144,26 +144,26 @@ export const PAGES: Record<string, PageDef> = {
     hero: <div className="nx-ctas left"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_hero">Get started: $49/month</a></div>,
     finalCtas: <div className="nx-ctas"><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_final">Get started: $49/month</a></div>,
     price: <section className="nx-sec" id="price"><div className="nx-wrap">
-      <style>{'.rv-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.rv-price>div{border:1px solid var(--line,#e3e8f2);border-radius:18px;padding:22px 24px}.rv-price ul{margin:10px 0 0;padding-left:18px;line-height:1.7}.rv-price .big{font-size:40px;font-weight:800;line-height:1}.rv-price .big small{font-size:16px;font-weight:500;opacity:.7}@media (max-width:760px){.rv-price{grid-template-columns:1fr}}'}</style>
-      <h2 style={{ marginTop: 0 }}>$49 a month per location</h2>
-      <p>No contract. Your monthly plan starts only when your texts go live, usually a few days after you sign up.</p>
+      <style>{'.nx .rv-price{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;max-width:960px;margin:0 auto}.nx .rv-price .nx-checks{margin:22px 0 26px}.nx .rv-price .big{font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em}.nx .rv-price .big small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--ink2);margin-left:4px}.nx .rv-price .nx-btn{margin-top:auto;text-align:center}.nx .rv-price .soft{background:var(--accent-soft);border-color:transparent;justify-content:center;gap:14px}.nx .rv-price .soft p{flex:none;margin:0;font-size:16.5px}@media (max-width:860px){.nx .rv-price{grid-template-columns:1fr}}'}</style>
+      <div className="nx-head"><h2>$49 a month per location</h2><p>No contract. Your monthly plan starts only when your texts go live, usually a few days after you sign up.</p></div>
       <div className="rv-price">
-        <div>
+        <div className="nx-price main">
           <div className="big">$49<small>/month</small></div>
-          <ul>
-            <li>10 review requests a day (700 texts a month)</li>
-            <li>Everyone we ask gets your Google link</li>
-            <li>Ratings by text, and who to call back</li>
-            <li>Replies to your Google reviews, drafted for you</li>
-            <li>The Curivanta app and a Monday email</li>
-            <li>No setup fee, and your first month free</li>
+          <ul className="nx-checks">
+            <li>{I.check}10 review requests a day (700 texts a month)</li>
+            <li>{I.check}Everyone we ask gets your Google link</li>
+            <li>{I.check}Ratings by text, and who to call back</li>
+            <li>{I.check}Replies to your Google reviews, drafted for you</li>
+            <li>{I.check}The Curivanta app and a Monday email</li>
+            <li>{I.check}No setup fee, and your first month free</li>
           </ul>
-          <div className="nx-ctas left" style={{ marginTop: 18 }}><a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_price">Get started</a></div>
+          <a className="nx-btn" href={REVIEWS_START} data-umami-event="cta_get_started" data-umami-event-where="reviews_price">Get started</a>
         </div>
-        <div>
-          <h3 style={{ margin: 0 }}>One price, nothing to work out</h3>
-          <p style={{ margin: '6px 0 0' }}>700 texts a month is enough for 10 review requests a day and the replies that come back. Choose fewer, or pause, any time.</p>
-          <p style={{ margin: '12px 0 0' }}>Already on Light or Pro? Review requests are included in your plan. A solo stylist? Starter, also $49, gives you your own business number, text-back and texting, with review requests too.</p>
+        <div className="nx-price soft">
+          <h3>One price, nothing to work out</h3>
+          <p>700 texts a month is enough for 10 review requests a day and the replies that come back. Choose fewer, or pause, any time.</p>
+          <p>Already on Light or Pro? Review requests are included in your plan.</p>
+          <p>A solo stylist? Starter, also $49, gives you your own business number, text-back and texting, with review requests too.</p>
         </div>
       </div>
     </div></section>,
