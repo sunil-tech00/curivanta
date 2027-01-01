@@ -29,7 +29,7 @@ try {
     let html = fs.readFileSync(file, "utf8");
     const body = render(route);
     if (!html.includes('<div id="root"></div>')) throw new Error(`prerender: no empty root in ${file}`);
-    html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+    html = html.replace('<div id="root"></div>', () => `<div id="root" data-route="${route}">${body}</div>`);
     if (route === "/") html = html.replace("</head>", `${jsonLd(body)}\n  </head>`);
     else if (FAQ_PAGES[route]) html = html.replace("</head>", `${faqLd(body, route)}\n  </head>`);
     else if (route.startsWith("/blog/")) html = html.replace("</head>", `${articleLd(posts.find(p => `/blog/${p.slug}` === route))}\n  </head>`);

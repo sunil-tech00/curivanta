@@ -1,6 +1,5 @@
 /* Same fonts as the rest of the site (Fraunces, Inter, IBM Plex Mono load in index.html);
    this adds the bold Inter weight used for labels and buttons. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap');
 
 /* Homepage (salon product). Everything is scoped under .cvh and classes are prefixed h- so the
    site-wide styles in src/index.css (.btn, .hero, .badge, footer, ...) don't leak in.

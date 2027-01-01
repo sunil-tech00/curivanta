@@ -1,6 +1,5 @@
 /* Sample homepage (/new), product-first SaaS look: white page, one sans typeface (Inter), soft gradient
    behind the product, rounded panels. Everything is scoped as ".nx .nx-*" so the site-wide styles can't win. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 #root:has(> .nx) > section { padding:0; }
 .nx {

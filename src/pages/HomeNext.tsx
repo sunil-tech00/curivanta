@@ -387,7 +387,8 @@ function WatchVideo() {
   const [paused, setPaused] = useState(false);    // the visitor paused it: don't restart on scroll
   const sent = useRef({ play: false, full: false });
   // Phones get the 4:5 cut (bigger phone and captions, 1.7 MB); wider screens the 16:9 one (3.8 MB).
-  const [narrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => { setNarrow(window.matchMedia('(max-width: 700px)').matches); }, []);
   const file = narrow ? '/video/curivanta-45s-phone' : '/video/curivanta-45s';
 
   useEffect(() => {
