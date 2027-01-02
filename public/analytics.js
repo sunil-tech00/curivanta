@@ -21,6 +21,41 @@
     if (params.has("track")) localStorage.removeItem("umami.disabled");
   } catch (e) {}
 
+  // Where a visitor first found us (the site before ours, ad tags, first page), kept in their own browser for 30 days and
+  // added to sign-up links, so Curivanta knows which ads and pages bring salons. No ids, nothing about the person.
+  var START = /^https:\/\/app\.curivanta\.com\/(start|try)([?#\/]|$)/;   // sign-up and the sample call page
+  function firstVisit() {
+    if (localStorage.getItem("umami.disabled") === "1") return "";
+    var kept = null;
+    try { kept = JSON.parse(localStorage.getItem("cv_first") || "null"); } catch (e) {}
+    if (kept && kept.text && Date.now() - kept.at < 30 * 864e5) return kept.text;
+    var q = new URLSearchParams(location.search), from = "", tags = [];
+    try { from = document.referrer ? new URL(document.referrer).host : ""; } catch (e) {}
+    if (/(^|\.)curivanta\.com$/.test(from)) from = "";
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+      if (q.get(k)) tags.push(k.slice(4) + "=" + q.get(k).slice(0, 40));
+    });
+    if (q.has("fbclid")) tags.push("Facebook or Instagram link");
+    if (q.has("gclid")) tags.push("Google ad");
+    var text = ((from ? "from " + from : "no link seen") + ", first page " + location.pathname.slice(0, 60)
+                + ", " + new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })
+                + (tags.length ? ", " + tags.join(", ") : "")).slice(0, 200);
+    localStorage.setItem("cv_first", JSON.stringify({ text: text, at: Date.now() }));
+    return text;
+  }
+  try {
+    var first = firstVisit();
+    if (first) ["click", "auxclick"].forEach(function (kind) {
+      document.addEventListener(kind, function (e) {
+        var a = e.target && e.target.closest && e.target.closest("a[href]");
+        if (!a || !START.test(a.href)) return;
+        var u = new URL(a.href);
+        u.searchParams.set("src", first);
+        a.href = u.href;
+      }, true);
+    });
+  } catch (e) {}
+
   // Keeps private values out of analytics: saved-report ids and Stripe session ids.
   var DROP = ["paid", "session", "id", "bypass", "notrack", "track"];
   function clean(u) {
